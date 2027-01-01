@@ -1,3 +1,4 @@
+import {modelChunks} from './library.js'
 import {scaleForScreen} from './preferences.js'
 import {batch as staticBatch,prop as propBound} from './visibility.js'
 import {seat,screens} from './addresses.js'
@@ -336,8 +337,24 @@ export function streamProps(p){
 // The lamp is opal glass and the camera has a dark multicoated objective.
 const objective=new T.MeshPhysicalMaterial({color:0x24404b,clearcoat:.96,clearcoatRoughness:.095,metalness:.26,roughness:.116,iridescence:.91,iridescenceIOR:1.433})
 const opal=new T.MeshStandardMaterial({color:0xfff7d5,emissive:0xffb957,emissiveIntensity:.237,transparent:true,opacity:.332,depthWrite:false,roughness:.414})
+async function loadProp(id){
+ const file='assets/runtime/'+id+'.glb',pack=modelChunks(file)
+ if(!pack)return retryAsset('./'+file,url=>gltf.loadAsync(url))
+ const raw=new Uint8Array(pack.bytes)
+ let offset=0
+ for(let i=0;i<pack.parts.length;i+=4){
+  const batch=await Promise.all(pack.parts.slice(i,i+4).map(part=>retryAsset(part,async url=>{
+   const r=await fetch(url)
+   if(!r.ok)throw Error('Model part unavailable '+url)
+   return new Uint8Array(await r.arrayBuffer())
+  })))
+  for(const part of batch){raw.set(part,offset);offset+=part.length}
+ }
+ if(offset!==raw.length)throw Error('Incomplete model '+id)
+ return gltf.parseAsync(raw.buffer,'./assets/runtime/')
+}
 async function placeModel(id,x,y,z,h,ry=0){
- const asset=await (cache[id]??=retryAsset('./assets/runtime/'+id+'.glb',url=>gltf.loadAsync(url)))
+ const asset=await (cache[id]??=loadProp(id))
  let o=asset.scene.clone();if(id==='exterior_aircon_unit'&&o.children.length===2)o.remove(o.children[x<0?0:1])
  o.rotation.y=ry;o.updateMatrixWorld()
  let bb=new T.Box3().setFromObject(o,true),dim=bb.getSize(v()),center=bb.getCenter(v()),k=h/dim.y

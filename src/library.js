@@ -1,11 +1,12 @@
 // Only the loopback preview annotates the catalog with local files. A static
 // clone keeps all its frames, slides and actors inside the game directory.
-const available=new Map()
+const available=new Map(),chunks=new Map()
+export const modelChunks=file=>chunks.get(file)
 export async function openLibrary(){
  const params=new URLSearchParams(location.search)
- if(params.has('portable'))return
  const catalog=await fetch('./assets/library.json').then(r=>r.json()).catch(()=>null)
- if(!catalog?.sources)return
+ for(const [file,pack] of Object.entries(catalog?.chunks||{}))chunks.set(file,pack)
+ if(params.has('portable')||!catalog?.sources)return
  const keys=params.has('local')?Object.keys(catalog.sources):catalog.available||[]
  for(const k of keys)available.set(k,catalog.sources[k])
 }
