@@ -55,17 +55,24 @@ export function courtGlass(){
     atGlass=(modelMatrix*vec4(position,1.)).xyz;`)
    s.fragmentShader='varying vec3 atGlass; uniform float windClock;uniform sampler2D nearLayer,farLayer;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
      vec3 dv=(atGlass-cameraPosition)/max(.34,abs(cameraPosition.z-atGlass.z));
-     vec2 p=(atGlass.xy+vec2(0.,-2.291))*vec2(.068,.142);
-     vec2 drift=dv.xy*vec2(.071,.146);
+     vec2 p=(atGlass.xy+vec2(0.,-2.291))*vec2(.067,.187);
+     vec2 drift=dv.xy*vec2(.049,.097);
      float wind=.175*sin(windClock*.591)+.372*sin(windClock*1.841+p.x*19.)+.21*sin(windClock*2.701+p.y*15.);
-     vec4 fogLeaf=texture2D(farLayer,.5+p+drift*1.132+vec2(.007,.004)*wind,2.14);
-     vec4 sharpLeaf=texture2D(nearLayer,.5+p+drift*.39+vec2(.004,.0012)*wind,.953);
+     vec4 fogLeaf=texture2D(farLayer,.5+p+drift*1.132+vec2(.007,.004)*wind,1.54);
+     vec4 sharpLeaf=texture2D(nearLayer,.5+p+drift*.39+vec2(.004,.0012)*wind,.377);
      float gradient=smoothstep(.2,4.1,atGlass.y);
      vec3 sky=mix(vec3(.97,1.,.886),vec3(.737,.868,1.194),gradient);
      float brightness=smoothstep(.16,1.327,outgoingLight.g);
-     vec3 c=mix(sky,vec3(.19,.266,.173)+fogLeaf.rgb*1.104,.963*fogLeaf.a);
-     c=mix(c,sharpLeaf.rgb*1.185+vec3(.072,.098,.079),.962*sharpLeaf.a);
-     outgoingLight*=c*(.745+.599*brightness);
+     // Let the skyline show through the top, and keep the lower foliage
+     // dark enough to silhouette a shoulder against the garden.
+     float low=1.-smoothstep(.531,2.19,atGlass.y);
+     float rim=smoothstep(1.563,4.983,abs(atGlass.x));
+     vec3 hedge=mix(vec3(.364,.503,.24),vec3(.038,.123,.096),low);
+     vec3 c=mix(sky,hedge,clamp(.756*low+.158*rim,0.,1.));
+     vec3 cluster=vec3(.032,.068,.041)+fogLeaf.rgb*(.76-.49*low);
+     c=mix(c,cluster,.946*pow(fogLeaf.a,.79));
+     c=mix(c,sharpLeaf.rgb*(.932-.471*low)+vec3(.021,.046,.018),.98*sharpLeaf.a);
+     outgoingLight*=c*(.745+.673*brightness);
      #include <opaque_fragment>`)
  }
  return m

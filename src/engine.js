@@ -210,6 +210,32 @@ export function blocked(x,z,y,r=.24){
  if(local)for(const [a,b,c,d,lo,hi] of local)if(x+r>a&&x-r<c&&z+r>b&&z-r<d&&y+.13<hi&&y+1.55>lo)return true
  return false
 }
+// First time of contact for a camera sphere swept along a boom. Inflate
+// the same local boxes as the player, testing each axis in continuous time.
+// Only the (at most four) intersected spatial bins need to be inspected.
+export function cameraSweep(x,y,z,u,v,w,r){
+ const ix=Math.floor(x/8),iz=Math.floor(z/8)
+ const ex=Math.floor((x+u)/8),ez=Math.floor((z+w)/8)
+ const a=1/(Math.abs(u)<1e-9?1e-9:u),b=1/(Math.abs(w)<1e-9?1e-9:w),c=1/(Math.abs(v)<1e-9?1e-9:v)
+ let t=1
+ for(let i=Math.min(ix,ex);i<=Math.max(ix,ex);i++)
+  for(let j=Math.min(iz,ez);j<=Math.max(iz,ez);j++){
+   const boxes=grid.get(hash(i,j))
+   if(!boxes)continue
+   for(const q of boxes){
+    const x0=(q[0]-r-x)*a,x1=(q[2]+r-x)*a
+    const z0=(q[1]-r-z)*b,z1=(q[3]+r-z)*b
+    const first=Math.max(0,Math.min(x0,x1),Math.min(z0,z1))
+    if(first>=t)continue
+    const last=Math.min(Math.max(x0,x1),Math.max(z0,z1))
+    if(last<first)continue
+    const y0=(q[4]-r-y)*c,y1=(q[5]+r-y)*c
+    const near=Math.max(first,Math.min(y0,y1))
+    if(near<t&&near<=Math.min(last,Math.max(y0,y1)))t=near
+   }
+  }
+ return t
+}
 export const group=(...children)=>{let g=new T.Group();g.add(...children);scene.add(g);return g}
 export function obj(geo,material,x,y,z,shadow=true){
  let mesh=new T.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=shadow;mesh.receiveShadow=true

@@ -6,7 +6,8 @@ import {calls} from './clockroad.js'
 import {T,v,clamp,scene,camera,renderer,texture,nocturne} from './engine.js'
 import {stream} from './sprigs.js'
 import {height} from './quarter.js'
-import {weatherSound} from './sound.js'
+import {ambience} from './ambience.js'
+import {onAudioReady} from './mixer.js'
 const wet=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:true})
 const mirror=new T.PerspectiveCamera(),plane=new T.Plane(),normal=v(),point=v(),forward=v()
 const lastPosition=v(1e3),lastLook=v()
@@ -40,7 +41,10 @@ export function rainBlend(damp,shower){
  weatherUniforms.damp.value=damp
  if(rain)rain.visible=shower>.004
 }
-export function rainWard(data){ward=data}
+export function rainWard(data){
+ ward=data
+ onAudioReady(()=>{weatherUniforms.rainCover.value??=makeCover(ward)})
+}
 export function forceWetFrame(){lastDraw=-1e4}
 // The cover field stores base pavement height, water retention, and the approximate
 // height of the first solid roof over a lane. A half-metre cell resolves the arcades.
@@ -97,7 +101,7 @@ function makeCover(d){
  return tex
 }
 function build(){
- weatherUniforms.rainCover.value=makeCover(ward)
+ weatherUniforms.rainCover.value??=makeCover(ward)
  const g=new T.InstancedBufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute([-1,0,0,1,0,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3])
  const n=14121,start=new Float32Array(n*4),r=stream(91532)
@@ -141,15 +145,20 @@ function build(){
  rain=new T.Mesh(g,mat);rain.name='Rain • open sky';rain.frustumCulled=false;rain.renderOrder=6
  scene.add(rain)
 }
+export function covered(x,y,z){
+ if(!cover)return false
+ const offset=4*(Math.floor(2*(x+260))+Math.floor(2*(z+210))*1120)
+ return cover[offset+2]>0&&cover[offset+2]/3>y
+}
 export function rainClock(t){
  weatherUniforms.rainTime.value=t
  let sheltered=false
- if(mode===1&&cover){
-   let {x,y,z}=camera.position,k=Math.floor(2*(x+260))+Math.floor(2*(z+210))*1120
+ if(cover){
+   const {x,y,z}=camera.position
    const loc=point.copy(camera.position).applyMatrix4(coachToLocal.value)
-   sheltered=cover[k*4+2]>0&&cover[k*4+2]/3>y||Math.abs(loc.x)<1.16&&Math.abs(loc.z)<3.3&&loc.y<3.11
+   sheltered=covered(x,y,z)||Math.abs(loc.x)<1.16&&Math.abs(loc.z)<3.3&&loc.y<3.11
  }
- weatherSound(mode===1,sheltered)
+ ambience(camera.position,weatherUniforms.shower.value,nocturne.value,sheltered)
 }
 function pavement(x,z){
  if(x>=-136&&x<=280&&z>0&&z<12.04)return height(x,6)-.115

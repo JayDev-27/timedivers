@@ -40,3 +40,12 @@ export function useLift(o,look){
  level=o.base?null:o.next
  look(o.x,o.z+.087*o.dz,o.x,o.next.y+1.672,o.z+o.dz*5.32)
 }
+
+// A detached snapshot for the floor survey. Excludes runtime predicates and
+// references to mutable level objects. Door positions stay with the set.
+export function portalSurvey(){
+ return {
+  floors:points.map(({name,y,x,z,rect,next})=>({name,y,x,z,rect:rect?.slice(),to:next?.name})),
+  stairs:connections.map(({rect,name,base,end})=>({rect:rect.slice(),name,base,end}))
+ }
+}

@@ -11,7 +11,7 @@ export const scenarios=[
   protest:'You’ll be there when I go in?',
   wish:'She keeps warming up that bowl.',
   saved:['Mei called to cancel. She said it was a silly mistake.','That old key she left us? It still fits the door.','Mum. I still hate coriander.'],
-  partial:['The money’s safe. Mei bought a lock for the drawer.','Qin’s helmet is gone from the hook.','There’s a bowl out there. Take it before it gets cold.'],
+  partial:['The money’s safe. Mei bought a lock for the drawer.','Her daughter’s helmet is gone from the hook.','There’s a bowl out there. Take it before it gets cold.'],
   unchanged:['That clip is back in the dispatch queue.','Can you turn it off? Just for a second.','Could you leave the key under the mat?'],
   endingVoice:['Qin','Luo Mei','Qin']
  },

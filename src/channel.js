@@ -1,3 +1,6 @@
+import {readPrint} from './reader.js'
+import {say,stopVoice,preloadVoice} from './dialogue.js'
+import {dialogue,directions} from './cues.js'
 // An independent, live camera looks into the reader's half of the link.
 // Scissoring the destination keeps a single WebGL context and avoids a
 // per-frame transfer from the GPU. No portrait is baked into the player's shot.
@@ -32,12 +35,13 @@ export function studioLink(team,redraw){
  box.innerHTML='<div class="feed"></div><div class="channelText"><header>Lu Guang <span class="levels">'+fields+'</span></header><p aria-live="polite"></p><button class="repeat" title="Repeat guidance (L)"><kbd>L</kbd> <span>Replay</span></button></div>'
  document.body.appendChild(box)
  const feed=box.querySelector('.feed'),text=box.querySelector('p'),button=box.querySelector('button')
- let active=false,bounds=null,age=0,length=0,linger=0,cue,clues,frame
+ let consulting=false,seen=[],print=null
+ let active=false,bounds=null,age=0,length=0,linger=0,cue,clues,frame,needsCue=false
  const invalidate=()=>{bounds=null}
  new ResizeObserver(invalidate).observe(feed)
  window.addEventListener('resize',invalidate)
  function repeat(delay=.04,quiet=false){
-  age=-delay;length=clamp(cue.line.length*.054,2.761,5.948)
+  needsCue=true;age=-delay;length=clamp(cue.line.length*.054,2.761,5.948)
   linger=length+3.22
   if(!quiet)sound('negative')
   text.textContent=cue.line
@@ -48,23 +52,41 @@ export function studioLink(team,redraw){
  }
  button.addEventListener('click',()=>repeat())
  function announce(found,delay=.22){
+   seen=found
    cue=guideCue(frame,found,clues);repeat(delay,true)
  }
  function start(f,a,photo,found){
-  active=true;frame=f;clues=a.clues
+  active=true;frame=f;clues=a.clues;print=photo
+  for(const line of dialogue(f).slice(2))preloadVoice('lu',line)
   set.add(lu.root)
   lu.paper.change(photo.image).catch(()=>{})
   announce(found,.677)
  }
+ function read(opts){
+   if(!active||consulting)return
+   consulting=true;needsCue=false
+   readPrint({team,set,frame,print,clues,seen,...opts,end(index){
+     consulting=false
+     if(index>=0){
+       cue={line:directions[frame.id][index],next:clues[index].name,complete:false}
+       repeat(.136,true)
+     }
+     else {age=linger;redraw()}
+   }})
+ }
  function stop(){
    if(!active)return
-   active=false;box.hidden=true;scene.add(lu.root);lu.hide(true);frame=null
+   stopVoice('radio');needsCue=false;active=false;box.hidden=true;scene.add(lu.root);lu.hide(true);frame=null;print=null
    redraw()
  }
  const original=new T.Vector4(),rect=new T.Vector4()
  function draw(t,dt){
   if(!active||box.hidden||document.body.classList.contains('reading')||document.body.classList.contains('directing'))return
   age+=dt
+  if(needsCue&&age>=0){
+   needsCue=false;length=say('lu',cue.line,'radio')||length
+   linger=length+3.22
+  }
   if(age>=linger&&box.classList.contains('speaking')){
     box.classList.remove('speaking')
     text.textContent=cue.next
@@ -97,5 +119,5 @@ export function studioLink(team,redraw){
     renderer.setScissorTest(prior);renderer.setViewport(original);renderer.setScissor(rect)
   }
  }
- return {start,stop,announce,draw,repeat,get active(){return active},get cue(){return cue}}
+ return {start,stop,announce,draw,repeat,read,get consulting(){return consulting},get active(){return active},get cue(){return cue}}
 }

@@ -15,7 +15,7 @@ const script={
  'She knows somebody’s filming her.',
  'Find the dispatch desk. We need to know who was waiting for rider forty-seven.',
  'She stood there until every voucher was counted. She wanted witnesses.',
- 'I can see a red line through his coat. Read the back of the badge.',
+ 'I can see a red line through his coat. Check the back of the badge.',
  'Keep the pickup time in your head. We’re going back two minutes before it.'
 ],
 '01C':[
@@ -27,7 +27,7 @@ const script={
  'You get one call. Give Mei a reason to wait for the right person.'
 ],
 '02A':[
- 'The ink on Sun’s name really is his.',
+ 'That signature really is his.',
  'Then somebody’s lying about the paper.',
  'Start at the machine. Find the part that never made it onto the notice.',
  'A crease runs under the heading. Can you read anything in the corner?',
@@ -154,3 +154,26 @@ export function guideCue(frame,found,list){
  return {line,next:next<0?'Connect the evidence':list[next].name,complete:next<0}
 }
 export const cueSheet=script
+
+// Directions from the reader's desk. These have to work if the first two
+// traces are visited out of order, and before a witness has been heard.
+export const directions={
+ '01A':['Stay by the counter. Hear that lid rattle?', 'Look at the second bowl. Nobody’s touched it.', 'There’s paper under that tin. Can you read it?'],
+ '01B':['Ask who stayed to watch the count.', 'That badge is facing the wall. Turn it over.', 'Check the collector’s stamp against the roster.'],
+ '01C':['Find the register. Is there a signature?', 'Look between the wheels. What’s blocking the view?', 'Try the switch. Someone’s waiting for a number.'],
+ '02A':['Unfold that margin. There’s a mark by the crease.', 'Find the receipt. Look just past the signature.', 'I need the whole picture. Start at the corner.'],
+ '02B':['Read the first name on the donor list.', 'Watch the practice clock. Is it still running?', 'Follow that orange peg. Who signed it out?'],
+ '02C':['Check the number on the first page.', 'That sheet’s in the way. Try the clothesline.', 'Keep the pages together. Read the other number.'],
+ '03A':['Go to the lamp. Wait for the first white light.', 'Look in the mirror on the cart. Watch his hands.', 'Find the pass. Feel along the edge for a notch.'],
+ '03B':['Check the tickets left in the gate.', 'Count the shadows crossing that line.', 'Find the watch board. I need the names.'],
+ '03C':['Someone left a boot. Ask who it belongs to.', 'Look between the threads. There’s a glint of metal.', 'Stay near the door. Watch who takes the second tag.'],
+ '04A':['Run a finger along the film. Count the holes.', 'Find the splice. Who’s behind the camera?', 'Read the pickup slip. Someone saw those cans.'],
+ '04B':['Look at the sleeve. Something left a mark.', 'Turn toward the window. Watch the two lids.', 'Find the wet curve. Which base is it on?'],
+ '04C':['Stay with the scrap cart. See where it’s headed.', 'Lift the white lid. I need to see underneath.', 'Read the booth register. What stops a disposal?'],
+ '05A':['Check the exit sign. Remember those two bars.', 'Find the gate reader. Match it to the ticket.', 'Look up the van. Which key did he return?'],
+ '05B':['Go to locker R two. Check the first entry.', 'Find the charging log. Compare the two vehicles.', 'Follow the orange stripe. Does it break?'],
+ '05C':['Check the hinge. Did they move the gate?', 'Study that arrow. Where does each route end?', 'Find the call point. Wait before you confirm.'],
+ '06A':['Turn back to the window. Look at the reflection.', 'Line up the paper mask. Leave the numbers clear.', 'Look for the file with a triangle on its tab.'],
+ '06B':['Check the stamp. Which side has the missing tooth?', 'Read the receipt. Pay attention to the notch.', 'Look at the envelope. Keep the seal intact.'],
+ '06C':['Count the bands above the waterline.', 'Look back through the glass. Who’s under the lamp?', 'Check that ledge. Who can see the screen?']
+}

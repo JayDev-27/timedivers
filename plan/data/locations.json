@@ -1,0 +1,1945 @@
+[
+  {
+    "id": "L01",
+    "name": "Yuguang Studio",
+    "cn": "余光照相馆",
+    "kind": "Hub",
+    "at": [
+      1.28,
+      0.0,
+      0
+    ],
+    "rect": [
+      -5,
+      -16,
+      10,
+      16
+    ],
+    "height": 7.7,
+    "threshold": "South door, level landing at east jamb",
+    "case": "all",
+    "zone": "Salt Street",
+    "cell": [
+      0,
+      0
+    ],
+    "view": [
+      5.82,
+      10.65,
+      -1.386,
+      2.95,
+      0
+    ],
+    "references": [
+      "S018",
+      "S019",
+      "S020",
+      "S021",
+      "S022",
+      "S023",
+      "S011",
+      "S012",
+      "S013",
+      "S014",
+      "S015",
+      "S016",
+      "S017",
+      "J001",
+      "J002",
+      "J003",
+      "J004",
+      "J007",
+      "J020",
+      "J035",
+      "J049",
+      "J110",
+      "J113",
+      "J115",
+      "J120",
+      "J121",
+      "X407",
+      "P107",
+      "P130",
+      "P133",
+      "P140",
+      "P158",
+      "P159",
+      "P163",
+      "P166",
+      "X106",
+      "X110",
+      "D005",
+      "D007",
+      "D024",
+      "D028",
+      "D040",
+      "D357",
+      "D363",
+      "D414",
+      "D416",
+      "D421",
+      "D508",
+      "D590",
+      "A077",
+      "A108",
+      "A144",
+      "RM01",
+      "RM03",
+      "RM04",
+      "RM05",
+      "RM07",
+      "RM09",
+      "RM10",
+      "RJ11",
+      "T104",
+      "V108",
+      "V205",
+      "V216",
+      "V502",
+      "V504",
+      "S086",
+      "S094",
+      "S102",
+      "XB07",
+      "XC05",
+      "XF04"
+    ],
+    "kit": [
+      "src/studio.js",
+      "src/reception.js",
+      "src/negative.js",
+      "src/partners.js"
+    ],
+    "levels": [
+      "Street",
+      "Studio loft"
+    ],
+    "direction": "Keep the old green shop in the crook of Salt Street. The chipped lintel and narrow upstairs windows should frame the pale sign from across the bend.",
+    "blocking": "Enter at the right jamb. The near desk conceals the darkroom. Pass the staggered print walls to find the stair and a taller sitting room lit through glass. Keep the washroom off the print path.",
+    "lighting": "Give the street glass a warm reflection against the bottle-green joinery. Split the skylight into shadows of mullions and leaves. Keep the red safe light out of the sofa shot.",
+    "interaction": "Ask Qiao Ling for a file at the front desk. Develop an album photograph in the tray, hang a print in the lounge or show one to Lu Guang. Climb to the loft.",
+    "change": "The client object and a location photograph appear during intake. A dive puts the chosen exposure in Lu Guang’s hand. The wall print and the last developed photograph can outlast the case.",
+    "acceptance": "Walk from the street to the counter, then the darkroom, washroom and sofa without a cut. In the mirror, check body direction. After a reload, compare the developed image with the album."
+  },
+  {
+    "id": "L02",
+    "name": "Salt Arcade",
+    "cn": "盐街骑楼",
+    "kind": "Covered lane",
+    "at": [
+      -18,
+      -0.143,
+      12
+    ],
+    "rect": [
+      -31,
+      12,
+      26,
+      7
+    ],
+    "height": 8,
+    "threshold": "North colonnade, third bay",
+    "case": "01",
+    "zone": "Salt Street",
+    "cell": [
+      -1,
+      0
+    ],
+    "view": [
+      -13.345,
+      5.043,
+      -20.635,
+      1.94,
+      13.471
+    ],
+    "references": [
+      "S031",
+      "S028",
+      "J005",
+      "J015",
+      "J084",
+      "J112",
+      "J113",
+      "V107",
+      "V110",
+      "V511",
+      "A079",
+      "A015",
+      "A077",
+      "A009",
+      "A026",
+      "A030",
+      "A101",
+      "A109",
+      "A124",
+      "A143",
+      "C003",
+      "C006",
+      "C008"
+    ],
+    "kit": [
+      "src/salt.js",
+      "src/saltCurve.js",
+      "src/saltPaving.js",
+      "src/traces/suppers.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Make one deep strip of shade along the street. Repeated arcade openings turn the repair on a single pier into a useful sightline.",
+    "blocking": "Use a forecourt wide enough to see two spans at once. Recess the shop shutters. Leave a clear bypass behind the column that conceals the transfer.",
+    "lighting": "Warm the underside of the green enamel lamp. The pier repair should still read against soot-dark stone in an overcast frame.",
+    "interaction": "Speak with Ye. Photograph the third pier or enamel lamp from the street. Step under the arcade in the final print to check the collector’s authority.",
+    "change": "At the moment of transfer, a badge, roster and sign-off record become accessible. The result appears at the restaurant, across the street.",
+    "acceptance": "Hold the clock, lamp and joint against separate edges. Walk behind the repaired column and confirm the subject disappears. Reveal the reverse of the badge without losing its date."
+  },
+  {
+    "id": "L03",
+    "name": "Copper Spoon",
+    "cn": "铜勺沙茶面",
+    "kind": "Noodle shop",
+    "at": [
+      -38.36,
+      0.0,
+      0
+    ],
+    "rect": [
+      -45,
+      -11,
+      10,
+      11
+    ],
+    "height": 7.5,
+    "threshold": "Street hatch and east door",
+    "case": "01",
+    "zone": "Salt Street",
+    "cell": [
+      -1,
+      0
+    ],
+    "view": [
+      -43.987,
+      7.195,
+      -39.104,
+      2.62,
+      -0.089
+    ],
+    "references": [
+      "S028",
+      "S029",
+      "S030",
+      "J015",
+      "J017",
+      "J018",
+      "J019",
+      "J036",
+      "J044",
+      "J045",
+      "J093",
+      "J095",
+      "J111",
+      "B031",
+      "E049",
+      "A164",
+      "A077",
+      "B023"
+    ],
+    "kit": [
+      "src/salt.js",
+      "src/steam.js",
+      "src/traces/suppers.js",
+      "src/traces/returns.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Frame the shop through its serving hatch. The two bowls, the kitchen dial and Mei’s empty stool should tell the audience who is expected.",
+    "blocking": "Keep the till and tins on the long street counter, the cooking line behind it, the side door open and the stools on the pavement. Allow a clean view of the dial from either side of the queue.",
+    "lighting": "Reflect red canvas light onto the brass. Carry the pan glow across the chipped bowl, with two separate wisps of moving steam. Avoid a bright reflection over the minute hand.",
+    "interaction": "Meet Mei, order noodles or bring back a market basket. Make one exposure of the kitchen clock or the chipped bowl. Open the tins inside the print.",
+    "change": "One lid covers vouchers and the other covers cash. A returned key and blue helmet, a lockbox or a missing-property notice survive the final choice.",
+    "acceptance": "Read a six-minute difference against the dispatch clock. With both lids fully open, check the hinge line, layer order of the tickets and visibility of the slip at the lip."
+  },
+  {
+    "id": "L04",
+    "name": "Eight Basket Market",
+    "cn": "八篓市集",
+    "kind": "Market",
+    "at": [
+      -106,
+      -0.648,
+      0
+    ],
+    "rect": [
+      -128,
+      -23,
+      44,
+      23
+    ],
+    "height": 6,
+    "threshold": "South gate, cycle rail",
+    "case": "01",
+    "zone": "Salt Street",
+    "cell": [
+      -2,
+      0
+    ],
+    "view": [
+      -113.648,
+      8.312,
+      -106.0,
+      2.197,
+      -0.84
+    ],
+    "references": [
+      "S031",
+      "S028",
+      "J005",
+      "J084",
+      "J087",
+      "V510",
+      "B011",
+      "B012",
+      "B019",
+      "B023",
+      "B024",
+      "B025",
+      "B027",
+      "A074",
+      "A101",
+      "A119",
+      "C034"
+    ],
+    "kit": [
+      "src/salt.js",
+      "src/produce.js",
+      "src/fishmarket.js",
+      "src/traces/suppers.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "A market at cycling speed should read as a line of red awnings and groups of produce. At walking speed it resolves into labels, wet crates and individual pieces.",
+    "blocking": "Keep dispatch at the south rail. Offset the bicycle basket from the numbered tags. Leave the central aisle clear of ice boxes and scale pans so both ends of the market connect.",
+    "lighting": "Punch bounced sky through the high openings. Keep ice cool and wet under the warm lamp. Give the tiny rim of the dispatch clip a contrasting glint.",
+    "interaction": "Walk the stalls, take ingredients back to Copper Spoon or borrow a bicycle. Ask Lin about the dispatch board. Photograph the basket clip or numbered departures.",
+    "change": "The paper route fixes the order of the handoff. The witness remembers the result after the decision, independently of a basket carried in free roam.",
+    "acceptance": "Start at the shop entrance, trace an uninterrupted customer aisle to dispatch, then turn to see the cycles. Verify the updated supper option after choosing produce and leaving the market."
+  },
+  {
+    "id": "L05",
+    "name": "Blue Hour",
+    "cn": "暮蓝便利店",
+    "kind": "Corner store",
+    "at": [
+      50,
+      0.0,
+      0
+    ],
+    "rect": [
+      43,
+      -11,
+      11,
+      11
+    ],
+    "height": 10.5,
+    "threshold": "South glass slider",
+    "case": "02",
+    "zone": "East Rise",
+    "cell": [
+      0,
+      0
+    ],
+    "view": [
+      54.368,
+      8.379,
+      48.743,
+      2.341,
+      -0.31
+    ],
+    "references": [
+      "S040",
+      "S031",
+      "J032",
+      "J040",
+      "J044",
+      "J088",
+      "J095",
+      "V511",
+      "E043",
+      "A061",
+      "A163",
+      "C003"
+    ],
+    "kit": [
+      "src/ridge.js",
+      "src/traces/sky.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Make the copier an ordinary piece of late-night shop furniture. The lit shelf should draw the eye across the counter to the hinge.",
+    "blocking": "Set a strip of open floor behind the glass. Use a shallow shelf behind the service desk and a slightly raised hinge near the ticket spindle.",
+    "lighting": "Let bright tubes cast a line over the counter and blue fascia. Dampen glare on the copier lid until its edge and the shop receipt remain distinct.",
+    "interaction": "Talk to Jie. Frame the copier hinge or receipt spindle. In the print, separate the approval copy from the sheet beneath it.",
+    "change": "A mismatch between the printed record and the original donor list sends the investigation north to the court. The shop’s conversation follows the outcome.",
+    "acceptance": "Check shelf parallax in a sideways movement. Validate both exposure positions with the entrance and receipt unmasked. The held page must stay legible in the close view."
+  },
+  {
+    "id": "L06",
+    "name": "Banyan Court",
+    "cn": "榕树球场",
+    "kind": "Court",
+    "at": [
+      100,
+      3.6,
+      -102
+    ],
+    "rect": [
+      80,
+      -125,
+      38,
+      23
+    ],
+    "height": 4.4,
+    "threshold": "South fence gate",
+    "case": "02",
+    "zone": "East Rise",
+    "cell": [
+      1,
+      -2
+    ],
+    "view": [
+      102.433,
+      -107.146,
+      89.055,
+      5.716,
+      -115.401,
+      -0.085
+    ],
+    "references": [
+      "S032",
+      "S033",
+      "S034",
+      "S035",
+      "S036",
+      "S037",
+      "S038",
+      "S039",
+      "J022",
+      "J024",
+      "J107",
+      "J135",
+      "V104",
+      "V501",
+      "E003",
+      "E004",
+      "E005",
+      "E012",
+      "E017",
+      "E018",
+      "E020",
+      "E024"
+    ],
+    "kit": [
+      "src/ridge.js",
+      "src/court.js",
+      "src/traces/sky.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Use an open patch of blue and brick-red court as a breathing space between the uphill shop blocks. Place trees beyond the fence to keep the painted lines clean.",
+    "blocking": "Set the rims on the long centreline with the benches outside the end of the play area. Keep the board and the cabinet on the approach to the south gate.",
+    "lighting": "Cross the paint with narrow fence shadows and broken leaf light. At sunset, hold a bright line above the mesh without flattening the backboard.",
+    "interaction": "Play a free throw at either basket, ask Coach Ji about the resurfacing, or frame the scoreboard and fixture cabinet as alternate subjects.",
+    "change": "The sporting record dates the donor signatures. A successful return puts a photograph of the team on the roof of Block Nine, with one place deliberately empty.",
+    "acceptance": "Throw a short and long attempt from both sides. Follow the rim bounce, board collision and ball return. Read the time without the net merging with the digits."
+  },
+  {
+    "id": "L07",
+    "name": "Block Nine",
+    "cn": "九号楼",
+    "kind": "Apartment + roof",
+    "at": [
+      143,
+      3.6,
+      -102
+    ],
+    "rect": [
+      131,
+      -122,
+      24,
+      20
+    ],
+    "height": 19.8,
+    "threshold": "South lobby, lift to flat 502 and roof",
+    "case": "02",
+    "zone": "East Rise",
+    "cell": [
+      2,
+      -2
+    ],
+    "view": [
+      145.41,
+      -93.42,
+      143.0,
+      8.124,
+      -102.0
+    ],
+    "references": [
+      "S072",
+      "S073",
+      "S012",
+      "J009",
+      "J026",
+      "J073",
+      "J074",
+      "J076",
+      "J095",
+      "V301",
+      "V311",
+      "A143",
+      "A144",
+      "A168",
+      "A169",
+      "E065",
+      "C035"
+    ],
+    "kit": [
+      "src/ridge.js",
+      "src/portals.js",
+      "src/traces/sky.js",
+      "src/traces/returns.js"
+    ],
+    "levels": [
+      "Street",
+      "Flat 502",
+      "Roof"
+    ],
+    "direction": "Use a stack of inhabited flats as a vertical landmark. Keep the roof domestic with clotheslines, water tanks and a resident’s improvised worktable.",
+    "blocking": "Put the lift off the south court. The first journey opens onto 502 and the next onto the roof. Turn right around the wash to find the table, with a free return to the lift.",
+    "lighting": "Catch oblique sunset light in the hanging sheets. At night keep the skyline dim and preserve the orange clip as the warmest colour on the table.",
+    "interaction": "Find Ying below. Ride the lift and investigate the roof using the peg or the tank reflection. Check the two sheets and the copied edge inside the print.",
+    "change": "The folded notice may become a repair announcement. In that outcome Ying clips a team photograph beside a drawing of the house. Other outcomes leave a single correction or the original notice.",
+    "acceptance": "Cycle through courtyard, flat and roof back to the entrance. Confirm the roof is inaccessible directly from the ground and no third-person camera crosses a window or parapet."
+  },
+  {
+    "id": "L08",
+    "name": "Ridge Steps",
+    "cn": "岭巷梯道",
+    "kind": "Stair and gardens",
+    "at": [
+      20,
+      1.76,
+      -50
+    ],
+    "rect": [
+      14,
+      -84,
+      12,
+      65
+    ],
+    "height": 1.2,
+    "threshold": "Two flights with a shared landing",
+    "case": "all",
+    "zone": "East Rise",
+    "cell": [
+      0,
+      -1
+    ],
+    "view": [
+      20.64,
+      -49.3,
+      19.67,
+      5.186,
+      -64.0
+    ],
+    "references": [
+      "S031",
+      "J009",
+      "J021",
+      "J025",
+      "J030",
+      "J047",
+      "J087",
+      "V301",
+      "V406",
+      "V509",
+      "A119",
+      "C030",
+      "C034",
+      "C035",
+      "C037"
+    ],
+    "kit": [
+      "src/ridge.js",
+      "src/roads.js",
+      "src/route.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Give this steep section a distant silhouette of a rail, an opening in tree crowns and pale sky. Let walkers see a landing before seeing the road above.",
+    "blocking": "Divide the climb into two flights. Keep the planted edges outside the central walking line and give the two road approaches a quieter, continuous grade.",
+    "lighting": "Use sky to pick out the front of each nosing. In rain, keep reflections broken at every riser and soften blue foliage under the street lamps.",
+    "interaction": "Walk from Salt Street to Clock Road through the gardens. Use the alternate road route on two wheels. Stop on the landing for a view of the shop roofs.",
+    "change": "Changing the mode of travel changes the suggested route. The climb remains available whenever a rider parks and continues on foot.",
+    "acceptance": "Walk up and down in both camera modes. Check for a stair-edge hop, blind drop or a bicycle route that cuts through the planted beds."
+  },
+  {
+    "id": "L09",
+    "name": "Bell Square",
+    "cn": "报时广场",
+    "kind": "Clock and kiosks",
+    "at": [
+      -164,
+      -0.0,
+      -96
+    ],
+    "rect": [
+      -181,
+      -119,
+      34,
+      36
+    ],
+    "height": 16,
+    "threshold": "Clock forecourt at grade",
+    "case": "03",
+    "zone": "West Pier",
+    "cell": [
+      -3,
+      -2
+    ],
+    "view": [
+      -160.74,
+      -85.561,
+      -169.0,
+      6.626,
+      -104.0,
+      0.126
+    ],
+    "references": [
+      "S031",
+      "S059",
+      "J010",
+      "J041",
+      "J056",
+      "J058",
+      "J094",
+      "J123",
+      "V107",
+      "V110",
+      "A056",
+      "C019",
+      "C025",
+      "B008",
+      "C287"
+    ],
+    "kit": [
+      "src/west.js",
+      "src/dials.js",
+      "src/traces/quay.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Treat the brick tower as a clock that can be read from the approach to the west. Put the small reflective cart in its shadow.",
+    "blocking": "Spread the square around the stepped base. Keep two clear paths around the tower so the service grille and the reverse side of the tea cart are distinct angles.",
+    "lighting": "In the morning, give the stone apron a pink edge. Use the darker grille surround as a visual rest before the small brass fittings.",
+    "interaction": "Question Wen and frame either the service grille or the cart mirror. Use the reflected handoff to establish the timing of the bell.",
+    "change": "The photograph opens a reverse view of the exchange. The tower and ferry lamps become timing references for the next reconstruction.",
+    "acceptance": "Walk all four faces of the base. Compare the moving hand and the mirror from opposite sides, including a shallow approach where the reflection should end."
+  },
+  {
+    "id": "L10",
+    "name": "West Ferry",
+    "cn": "西渡口",
+    "kind": "Ferry hall",
+    "at": [
+      -223,
+      -2.212,
+      -102
+    ],
+    "rect": [
+      -238,
+      -119,
+      35,
+      17
+    ],
+    "height": 8,
+    "threshold": "South door, west wicket by the promenade",
+    "case": "03",
+    "zone": "West Pier",
+    "cell": [
+      -4,
+      -2
+    ],
+    "view": [
+      -230.8,
+      -89.2,
+      -222,
+      1.94,
+      -105.1
+    ],
+    "references": [
+      "S064",
+      "S074",
+      "J010",
+      "J059",
+      "J086",
+      "J094",
+      "V103",
+      "B141",
+      "B143",
+      "B145",
+      "B153",
+      "B164",
+      "E093",
+      "E115",
+      "E116",
+      "E124"
+    ],
+    "kit": [
+      "src/west.js",
+      "src/traces/quay.js",
+      "src/dials.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Stretch a glazed waiting hall parallel to the road. Keep the barrier low enough to see the horizon and the top of a queue.",
+    "blocking": "Approach from the southwest and use the sheltered south door. Make the two ticket lanes visually distinct. Leave room to turn around behind the gates.",
+    "lighting": "Cool dawn light falls through the roof of the hall, against the warm glass of the gate reader. Green is reserved for a positive gate event in the story.",
+    "interaction": "Talk to Nan and photograph the gate mirror or the stub reader. Follow the retained paper and the changes of lamp inside the print.",
+    "change": "A successful gate event can belong to a different traveller. Nan’s recollection of the crossing changes after the hearing.",
+    "acceptance": "Compare the reflected and direct lanes in first person. Make sure the timestamp can be read without standing in a gate. Confirm the return path to Clock Road stays clear."
+  },
+  {
+    "id": "L11",
+    "name": "Net Loft",
+    "cn": "织网间",
+    "kind": "Repair shed",
+    "at": [
+      -212,
+      -2.61,
+      42
+    ],
+    "rect": [
+      -228,
+      23,
+      32,
+      19
+    ],
+    "height": 8,
+    "threshold": "South sliding door on north quay",
+    "case": "03",
+    "zone": "West Pier",
+    "cell": [
+      -4,
+      0
+    ],
+    "view": [
+      -219.18,
+      50.16,
+      -209,
+      -0.47,
+      42.019
+    ],
+    "references": [
+      "S031",
+      "S074",
+      "J082",
+      "J085",
+      "J130",
+      "V103",
+      "V110",
+      "B000",
+      "B004",
+      "B008",
+      "E213",
+      "E216",
+      "E221",
+      "E225"
+    ],
+    "kit": [
+      "src/west.js",
+      "src/traces/quay.js",
+      "src/traces/rubber.js",
+      "src/traces/returns.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Hang loose netting to break up the long shed. A single yellow boot against green sliding doors gives the missing worker a presence even before Bao appears.",
+    "blocking": "Open the street side toward the quay. Align hanging net diamonds with the counting rail. Keep the hasp to one side of the threshold and put the boot under the jamb.",
+    "lighting": "Break a stripe of dawn light through the shed. Use wet, dark soles and a hollow cuff to give scale to the yellow rubber. The tally tags must remain legible in shade.",
+    "interaction": "Speak to Bao, frame the boot or the door hasp, and inspect the hanging tags. In the last dive slide the small counting tab to check who can witness the release.",
+    "change": "The surviving shed shows two boots and six recorded shifts, two boots with a blank column or one boot and a broken lock.",
+    "acceptance": "Approach from the quay. Confirm there are six tally tags when the print is active. Inspect the soles at close range and verify that the result persists after changing files."
+  },
+  {
+    "id": "L12",
+    "name": "Needle Bridge",
+    "cn": "穿针桥",
+    "kind": "Footbridge",
+    "at": [
+      -164,
+      -2.091,
+      90
+    ],
+    "rect": [
+      -169,
+      48,
+      10,
+      84
+    ],
+    "height": 6.8,
+    "threshold": "North and south ramps",
+    "case": "06",
+    "zone": "Tide Basin",
+    "cell": [
+      -3,
+      1
+    ],
+    "view": [
+      -164.2,
+      108.0,
+      -164.0,
+      -0.34,
+      71.0
+    ],
+    "references": [
+      "S059",
+      "S060",
+      "S042",
+      "S043",
+      "J010",
+      "J086",
+      "J094",
+      "RJ12",
+      "V307",
+      "C119",
+      "C138",
+      "C148",
+      "C149",
+      "B118",
+      "B122",
+      "B135",
+      "B138",
+      "B190"
+    ],
+    "kit": [
+      "src/harbor.js",
+      "src/downpour.js",
+      "src/traces/waterline.js",
+      "src/traces/returns.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Make a straight crossing feel longer with pairs of diagonal steel braces. Give the tide staff a distinct silhouette against the reflection below.",
+    "blocking": "Leave the middle clear for a bicycle. Span the basin on two approaches and a central support. Place the inspection lamp opposite the graduated staff.",
+    "lighting": "Repeat the lamps in moving water. In rain break the reflection at the curb and maintain a red or blue edge on the marks at night.",
+    "interaction": "Walk the bridge with Old Ma nearby, ride across or photograph the tide staff or lamp. Establish what the examiner can verify without exposing a witness.",
+    "change": "A weather sleeve at the post can hold a cropped record, an exposed frame or a sealed envelope. The current decision appears even on a later free-roam visit.",
+    "acceptance": "Cycle the length in both directions. Check guard constraints, scale marks at a shallow angle, the gap between the two shadows in the rain and the reverse crossing at night."
+  },
+  {
+    "id": "L13",
+    "name": "Engine Hall",
+    "cn": "机房档案馆",
+    "kind": "Film archive",
+    "at": [
+      -116,
+      -3.0,
+      138
+    ],
+    "rect": [
+      -140,
+      138,
+      48,
+      26
+    ],
+    "height": 11,
+    "threshold": "North roller door, public bay",
+    "case": "04",
+    "zone": "Tide Basin",
+    "cell": [
+      -2,
+      2
+    ],
+    "view": [
+      -112.06,
+      128.11,
+      -116.0,
+      1.316,
+      138.0
+    ],
+    "references": [
+      "S063",
+      "J130",
+      "V103",
+      "D414",
+      "D416",
+      "D421",
+      "D508",
+      "D590",
+      "E072",
+      "E073"
+    ],
+    "kit": [
+      "src/tide.js",
+      "src/traces/filmcase.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "A former machine room turned archive. Let closely spaced circular can edges describe both the repetitive labor of a projectionist and the scale of the loss.",
+    "blocking": "Hold a public bay under the green sign. Lead the visitor from the inspection lamps to the camera and the rows of cans beyond. Break each long shelf run with a cross aisle.",
+    "lighting": "Two warm bulbs need separate reflected dots on the dark glass. Use low lateral grazing light across the punch marks so their count survives at the lowest preset.",
+    "interaction": "Photograph the inspection bench or its glass. Check both lamps, follow the punches around the rim and read the tea number. Use the rack ends as a frame for portraits.",
+    "change": "At intake the reel has already been submitted for disposal. During the visit the bases are still in reach. The lid color alone gives an unreliable account of which roll survives.",
+    "acceptance": "Stand inside each end aisle and turn through a full circle in third person. Verify that the desk labels and the timing board never overlap in the close view."
+  },
+  {
+    "id": "L14",
+    "name": "Tide Cinema",
+    "cn": "潮声影院",
+    "kind": "Auditorium + booth",
+    "at": [
+      -24,
+      -3.0,
+      138
+    ],
+    "rect": [
+      -47,
+      138,
+      42,
+      30
+    ],
+    "height": 12.4,
+    "threshold": "North ticket lobby, booth stair",
+    "case": "04",
+    "zone": "Tide Basin",
+    "cell": [
+      -1,
+      2
+    ],
+    "view": [
+      -11.032,
+      128.521,
+      -24.0,
+      2.393,
+      138.0,
+      0.099
+    ],
+    "references": [
+      "S061",
+      "S062",
+      "J033",
+      "J096",
+      "J118",
+      "B083",
+      "B084",
+      "D783",
+      "E238",
+      "E239",
+      "E243",
+      "E244",
+      "E247",
+      "XB06",
+      "XC03",
+      "XC06",
+      "XC11"
+    ],
+    "kit": [
+      "src/tide.js",
+      "src/portals.js",
+      "src/leisure.js",
+      "src/traces/filmcase.js",
+      "src/traces/returns.js"
+    ],
+    "levels": [
+      "Street",
+      "Projection booth"
+    ],
+    "direction": "Build a lit vertical name against the wet facade. The grand scale outside should make the one missing credit on a scrap of paper inside feel painfully small.",
+    "blocking": "Walk under the marquee past twin ticket hatches into the auditorium. Keep a west lift and an east flight to the high projection window. Place the screen on the far south wall.",
+    "lighting": "Start with a cream and oxblood marquee. Step down to warm aisle light, then a much cooler screen. Preserve the projectionist’s fingers against the glass when the projector blooms.",
+    "interaction": "Use the lobby or booth control to show an album image. In the fourth case, compare the changeover frame, retain the paired bases and decide what the audience will see.",
+    "change": "The closing acknowledgment, a sealed can or an uncredited screening reflects the decision. Keep the result legible after a player changes the slide or starts a different file.",
+    "acceptance": "Reach the booth from each side and return without resetting. Check the selected print from the back and front rows, then reenter from the street in rain."
+  },
+  {
+    "id": "L15",
+    "name": "Reed Tea",
+    "cn": "苇茶铺",
+    "kind": "Tea shop",
+    "at": [
+      44.03,
+      -3.0,
+      138
+    ],
+    "rect": [
+      35,
+      138,
+      14,
+      13
+    ],
+    "height": 7.6,
+    "threshold": "North queue window",
+    "case": "04",
+    "zone": "Tide Basin",
+    "cell": [
+      0,
+      2
+    ],
+    "view": [
+      37.121,
+      130.526,
+      41.945,
+      -0.668,
+      137.941
+    ],
+    "references": [
+      "S040",
+      "S031",
+      "J017",
+      "J018",
+      "J093",
+      "J095",
+      "A061",
+      "C003",
+      "E049",
+      "XC07"
+    ],
+    "kit": [
+      "src/tide.js",
+      "src/leisure.js",
+      "src/serving.js",
+      "src/traces/filmcase.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "The smallest stop on the cinema walk should reward a close lens. Fit the exchange into the width of a cup, a chrome edge and a white scrap lid.",
+    "blocking": "Keep the north-facing pickup shelf open to the sidewalk. Hold people waiting for orders to one side of the path between the archive and the cinema.",
+    "lighting": "Set soft green lettering above a pale timber counter. The mirrored seam must return a narrow highlight even when the street has gone completely blue.",
+    "interaction": "Order a cold drink or investigate the damp sleeve below the film cans. Read the arrow, confirm the handoff of order 38 and track the ring left by the cup.",
+    "change": "The white lid sits on the wrong base. A water crescent and the two perforations stay with the original. Returning with that fact changes how the booth is read.",
+    "acceptance": "Make a clean handheld exposure from the near curb. Check both order service and case access from either approach. The label and its reverse must have opposite reading directions."
+  },
+  {
+    "id": "L16",
+    "name": "Sea Wall",
+    "cn": "听潮堤",
+    "kind": "Promenade",
+    "at": [
+      0,
+      -3.0,
+      174
+    ],
+    "rect": [
+      -64,
+      170,
+      124,
+      13
+    ],
+    "height": 1.2,
+    "threshold": "Low ramp at the central rail",
+    "case": "all",
+    "zone": "Tide Basin",
+    "cell": [
+      0,
+      2
+    ],
+    "view": [
+      -2.593,
+      179.337,
+      2.23,
+      -1.26,
+      186.187
+    ],
+    "references": [
+      "S059",
+      "S060",
+      "S042",
+      "S043",
+      "J010",
+      "J094",
+      "B090",
+      "B097",
+      "B101",
+      "B113",
+      "B118",
+      "B122",
+      "B135",
+      "B138",
+      "B202",
+      "B203",
+      "B216",
+      "E115",
+      "RJ12",
+      "XE03"
+    ],
+    "kit": [
+      "src/tide.js",
+      "src/esplanade.js",
+      "src/harbor.js",
+      "src/launch.js",
+      "src/steer.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Leave one generous stretch of horizon between the water gardens and the working quays. The small launch and its wake should give the player a reason to look up from street level.",
+    "blocking": "Layer a sheltered seat, long planted walk, plank edge and low landing. Maintain a clear east–west run for bicycles and a perpendicular pedestrian route to the middle pier.",
+    "lighting": "Let changing daylight read through reflection length. Build a distinct wet edge and warm pools under the shelter. Hold detail in the hills against the late orange sky.",
+    "interaction": "Sit under shade, frame a photograph over the lamps, or board at the central dock. Take the helm or choose one of the other two piers and let the launch approach it.",
+    "change": "The water surface, sky reflection and shoreline lighting follow the period and weather controls. A player at the rail can watch vessels pass through the opening.",
+    "acceptance": "Cross at full cycle speed without clipping a bench. Dock from both directions and disembark onto a dry surface. Check the horizon in a low, wide photograph from the pier."
+  },
+  {
+    "id": "L17",
+    "name": "Old Platform",
+    "cn": "旧站台",
+    "kind": "Rail park",
+    "at": [
+      224,
+      -0.857,
+      42
+    ],
+    "rect": [
+      185,
+      21,
+      78,
+      21
+    ],
+    "height": 6.5,
+    "threshold": "South gate, platform is public park",
+    "case": "05",
+    "zone": "East Rail",
+    "cell": [
+      3,
+      0
+    ],
+    "view": [
+      220.59,
+      46.772,
+      224.635,
+      1.274,
+      31.346
+    ],
+    "references": [
+      "S064",
+      "S074",
+      "S075",
+      "J094",
+      "A121",
+      "B079",
+      "B082",
+      "V103",
+      "E115"
+    ],
+    "kit": [
+      "src/rail.js",
+      "src/heritage.js",
+      "src/traces/last.js",
+      "src/traces/returns.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Treat the retired line as a park built by its neighbors. Retain the exposed service hardware and a carriage with an open door. Give the handmade sign equal weight to the station name.",
+    "blocking": "Use the southern entrance for the decision point. Separate the pedestrian arrow and delivery turn. Let the old canopy connect carriage seating, platform edge and the sightline to the yard.",
+    "lighting": "Read dark catenary shapes against mist. Let green signal glass, enamel and a board painted by hand survive the transition to the predawn freight run.",
+    "interaction": "Step inside the coach and take a seat. Examine the route request, signal and painter’s work. Divert the run with a staffed receipt or rely on an unobserved siding.",
+    "change": "A repainted arrow confirms the recorded handoff. An incomplete record leaves the wrong driver exposed. In the unchanged park the painter’s chair is empty.",
+    "acceptance": "Approach from the crane stair and from the south. Check side clearance at the carriage door. Compare the two signal sequences with sound muted before accepting the route."
+  },
+  {
+    "id": "L18",
+    "name": "Courier Bay",
+    "cn": "榕东寄件处",
+    "kind": "Parcel counter",
+    "at": [
+      205,
+      0.0,
+      0
+    ],
+    "rect": [
+      192,
+      -16,
+      26,
+      16
+    ],
+    "height": 6.2,
+    "threshold": "South dispatch window",
+    "case": "05",
+    "zone": "East Rail",
+    "cell": [
+      3,
+      0
+    ],
+    "view": [
+      200.143,
+      10.767,
+      205.0,
+      2.631,
+      -0.343
+    ],
+    "references": [
+      "S031",
+      "S056",
+      "J083",
+      "A203",
+      "E077",
+      "E081",
+      "C034",
+      "XC06"
+    ],
+    "kit": [
+      "src/rail.js",
+      "src/serviceVan.js",
+      "src/traces/last.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Build a tired dispatch office beside an active parcel apron. Every broad surface gets one readable interruption, such as a loader’s chalk line or the worn edge of a locker.",
+    "blocking": "Place R-2 and the charging log on different planes of the south frontage. Reserve space to frame the side of a van and a second angle through the dispatch window.",
+    "lighting": "Keep paper warm under the counter lamp and metal cool in the lane. Preserve dark gaps in the body stripe and the seam between two calendar dates.",
+    "interaction": "Read the first release after the rota change. Check the driver signature, spare keys and the meaning of the repeating signal. Compare the stripe against the earlier exit view.",
+    "change": "The dispatch log crosses midnight. One opening belongs to yesterday. Solid and broken side markings separate the authorized van from its spare even when both lamps are off.",
+    "acceptance": "Photograph both angles with the van present. Verify that a player can infer the date rollover from the written record without a running clock or any audio."
+  },
+  {
+    "id": "L19",
+    "name": "East Line",
+    "cn": "榕东站",
+    "kind": "Metro + concourse",
+    "at": [
+      238,
+      3.6,
+      -102
+    ],
+    "rect": [
+      212,
+      -126,
+      54,
+      24
+    ],
+    "height": 5.8,
+    "threshold": "Concourse stairs and lift beside B exit",
+    "case": "05",
+    "zone": "East Rail",
+    "cell": [
+      3,
+      -2
+    ],
+    "view": [
+      233.192,
+      -90.023,
+      238.0,
+      5.92,
+      -102.0
+    ],
+    "references": [
+      "S064",
+      "S074",
+      "J059",
+      "J033",
+      "J124",
+      "B165",
+      "B167",
+      "B170",
+      "B172",
+      "B179",
+      "B182",
+      "B184",
+      "B186"
+    ],
+    "kit": [
+      "src/rail.js",
+      "src/portals.js",
+      "src/traces/last.js"
+    ],
+    "levels": [
+      "Street",
+      "Transfer gallery"
+    ],
+    "direction": "Build an active transfer hall as the modern counterpart to the community rail park. Let the large red B and the split of the exit signs orient players before they open a file.",
+    "blocking": "Set the main doors south. Hold a shallow run of ticket machines off the circulation line. Bring an east flight and a lift together above the same transfer aisle.",
+    "lighting": "Use white strips behind deep navy lettering. Keep the bright ceiling away from the vehicle marking. The identifying symbols need distinct shapes under reduced saturation.",
+    "interaction": "Check exit shapes and the vehicle stripe. Read a shift ticket against the time of the last train. Walk up to the gallery for a second reading of the gates.",
+    "change": "A departure late yesterday supplies the starting event for today’s release. The parked van provides an alibi that depends on a split in the stripe.",
+    "acceptance": "Trace a route from the south doors to each of the B approaches and back. Verify the exit marks from seated height and while running through the threshold."
+  },
+  {
+    "id": "L20",
+    "name": "Glass House",
+    "cn": "海镜大厦",
+    "kind": "Office tower",
+    "at": [
+      -106,
+      2.175,
+      -102
+    ],
+    "rect": [
+      -122,
+      -130,
+      32,
+      28
+    ],
+    "height": 55,
+    "threshold": "South lobby, lift to floor 12",
+    "case": "06",
+    "zone": "North Bank",
+    "cell": [
+      -2,
+      -2
+    ],
+    "view": [
+      -114.216,
+      -86.161,
+      -106.0,
+      10.47,
+      -102.0
+    ],
+    "references": [
+      "S063",
+      "S066",
+      "S055",
+      "J064",
+      "J063",
+      "E055",
+      "E063",
+      "E065",
+      "E067",
+      "A222",
+      "B101",
+      "B113"
+    ],
+    "kit": [
+      "src/north.js",
+      "src/portals.js",
+      "src/traces/waterline.js"
+    ],
+    "levels": [
+      "Street",
+      "Floor 12"
+    ],
+    "direction": "Stack a glass office above tiled roofs. The high room needs enough scale to lose the distinction between a working window and the reflected city, then give it back in a tabletop model.",
+    "blocking": "Start with a long lobby axis to a lift. On twelve, hold the southern blind bank opposite the miniature. Give the west edge a physical notch and keep the skyline visible in the gaps.",
+    "lighting": "Stagger the blind ends. Pair cool window reflections with a warmer desk plane. The reflection puzzle must also work from the printed, low-glare miniature.",
+    "interaction": "Use the lobby lift. Compare the real and reflected arrays, inspect the west notch, then locate the after-hours mark that tells you which register received a protected print.",
+    "change": "The version on public display omits a protected detail. A separate filing path survives in the reconstruction and leads to the reading room across the rise.",
+    "acceptance": "Check lift orientation and the drop at every window. Hold the inspection view from both sides of the miniature and solve it with screen effects reduced."
+  },
+  {
+    "id": "L21",
+    "name": "Public Records",
+    "cn": "市民档案室",
+    "kind": "Reading room",
+    "at": [
+      -32,
+      3.6,
+      -102
+    ],
+    "rect": [
+      -49,
+      -124,
+      34,
+      22
+    ],
+    "height": 13,
+    "threshold": "South public vestibule",
+    "case": "06",
+    "zone": "North Bank",
+    "cell": [
+      -1,
+      -2
+    ],
+    "view": [
+      -44.7,
+      -89.9,
+      -32.7,
+      7.73,
+      -106.1
+    ],
+    "references": [
+      "S052",
+      "S053",
+      "S067",
+      "J098",
+      "J042",
+      "E072",
+      "E073",
+      "D414",
+      "D416",
+      "V202",
+      "XC07"
+    ],
+    "kit": [
+      "src/north.js",
+      "src/traces/waterline.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Make the records room feel trustworthy. Use a patient rhythm of wood and brass, visibly handled ledgers and seal pads whose modest wear can undo a carefully prepared lie.",
+    "blocking": "Enter through the south vestibule. Keep the public route at the front desk. Rack ends give the research tables a separate rhythm and preserve a view back to the door.",
+    "lighting": "Rake warm light across paper fibers and pressed impressions. Leave a distinct dark notch in the die. Use a plain, neutral work light for the close view.",
+    "interaction": "Compare the triangular after-hours impression with its stamp. Reverse the damaged side correctly and follow the signed tide instruction to the bridge.",
+    "change": "The public notice and a private copy disagree. The second record makes a witnessed, confidential correction possible without putting every face on display.",
+    "acceptance": "Confirm that the die and impression read as a mirrored pair. Check the door from the revised arrival angle with the bus shelter, trees and any rain in frame."
+  },
+  {
+    "id": "L22",
+    "name": "Basin Steps",
+    "cn": "潮池石阶",
+    "kind": "Water landing",
+    "at": [
+      -68,
+      -2.0,
+      90
+    ],
+    "rect": [
+      -78,
+      76,
+      16,
+      28
+    ],
+    "height": 1.1,
+    "threshold": "Quay at the east end of the basin",
+    "case": "06",
+    "zone": "Tide Basin",
+    "cell": [
+      -2,
+      1
+    ],
+    "view": [
+      -69.35,
+      84.907,
+      -87,
+      -2.627,
+      91.55
+    ],
+    "references": [
+      "S059",
+      "S060",
+      "J094",
+      "B000",
+      "B004",
+      "B008",
+      "B009",
+      "B010",
+      "B190",
+      "B203",
+      "C022",
+      "E115",
+      "E116"
+    ],
+    "kit": [
+      "src/basin.js",
+      "src/harbor.js",
+      "src/roads.js",
+      "src/viewfinder.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Open a western view down the working basin from just above the water. Keep the opposite quay and bridge in the same composition so the player can mentally connect both shores.",
+    "blocking": "From Tide Lane, descend either granite flight past the flowering masonry beds. The timber boardwalk meets the two flights at the edge. Keep three places to sit back from the rail.",
+    "lighting": "Carry wall color down into a broken reflection. Pick out a thin raised edge with grazing light. Lower contrast at the far end so bridge rails never become a black strip.",
+    "interaction": "Sit facing the harbor, read the launch log or use the 100 mm scope. Take a free album picture of Needle Bridge. Leave at the same step without spending a case exposure.",
+    "change": "Skiffs pitch at their moorings. Paired paper lanterns illuminate the lower walk at night. Watch the reflections split in rain or compare the log with evidence at the bridge.",
+    "acceptance": "Walk the perimeter with forward input held. Check every boundary from low and high ground. Compare a midday frame and a night frame from the same dry position."
+  },
+  {
+    "id": "L23",
+    "name": "Letter Lane",
+    "cn": "安信里",
+    "kind": "Residential court",
+    "at": [
+      -13.831,
+      0.292,
+      -13.303
+    ],
+    "rect": [
+      -28.89,
+      -32.62,
+      23.57,
+      19.98
+    ],
+    "height": 9.78,
+    "threshold": "Narrow passage beside South Street Tea. The gate opens to a shared yard.",
+    "case": "01",
+    "zone": "Salt Street",
+    "cell": [
+      -1,
+      -1
+    ],
+    "offset": [
+      -8,
+      -16
+    ],
+    "view": [
+      -13.822,
+      -14.121,
+      -14.55,
+      2.761,
+      -23.316
+    ],
+    "references": [
+      "S031",
+      "S028",
+      "A168",
+      "A169",
+      "A174",
+      "A079",
+      "A144",
+      "C035",
+      "V510",
+      "XF02"
+    ],
+    "kit": [
+      "src/letter.js",
+      "src/climbers.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Pull away from the busy shop row into an uneven brick court. Let laundry, planting and two doors facing one another establish how long the people here have shared the yard.",
+    "blocking": "Thread past South Street Tea. Flare the narrow entry into a yard that rises gently away from the shops. Fit the benches inside the perimeter, clear of the central crossing.",
+    "lighting": "Break the upper outline with chimney pots and plants. Warm bands of sky reach the lower wall through the roof gaps. Preserve cool, soft shade at the seat.",
+    "interaction": "Walk in from the bend, sit down for a quiet view and frame a visit from door height. Photograph the slice of Salt Street through the entry arch.",
+    "change": "Cloth motion, window light and street traffic vary during a second visit. Give the player enough quiet between the lane and the investigation to notice small changes.",
+    "acceptance": "Approach from the west face of the studio. Inspect the sloping threshold, the soffit above the gate and the player’s knees while seated. Leave by the same path."
+  },
+  {
+    "id": "L24",
+    "name": "Sprout Milk Tea",
+    "cn": "青芽茶饮",
+    "kind": "Takeaway and tables",
+    "at": [
+      30.96,
+      -0.143,
+      12
+    ],
+    "rect": [
+      25,
+      12,
+      12,
+      13.97
+    ],
+    "height": 10.69,
+    "threshold": "North-facing serving bay. Pedestrian side entrance by the menu.",
+    "case": "02",
+    "zone": "Salt Street",
+    "cell": [
+      0,
+      0
+    ],
+    "offset": [
+      4,
+      11
+    ],
+    "view": [
+      26.421,
+      5.733,
+      30.832,
+      2.297,
+      12.117
+    ],
+    "references": [
+      "S040",
+      "S028",
+      "S031",
+      "J093",
+      "A061",
+      "C003",
+      "C006",
+      "XC09",
+      "XC10"
+    ],
+    "kit": [
+      "src/sprout.js",
+      "src/serving.js",
+      "src/leisure.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "An everyday meeting place where the counter is visible from the sidewalk. Pair the projecting name with fine timber strips, a small printed menu and a wall of local photographs.",
+    "blocking": "Bring the north-facing service bay forward and set the entrance beside it. Leave room by the indoor counter to order without backing into occupied stools.",
+    "lighting": "Work in pale greens with a honey edge on the table tops. Keep enough transmitted light through the cups to reveal the topping. Suppress glare over the wall prints.",
+    "interaction": "Order at either counter. Try each recipe, choose a street stool or sit inside, then take a picture of a companion’s empty place against the street.",
+    "change": "A fresh order appears in the serving view. Daylight pulls across the timber wall while the street reflections shift with the rain. The two service points share one menu.",
+    "acceptance": "Use both ordering points on foot. Exit during a serving and return to the correct side of the counter. Sit at the short and tall seats and inspect foot clearance."
+  },
+  {
+    "id": "L25",
+    "name": "South Precinct",
+    "cn": "南区警务站",
+    "kind": "Interviews and watch room",
+    "at": [
+      109.287,
+      -0.143,
+      12
+    ],
+    "rect": [
+      88,
+      12,
+      41.71,
+      29.18
+    ],
+    "height": 23.45,
+    "threshold": "Through the vehicle court to the lit entry on the right.",
+    "case": "06",
+    "zone": "North Quay",
+    "cell": [
+      1,
+      0
+    ],
+    "offset": [
+      1,
+      11
+    ],
+    "view": [
+      106.78,
+      6.351,
+      111.025,
+      4.071,
+      17.331
+    ],
+    "references": [
+      "S051",
+      "S052",
+      "S053",
+      "S047",
+      "RJ13",
+      "D416",
+      "E072",
+      "V202",
+      "XC07",
+      "XF04"
+    ],
+    "kit": [
+      "src/precinct.js",
+      "src/civic.js",
+      "src/monitorWall.js",
+      "src/watch.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "A sober civic block behind a vehicle court. In the watch room the whole ward fits onto a few lit panes. Let the contrast in scale carry the unease of being observed.",
+    "blocking": "Enter on the right and follow the public strip toward interviews, intake and the bank of screens. Keep the camera console walkable from both ends of the desk.",
+    "lighting": "Cool overhead panels and dark monitor surrounds pull attention to the feeds. Preserve highlight detail when cutting from a nighttime room to the lit center of a square.",
+    "interaction": "Read the interview and intake ledgers. Switch among six street feeds, pan, zoom and save a frame to the free-roam album. Return to the same spot by the controls.",
+    "change": "Each view draws the district at the current period. A saved feed remains independent of the three investigation slots. Its label should identify the selected street.",
+    "acceptance": "Open every feed in order at night. Check shadow refresh, return angle and field of view. Make sure a saved still omits the console controls and survives a reload."
+  },
+  {
+    "id": "L26",
+    "name": "Ridge Hospital",
+    "cn": "岭北医院",
+    "kind": "Waiting hall and ward",
+    "at": [
+      38.56,
+      3.6,
+      -102
+    ],
+    "rect": [
+      25,
+      -136,
+      31,
+      34
+    ],
+    "height": 20.66,
+    "threshold": "Sheltered south drop-off with level access on the right.",
+    "case": "03",
+    "zone": "North Ridge",
+    "cell": [
+      0,
+      -2
+    ],
+    "offset": [
+      0,
+      -14
+    ],
+    "view": [
+      34.234,
+      -93.644,
+      39,
+      7.685,
+      -108.348
+    ],
+    "references": [
+      "S048",
+      "S049",
+      "J079",
+      "J080",
+      "V304",
+      "V305",
+      "B165",
+      "E067"
+    ],
+    "kit": [
+      "src/hospital.js",
+      "src/civic.js",
+      "src/ward.js",
+      "src/album.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "A public waiting room gives way to a small ward where one man can see only a wall. The empty frame next to his bed is a quiet reason to return to the shore.",
+    "blocking": "Use the covered drop-off, level entry, chair rows, collection board and visitor station as a continuous path to the curtained beds. Keep the bedside shelf within reach.",
+    "lighting": "Hold clinical white around the board and soften the daylight at the curtain. Use a warm strip of wood around the tiny photograph to separate it from the wall.",
+    "interaction": "Take a visitor slip, check the queue, draw the curtain and read the request at bed one. Bring a view of the sea back from the promenade and put it in the frame.",
+    "change": "The selected picture stays at the bedside. Moving the curtain changes the view across the ward. The family’s request offers a small act of kindness outside the case route.",
+    "acceptance": "Check every curtain from its open and closed side. Leave and revisit the photograph. Compare the chair heights and verify the threshold from the passenger drop-off."
+  },
+  {
+    "id": "L27",
+    "name": "Lantern Guildhall",
+    "cn": "灯海商会",
+    "kind": "Hall and assembly room",
+    "at": [
+      -120.571,
+      4.714,
+      -177
+    ],
+    "rect": [
+      -144.715,
+      -177,
+      48.473,
+      40.883
+    ],
+    "height": 17.32,
+    "threshold": "Enter through the gate at the north end of the lantern court.",
+    "case": "04",
+    "zone": "Bell Hill",
+    "cell": [
+      -2,
+      -3
+    ],
+    "offset": [
+      -0.58,
+      15
+    ],
+    "view": [
+      -116.915,
+      -182.291,
+      -120.743,
+      9.643,
+      -160.15
+    ],
+    "references": [
+      "S024",
+      "S025",
+      "S026",
+      "S027",
+      "A056",
+      "C025",
+      "V402"
+    ],
+    "kit": [
+      "src/guildhall.js",
+      "src/paperlights.js",
+      "src/portals.js"
+    ],
+    "levels": [
+      "Street",
+      "Assembly room"
+    ],
+    "direction": "Cap the northern terrace with a formal hall. Use a paired stair and a deep center axis for ceremony. The hand-sized transfer plaque should tie the building back to the film archive.",
+    "blocking": "Enter from the north. Keep the gate, court, doors and assembly balcony aligned. Connect both sides of the ground hall to the upper level around an opening.",
+    "lighting": "Layer moving red paper, thin brass rims and warm reflected color on dark stone. Keep the fixed stair lights readable with every pendant dimmed.",
+    "interaction": "Read the first transfer record, operate the keeper’s light control and climb either stair. From above, compose the lantern strings across the hall and courtyard in one view.",
+    "change": "Switching the pendants changes the entire approach and persists between visits. Wind sets adjacent lanterns out of phase. The plaque explains who once kept the film cans.",
+    "acceptance": "Climb left and descend right, then reverse. Walk the entire upper rail and check the opening. Reload at night and confirm the chosen light state."
+  },
+  {
+    "id": "L28",
+    "name": "Freight Gantry",
+    "cn": "东货场吊架",
+    "kind": "Loading deck",
+    "at": [
+      268.826,
+      -0.154,
+      12.478
+    ],
+    "rect": [
+      264.22,
+      12.478,
+      10.45,
+      29.246
+    ],
+    "height": 11.25,
+    "threshold": "The external stair reaches a loading deck above the rail yard.",
+    "case": "05",
+    "zone": "Rail Yard",
+    "cell": [
+      4,
+      0
+    ],
+    "offset": [
+      -2,
+      11
+    ],
+    "view": [
+      268.619,
+      7.81,
+      268.602,
+      3.918,
+      17.554
+    ],
+    "references": [
+      "S042",
+      "S074",
+      "A121",
+      "B079",
+      "V103"
+    ],
+    "kit": [
+      "src/gantry.js",
+      "src/hoist.js",
+      "src/portals.js"
+    ],
+    "levels": [
+      "Street",
+      "Gantry deck"
+    ],
+    "direction": "Give the east end a working silhouette of steel lattice and a moving bridge crane. The pipes and magnet should take visual priority over distant static freight.",
+    "blocking": "Approach on the public side of the rails. Climb to the operator deck above the tunnel and follow the guarded walk past a dispatch note to the crane controls.",
+    "lighting": "Reflectors catch the edge of each fourth step. Keep a warm, weathered top to the deck and dark voids under the diagonal braces. Floodlight the two landing marks equally.",
+    "interaction": "Read the dispatch note. Move the bridge and trolley, settle the sway and lift the pipes. Switch overhead, transfer the load, then return it to the other cradle.",
+    "change": "Cables pivot with the magnet. Loaded and empty cradles swap their collision response after a completed transfer. Leaving mid-cycle returns the pipes to the source.",
+    "acceptance": "Miss a pickup while moving and repeat at rest. Exit with the load raised, then complete a transfer in each direction. Check the deck edge and both stair returns."
+  },
+  {
+    "id": "L29",
+    "name": "Salt Gallery",
+    "cn": "盐街影廊",
+    "kind": "Camera repair and photo gallery",
+    "at": [
+      8.647,
+      -0.143,
+      12
+    ],
+    "rect": [
+      -3.55,
+      12,
+      14.1,
+      10.93
+    ],
+    "height": 9.71,
+    "threshold": "Enter at the east bay. Climb the stair and turn left for the balcony.",
+    "case": "01",
+    "zone": "Salt Street",
+    "cell": [
+      0,
+      0
+    ],
+    "offset": [
+      0,
+      16
+    ],
+    "view": [
+      3.9,
+      6.69,
+      8.7,
+      3.74,
+      13.5
+    ],
+    "references": [
+      "S018",
+      "S019",
+      "J005",
+      "X407",
+      "RK16",
+      "E244",
+      "XB06",
+      "XC04",
+      "XC08",
+      "XC09"
+    ],
+    "kit": [
+      "src/balcony.js",
+      "src/portals.js"
+    ],
+    "levels": [
+      "Street",
+      "Salt gallery"
+    ],
+    "direction": "Face the studio across the bend with an older camera shop. Small barrels, open film backs and the technician’s bench should tell a story at arm’s length.",
+    "blocking": "Enter at the east bay. Turn left at the head of the return stair. Carry a narrow balcony west over the neighboring arcade to a clear view back to the sign.",
+    "lighting": "Use a broken strip of shadow from the slats. Choose brushed metal, worn leather and dark timber for the work surfaces. Separate the gallery prints from daylight behind them.",
+    "interaction": "Examine the bench, sit along the upper walk, or use a long lens to photograph the studio across Salt Street. Frame an earlier street shot from above.",
+    "change": "The balcony gives a second reading of the same lane as deliveries and light pass underneath. A rainy visit shifts the brightest detail from signs to reflected sky.",
+    "acceptance": "Reach the farthest west section of the rail and step back down normally. Test camera clearance under the cornice and at the glazed lookout with a wide lens."
+  },
+  {
+    "id": "L30",
+    "name": "Egret News",
+    "cn": "鹭湾报刊亭",
+    "kind": "Press and postcards",
+    "at": [
+      16.44,
+      0,
+      0.284
+    ],
+    "rect": [
+      13.939,
+      -5.021,
+      4.18,
+      5.103
+    ],
+    "height": 3.64,
+    "threshold": "Order a print at the counter under the green and yellow awning.",
+    "case": "04",
+    "zone": "Salt Street",
+    "cell": [
+      0,
+      0
+    ],
+    "offset": [
+      7,
+      -30
+    ],
+    "view": [
+      14.06,
+      4.47,
+      16.7,
+      2.07,
+      -0.28
+    ],
+    "references": [
+      "S018",
+      "J005",
+      "RE05",
+      "A203",
+      "A093",
+      "D508"
+    ],
+    "kit": [
+      "src/press.js",
+      "src/newsprint.js",
+      "src/postcard.js",
+      "src/album.js"
+    ],
+    "levels": [
+      "Street"
+    ],
+    "direction": "Fit the smallest landmark into the street frontage. A green and yellow awning, a rack of folded newspapers and one bright print in a service slot should read at walking speed.",
+    "blocking": "Place the work surface at the southern edge of the stall, behind a shallow rain cover. Hold enough sidewalk for service without blocking the bend or the route to the gallery.",
+    "lighting": "Keep white borders warm and matte. Fold soft contact shadows under the rack, awning and paper. Avoid a glowing blank rectangle before the first print.",
+    "interaction": "Choose a street photograph, write a short message and pick a postmark. Put the postcard on the counter or save the composed JPEG. The empty album gives camera instructions.",
+    "change": "A finished postcard appears on the shelf in the 3D world. The print inherits the weather, viewpoint and hour of the photograph even after the district changes.",
+    "acceptance": "Test the first visit with no photographs, then use a portrait crop and a long note. Check the saved card, counter copy, letterforms and a second order."
+  }
+]

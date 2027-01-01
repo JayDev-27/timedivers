@@ -79,7 +79,7 @@ const locals=[
  [235.975,-105.589,.617,'bo','Bo','Night driver','I brought home hot buns. They’d gone cold by the time the clinic called. What did the display over Exit B show?',5],
  [-108.349,-103.414,.627,'clerk','Fei','Receptionist','The lift goes straight up. She sat beside the blinds with a pair of scissors and a sheet of black paper.',6],
  [-31.677,-105.814,.014,'examiner','Yang','Records clerk','The metal stamp is cut backwards. I keep the first good impression here until somebody comes to claim it.',6],
- [-71.65,85.071,-1.981,'artist','Hui','Print seller','Look along the line of the lamps. The bridge hides the second railing behind the first from here.']
+ [-71.555,91.339,1.843,'artist','Hui','Print seller','Look along the line of the lamps. The bridge hides the second railing behind the first from here.']
 ]
 // Paths are straight segments on public ground. Movement turns at the end of each route.
 const walkers=[

@@ -141,7 +141,7 @@ function supper({root,action,frame}){
 export const suppers={'01A':supper,'01B':dispatch,'01C':arcade}
 
 function dispatch({root,action,frame}){
- action(1,'Turn it over','Someone turned an ID against the post. Is the collector still on duty?','page',.53)
+ action(1,'Turn it over','Someone turned that badge against the post. Is the collector still on duty?','page',.53)
  frame(0,[-108.66,.973,-.426],[-108.619,.422,-.978],39)
  frame(1,[-103.427,1.038,-1.245],[-103.42,.874,-1.819],39)
  frame(2,[-109.309,1.246,-.696],[-109.55,1.064,-1.479],41)

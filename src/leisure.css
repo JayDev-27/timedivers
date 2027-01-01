@@ -60,9 +60,6 @@
 .shooting #helm,.album-open #helm,.reading #helm,#map:not([hidden])~#helm{visibility:hidden}
 @media(max-height:550px),(max-width:760px){#helm{padding:7px 12px;top:4%;left:auto;right:3%;max-width:56vw}#helm small,#helm p{display:none}#helm nav button{padding:5px 8px;font-size:11px}#helm #range{font-size:13px}}
 
-#map nav.routing{display:flex;gap:0;margin:0 0 0 auto;padding:3px;border:1px solid #d7c9b0;border-radius:6px}
-#map nav.routing button{background:none;border:none;color:#245451;backdrop-filter:none}
-#map nav.routing button[aria-pressed=true]{background:#295851;color:#fffaeb}
 #navigator{position:absolute;left:2.7%;bottom:calc(4% + 7px);display:flex;align-items:center;gap:10px;pointer-events:none}
 #navigator #radar{position:relative;width:clamp(117px,11vw,166px);height:auto;aspect-ratio:1;border:2px solid #fff2ceca;border-radius:50%;padding:0;overflow:hidden;box-shadow:0 2px 15px #0e150f70;pointer-events:auto;opacity:.942}
 #radar canvas{display:block;width:100%;height:100%}
@@ -74,8 +71,7 @@
 #turn button{position:absolute;right:0;top:0;border:0;background:none;padding:3px 7px;pointer-events:auto;font-size:18px}
 #hud:has(#navigator:not([hidden])) #hint{display:none}
 @media(max-width:1110px){#navigator{bottom:calc(4% + 50px)}#turn strong{font-size:17px}}
-@media(max-width:870px){#map #placeHover{display:none}#map .routing button{font-size:11px;padding:6px}#map .atlas header{gap:6px}#map .atlas h1{font-size:21px}}
-@media(max-width:670px){#map .atlas header small{display:none}#map .atlas h1{font-size:18px}#exitMap{font-size:10px;padding:8px}#navigator{bottom:92px}#navigator #radar{width:94px}#turn{max-width:44vw}#turn strong{font-size:15px}}
+@media(max-width:670px){#navigator{bottom:92px}#navigator #radar{width:94px}#turn{max-width:44vw}#turn strong{font-size:15px}}
 @media(max-height:470px){#navigator #radar{width:73px}#navigator{bottom:19%}#turn{padding:4px 22px 4px 10px}#turn strong{font-size:14px}#turn small{font-size:10px}}
 
 

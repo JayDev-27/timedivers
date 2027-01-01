@@ -1,10 +1,17 @@
+import {cast,lines} from './lines.js'
+import {say,openVoices,voiceReport} from './dialogue.js'
+import {footstep,footing,footAudio} from './foley.js'
+import {stride,advance,planted} from './stride.js'
+import {covered} from './downpour.js'
+import {openLibrary} from './library.js'
+import {groupPhoto} from './groupPhoto.js'
 import {lensControls} from './viewfinder.js'
 import {intake,reprise} from './episodes.js'
 import {tickTraces} from './traces/start.js'
 import {macroLens} from './macro.js'
 import {clockTick,clockTime,rewindClock} from './dials.js'
 import {studioLink} from './channel.js'
-import {connect} from './drama.js'
+import {handclap,connect} from './drama.js'
 import {partnership} from './partners.js'
 import {nextPeriod,timeChange,movingLight,evolve,studioBounce} from './climate.js'
 import {controlsHUD} from './instruments.js'
@@ -50,7 +57,7 @@ import {investigation} from './journal.js'
 import {startEcho,endEcho,afterCase} from './echo.js'
 import {sound} from './sound.js'
 import {T,scene,camera,renderer,canvas,sun,visibleSectors,streamProps,lightPool,blocked,v,clamp,pi} from './engine.js'
-import {player,teleport,third,changeView,track} from './actor.js'
+import {player,teleport,third,changeView,track,chooseRole,currentRole,isReader,playableCast} from './actor.js'
 import {studio,ground,height,floor} from './quarter.js'
 import {northBank} from './north.js'
 import {eastRail} from './rail.js'
@@ -62,7 +69,7 @@ import {districtMap} from './map.js'
 import {paths,coastline} from './roads.js'
 import {closestLift,useLift,clearLevel,inside,changeFloor,enterLevel,levelName} from './portals.js'
 import {waterfront,tide,closeToWater} from './harbor.js'
-import {draw,profile} from './film.js'
+import {draw,profile,prepareCast} from './film.js'
 import {lane} from './lane.js'
 import {blocks} from './city.js'
 const $=s=>document.querySelector(s)
@@ -72,7 +79,10 @@ const load=async(n,text)=>{
  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
 }
 await load(9,'Opening the case files')
-const [data,cases,evidence,proofs]=await Promise.all(['district','cases','evidence','reconstructions'].map(name=>fetch('plan/data/'+name+'.json').then(r=>r.json())))
+const [data,cases,evidence,proofs]=await Promise.all([
+ ...['district','cases','evidence','reconstructions'].map(name=>fetch('plan/data/'+name+'.json').then(r=>r.json())),
+ openLibrary().then(openVoices)
+])
 await load(17,'Building the old town')
 rainWard(data);studio();lane();blocks(data);streetLife()
 await load(25,'Following the coast')
@@ -85,8 +95,8 @@ ground(data);promenade();grow();growBorders()
 await load(52,'Meeting the neighbours')
 streetCast(evidence);kitchens()
 const keys=new Set(),params=new URLSearchParams(location.search)
-let hud,hoops,service,photos,localAction,watch,viewing=null
-let dirty=10,yaw=0,pitch=0,phase=0,drag=null,lens=false,period=0
+let hud,hoops,service,photos,localAction,watch,viewing=null,scopeReturn=null
+let dirty=10,yaw=0,pitch=0,drag=null,lens=false,period=0
 const look=(x,z,tx,ty,tz,asThird)=>{
  crane.leave();watch?.leave()
  if(passenger)getOff()
@@ -101,33 +111,13 @@ const look=(x,z,tx,ty,tz,asThird)=>{
  teleport(x,z,yaw)
  if(third()&&!lens)pitch=asThird??clamp(pitch*.40-.061,-.236,.139)
 }
+function studioHome(){clearLevel();look(-1.975,-12.321,-3.202,1.767,-13.571)}
 function home(){clearLevel();if(third())look(4.527,8.248,-1.317,2.42,0,-.052);else look(5.82,10.65,-1.386,2.95,0)}
 home()
 const go=place=>{
  clearLevel()
  if(place.id==='L01')return home()
  if(place.view)return look(...place.view)
- if(place.id==='L02')return look(-13.345,5.043,-20.635,1.94,13.471)
- if(place.id==='L03')return look(-43.987,7.195,-39.104,2.62,-.089)
- if(place.id==='L04')return look(-113.648,8.312,-106,2.197,-.84)
- if(place.id==='L05')return look(54.368,8.379,48.743,2.341,-.31)
- if(place.id==='L06')return look(102.433,-107.146,89.055,5.716,-115.401,-.085)
- if(place.id==='L07')return look(145.41,-93.42,143,8.124,-102)
- if(place.id==='L08')return look(20.64,-49.3,19.67,5.186,-64)
- if(place.id==='L09')return look(-160.74,-85.561,-169,6.626,-104,.126)
- if(place.id==='L10')return look(-214.139,-91.686,-224,.87,-103)
- if(place.id==='L11')return look(-206.549,50.134,-212.894,.426,42.152)
- if(place.id==='L15')return look(37.121,130.526,41.945,-.668,137.941)
- if(place.id==='L13')return look(-112.06,128.11,-116,1.316,138)
- if(place.id==='L14')return look(-11.032,128.521,-24,2.393,138,.099)
- if(place.id==='L16')return look(-2.593,179.337,2.23,-1.26,186.187)
- if(place.id==='L17')return look(220.59,46.772,224.635,1.274,31.346)
- if(place.id==='L18')return look(200.143,10.767,205,2.631,-.343)
- if(place.id==='L19')return look(233.192,-90.023,238,5.92,-102)
- if(place.id==='L20')return look(-114.216,-86.161,-106,10.47,-102)
- if(place.id==='L21')return look(-26.615,-89.616,-32,8.27,-102)
- if(place.id==='L22')return look(-69.601,90.52,-114,-4.162,85.11)
- if(place.id==='L12')return look(-164.2,108,-164,-.34,71)
  const [x,y,z]=place.at,side=place.rect[1]===z?-1:1
  look(x,z+side*7,x,y+2.37,z)
 }
@@ -140,29 +130,31 @@ function chooseView(){
  if(third()&&!atStart)pitch=-.093
  redraw()
 }
-if(params.has('third')||!params.has('first')&&!params.has('view')&&!params.has('reader')&&!params.has('desk'))chooseView()
+if(params.has('third')||!params.has('first')&&!params.has('view')&&!params.has('reader')&&!params.has('desk')&&!params.has('portrait'))chooseView()
 if(params.get('level')==='yard'&&params.has('view'))enterLevel(footbridge)
 if(params.get('level')==='assembly'&&params.has('view'))enterLevel(guildLevel)
 if(params.get('level')==='gallery'&&params.has('view'))enterLevel(upper)
 if(params.has('view'))look(...params.get('view').split(',').map(Number))
-if(params.has('reader'))look(-1.975,-12.321,-3.202,1.767,-13.571)
+if(params.has('reader'))studioHome()
+if(params.has('portrait'))look(-3.32,-12.446,-3.413,1.338,-11.538)
 if(params.has('desk'))look(-1.829,-1.482,-2.413,1.775,-3.603)
 if(params.has('place'))go(data.places.find(p=>p.id===params.get('place'))||data.places[0])
 const map=$('#map')
 let guide
-const refreshMap=districtMap(data,cases,(p,pin)=>{
+const refreshMap=districtMap(data,cases,evidence,(p,pin)=>{
  if(p){
   if(pin)guide.pin(p)
-  else {guide.pin(null,true);go(p)}
+  else {guide.pin(null,true);go(p);arrival()}
  }
  toggle()
 })
-function stop(){keys.clear();drag=null;canvas.style.cursor='grab'}
+function arrival(){const el=$('#pulse');el.className='';void el.offsetWidth;el.className='approach'}
+function stop(){keys.clear();planted();drag=null;canvas.style.cursor='grab'}
 configureDirector(stop)
 function toggle(){
  if(hoops?.active)hoops.end()
  if(journal.inDive())return journal.current()
- zoom(false);redraw();map.hidden=!map.hidden;stop();if(!map.hidden)refreshMap()
+ zoom(false);redraw();map.hidden=!map.hidden;stop();if(!map.hidden)refreshMap(guide?.manual?.id||journal.navigation())
 }
 function light(requested,seconds=0,wet=weather()){
  const next=typeof requested==='number'
@@ -181,35 +173,42 @@ function zoom(on){
  if(value&&riding)park()
  if(value&&hoops?.active)hoops.end()
  if(value&&journal.inDive())return journal.current()
+ if(!value&&scopeReturn){
+  const s=scopeReturn;scopeReturn=null
+  yaw=s.yaw;pitch=s.pitch;teleport(s.x,s.z,yaw)
+ }
  redraw();lens=value;finder.enable(lens)
 }
 function face(x,z,tx,ty,tz){
  yaw=Math.atan2(x-tx,z-tz);pitch=clamp(Math.atan2(ty-player.y,Math.hypot(tx-x,tz-z)),-1.47,1.47)
  track(performance.now()/1000,.016,0,0,yaw,pitch,lens);camera.updateMatrixWorld();redraw()
 }
-let normalTime=0,normalWeather=0,normalView=false,lookHold=0
+let normalTime=0,normalWeather=0,normalView=false,normalReader=false,lookHold=0
 const macro=macroLens(redraw)
 const journal=investigation({
  macro,finder,
  cases,evidence,proofs,places:data.places,look,go,face,redraw,stop,lens:zoom,
  receive:(src,details)=>photos.receive(src,$('#name').textContent,$('.sector').textContent,['Afternoon','Noon','Dusk','Night','Dawn'][period],details),
- setRoute:id=>{$('#caseRoute').value=id},
+ pin:p=>guide.pin(p),
+ setRoute:id=>{$('#caseRoute').value=id;guide?.pin(null,true)},
  intake:(story,done)=>{
    clockTime(story);home();intake(team,story,light,()=>{home();done()})
  },
  returnShot:(story,state,done)=>reprise(team,story,state,done),
- connect:opts=>connect(team,opts),
+ studioHome,
+ connect:opts=>{studioHome();connect(team,opts)},
  guide:found=>link.announce(found),
  repeat:()=>link.repeat(),
  stage:(f,a,photo,found)=>{
-  normalTime=period;normalWeather=weather();normalView=third()
+  normalTime=period;normalWeather=weather();normalView=third();normalReader=isReader()
+  chooseRole(false);roleHUD(true)
   changeView(yaw,false);rewindClock(f)
   const hour=+f.answer.split(':')[0]
   const wet=f.id[1]==='6'?f.id==='06C'?1:2:f.id[1]==='5'?2:0
   light(hour>=20||hour<4?3:hour<9?4:hour>=18?2:0,0,wet)
   startEcho(f,a);assignment(f,a);link.start(f,a,photo,found)
  },
- unstage:()=>{rewindClock();changeView(yaw,normalView);link.stop();assignment();endEcho();light(normalTime,0,normalWeather)},
+ unstage:()=>{chooseRole(normalReader);roleHUD(false);rewindClock();changeView(yaw,normalView);link.stop();assignment();endEcho();light(normalTime,0,normalWeather)},
  restoreWorld:afterCase,
  onCase:(story,state)=>{clockTime(story);afterCase(story,state)}, 
  flash:k=>{let p=$('#pulse');p.className='';void p.offsetWidth;p.className=k},
@@ -229,12 +228,40 @@ function viewPrint(target,frame,tx,ty,tz){
 }
 const team=partnership({journal,album:openAlbum,redraw})
 const link=studioLink(team,redraw)
+const identity=$('#identity')
+function roleHUD(inPrint=journal.inDive()){
+ const role=currentRole(),to=role==='lu'?'cheng':'lu'
+ identity.dataset.role=role
+ identity.querySelector('span').textContent=cast[role]
+ const hint=inPrint?'Read as Lu Guang':'Play as '+cast[to]
+ $('#switchKey').firstChild.nodeValue=hint+' '
+ identity.setAttribute('aria-label',hint+' (K)');identity.title=hint+' (K)'
+}
+function switchRole(){
+ if(directing()||journal.isOpen()||lens||pause.active||title.active||!map.hidden||photos.active)return
+ hud?.close()
+ if(journal.inDive()){
+  const shadowHour=period,shadowWeather=weather()
+  link.read({relay:journal.relay,
+    resume:()=>light(shadowHour,0,shadowWeather),
+    studio:()=>light(normalTime,0,normalWeather)})
+  return
+ }
+ chooseRole(!isReader());roleHUD()
+ const who=currentRole(),line=lines[who].switch
+ say(who,line,'role');journal.toast(cast[who]+'　·　'+line,1510)
+ redraw()
+}
+$('#switchKey').onclick=identity.onclick=switchRole
+if(params.has('lu'))chooseRole(true)
+roleHUD()
 guide=streetGuide(data,journal,toggle)
 if(params.has('to'))guide.pin(params.get('to'))
 photos=cabinet({restored:journal.restored,study:team.study,stop,redraw,toast:journal.toast,casePrints:journal.prints,
  project(){viewPrint('cinema',[-30.966,151.984],-26,1.92,167.073)},
  showMount(){viewPrint('lounge',[-2.837,-14.087],-2.786,2.403,-11.175)}
 })
+const sitting=groupPhoto({team,receive:photos.receive,period:()=>period,redraw,toast:journal.toast})
 watch=controlRoom({redraw,stop,receive:photos.receive,period:()=>period})
 if(params.has('crane')){
  enterLevel(footbridge);look(265.492,24.761,265.489,5.835,26.42)
@@ -278,7 +305,13 @@ function takeBike(fromRack=false,override=null){
 }
 $('#bikeKey').onclick=()=>takeBike()
 hoops=freeThrow({aim:(a,b)=>{yaw=a;pitch=b},stop,redraw})
+function scope(x,z){
+ scopeReturn={x:player.x,z:player.z,yaw,pitch}
+ stop();zoom(true);look(x,z,-164,-.018,90)
+ finder.telephoto();sound('request')
+}
 function interact(){
+ if(finder.mounted)return zoom(false)
  if(viewing)return leavePrint()
  if(service.active)return service.close()
  if(hoops.active)return hoops.end()
@@ -288,7 +321,7 @@ function interact(){
  if(riding)return takeBike()
  if(!lens&&!journal.inDive()&&localAction){
    const {kind}=localAction
-   if(kind==='field')return useObject(localAction,{watch,album:openAlbum,toast:journal.toast,redraw,stop,talk:journal.talk,player,light,sound})
+   if(kind==='field')return useObject(localAction,{watch,scope,album:openAlbum,toast:journal.toast,redraw,stop,talk:journal.talk,player,light,sound})
    if(kind==='basket')return pantry.change(localAction.id)
    if(kind==='bus')return catchBus(localAction.call)
    if(kind==='pier')return embark(localAction.dock)
@@ -308,7 +341,7 @@ function prompt(){
  let el=$('#act')
  localAction=null
  if(viewing){el.textContent='E　·　Step away';return}
- if(crane.active||hoops.active||riding||sailing||service.active||passenger){el.textContent='';return}
+ if(directing()||crane.active||hoops.active||riding||sailing||service.active||passenger){el.textContent='';return}
  if(lounging){el.textContent=lens?'':'E　·　Stand up';return}
  if(lens||journal.inDive()||el.textContent)return
  let n=neighbour(),a=shopNear(),seat=closestSeat(),goods=pantry.near()
@@ -335,7 +368,7 @@ const title=front({journal,cases,stop,settings:()=>pause.open(true),free(){
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
  if(!window.ready||directKey(e)||pause.key(e)||title.key(e)||e.repeat)return
- if(!map.hidden){if(e.code==='Escape'||e.code==='KeyM')toggle();return}
+ if(!map.hidden){if(!e.defaultPrevented&&(e.code==='Escape'||e.code==='KeyM'&&e.target?.tagName!=='INPUT'))toggle();return}
  if(crane.key(e)||watch.key(e)||photos.key(e)||service.key(e))return
  if(!journal.isOpen()&&!lens&&busKey(e))return
  if(!journal.isOpen()&&boatKeys(e))return
@@ -344,9 +377,11 @@ window.addEventListener('keydown',e=>{
  if(!journal.isOpen()&&finder.key(e))return
  if(journal.key(e))return
  if(e.code==='Escape'&&!lens&&!viewing&&!lounging){pause.open();return}
+ if(e.code==='KeyK')return switchRole()
  if(e.code==='KeyP')return openAlbum()
  if(viewing&&['KeyW','KeyS','KeyD','KeyA','ArrowUp','ArrowDown','Escape'].includes(e.code))leavePrint()
  if(lounging&&['KeyW','KeyS','KeyD','KeyA','ArrowUp','ArrowDown','Escape'].includes(e.code)&&!(lens&&e.code==='Escape'))leaveSeat()
+ if(finder.mounted&&['KeyW','KeyS','KeyD','KeyA','KeyB'].includes(e.code))zoom(false)
  if(e.code==='KeyB'){takeBike();return}
  if(riding&&e.code==='KeyH'){sound(riding.motor?'moped':'bell');return}
  if((riding||sailing)&&e.code==='Space')e.preventDefault()
@@ -416,7 +451,10 @@ if(params.has('boat')){
 function controls(dt,t){
  let f=press('KeyW')-press('KeyS')+press('ArrowUp')-press('ArrowDown'),r=press('KeyD')-press('KeyA')
  const p=player,ox=p.x,oz=p.z
- if(crane.active){
+ if(finder.mounted){
+  yaw+=(press('ArrowLeft')-press('ArrowRight'))*dt*.414
+  pitch=clamp(pitch+(press('ArrowUp')-press('ArrowDown'))*dt*.348,-1.47,1.47)
+ }else if(crane.active){
   // The trolley camera is applied after the actor is hidden.
  }else if(watch.active){
   watch.update(dt)
@@ -443,14 +481,22 @@ function controls(dt,t){
   }
  }else{
  yaw+=(press('ArrowLeft')-press('ArrowRight'))*dt*1.85
- const k=dt*(press('ShiftLeft')||press('ShiftRight')?5.36:2.52)/Math.max(1,Math.hypot(f,r))
+ const k=dt*(press('ShiftLeft')||press('ShiftRight')?5.36:2.26)/Math.max(1,Math.hypot(f,r))
  const dx=(Math.cos(yaw)*r-Math.sin(yaw)*f)*k,dz=(-Math.sin(yaw)*r-Math.cos(yaw)*f)*k
  if(dx&&canStep(p.x,p.z,p.x+dx,p.z))p.x+=dx
  if(dz&&canStep(p.x,p.z,p.x,p.z+dz))p.z+=dz
  changeFloor(p.x,p.z)
- let before=phase;phase+=Math.hypot(p.x-ox,p.z-oz)*4.7
- if(Math.floor(phase/pi)!==Math.floor(before/pi))sound('foot')
- p.y+=((floor(p.x,p.z)+1.66+((f||r)&&prefs.motion?.024*Math.sin(phase):0))-p.y)*(1-Math.exp(-dt*21))
+ const side=advance(Math.hypot(p.x-ox,p.z-oz),dt)
+ const ground=floor(p.x,p.z)
+ if(side){
+  const x=p.x+Math.cos(yaw)*side*.128,z=p.z-Math.sin(yaw)*side*.128
+  const surface=footing(data,x,z,ground)
+  const inside=surface==='wood'||surface==='carpet'||surface==='tile'
+  const under=covered(x,ground+.75,z)||!weather()&&inside
+  const wet=weather()===1?1:weather()===2?.498:0
+  footstep(surface,side,stride.force,under,wet,inside,isReader())
+ }
+ p.y+=((ground+1.66+(prefs.motion?stride.bob:0))-p.y)*(1-Math.exp(-dt*22))
  }
  yaw+=updateBus(dt,journal.inDive()||lens&&!passenger&&!!journal.status.case)
  pantry.tick(journal.inDive());boatClock(t,dt,period)
@@ -473,6 +519,7 @@ T.DefaultLoadingManager.onProgress=(_,done,total)=>{
 }
 sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true
 T.DefaultLoadingManager.onLoad=()=>{sun.shadow.needsUpdate=true;window.completeScene=true;redraw()}
+prepareCast(await playableCast())
 let current,seaUpdate=0
 function run(t){
  const dt=clamp((t-last)*.001,.001,.081)
@@ -500,7 +547,7 @@ function run(t){
   item.visible=(camera.position.x-c[0])**2+(camera.position.z-c[1])**2<c[2]**2
  }
  clockTick(t*.001,period);tickTraces(t*.001,dt)
- inMotion(t*.001,dt);camera.updateMatrixWorld();moveSky(t*.001);service.update(t*.001);hoops.update(t*.001,dt,yaw);wind(t*.001,camera);gardenWind(camera);seaside(camera.position);boil(t*.001);rainClock(t*.001);sideLight(t*.001,period,studioBounce());tide(t*.001,period,weather()===1);publicLife(t*.001,dt,lens,macro.active||watch.active||directing()?camera.position:player);team.update(t*.001,dt);draw();link.draw(t*.001,dt);watch.after()
+ inMotion(t*.001,dt);camera.updateMatrixWorld();moveSky(t*.001);service.update(t*.001);hoops.update(t*.001,dt,yaw);wind(t*.001,camera);gardenWind(camera);seaside(camera.position);boil(t*.001);rainClock(t*.001);sideLight(t*.001,period,studioBounce());tide(t*.001,period,weather()===1);publicLife(t*.001,dt,lens,macro.active||watch.active||directing()?camera.position:player);team.update(t*.001,dt);draw();link.draw(t*.001,dt);watch.after();sitting.after()
  journal.update(lens,lift)
  prompt();guide.render(t*.001)
  pause.counter(t)
@@ -514,7 +561,7 @@ function run(t){
  if(frames%3===0){
   const q=player
   let p=data.places.find(({rect:[x,z,w,h]})=>q.x>=x&&q.z>=z&&q.x<=x+w&&q.z<=z+h)||data.places.reduce((a,b)=>Math.hypot(b.at[0]-q.x,b.at[2]-q.z)<Math.hypot(a.at[0]-q.x,a.at[2]-q.z)?b:a)
-  if(q.z>-.5&&q.z<9.477&&q.x>=-5.337&&q.x<=5.993)p=data.places[0]
+  if(q.z>-.5&&q.z<11.277&&q.x>=-5.337&&q.x<=5.993)p=data.places[0]
   if(sailing||q.z>=170&&q.z<=185)p=data.places[15]
   if(levelName()===upper&&current!==upper){current=upper;$('#name').textContent='Salt Gallery';$('.sector').textContent='盐街影廊'}
   else if(levelName()===footbridge&&current!==footbridge){current=footbridge;$('#name').textContent=footbridge;$('.sector').textContent='东货场'}
@@ -522,5 +569,5 @@ function run(t){
   else if(![upper,footbridge,guildLevel].includes(levelName())&&current!==p){$('#name').textContent=p.name;$('.sector').textContent=p.cn;current=p}
  }
 }
-window.game={finder,macro,team,link,movingLight,get period(){return period},pause,title,mouse,crane,guide,watch,localStops,pantry,get passenger(){return passenger},get coach(){return coach},get sailing(){return sailing},service,photos,get localAction(){return localAction},get seat(){return lounging},hoops,weather,switchWeather,fleet,takeBike,get ride(){return riding},castList,journal,interact,light,zoom,clear,canStep,floor,renderer,camera,scene,look,home,data,go,run,profile,redraw,player,chooseView}
+window.game={get role(){return link.consulting?'lu':currentRole()},handclap,voiceReport,footAudio,stride,finder,macro,team,link,movingLight,get period(){return period},pause,title,mouse,crane,guide,watch,localStops,pantry,get passenger(){return passenger},get coach(){return coach},get sailing(){return sailing},service,photos,get localAction(){return localAction},get seat(){return lounging},hoops,weather,switchWeather,fleet,takeBike,get ride(){return riding},castList,journal,interact,light,zoom,clear,canStep,floor,renderer,camera,scene,look,home,data,go,run,profile,redraw,player,chooseView}
 renderer.setAnimationLoop(run)

@@ -6,7 +6,7 @@ function reels({root,action,frame}){
  frame(0,[-118.698,-1.485,142.829],[-118.637,-1.853,143.117],41)
  frame(1,[-113.674,-1.412,142.504],[-113.267,-1.713,143.074],44)
  frame(2,[-112.766,-1.431,142.927],[-112.938,-1.942,143.352],44)
- action(0,'Wind the leader','The splice goes past so fast. Wind back to the first clear strip.','shutter',1.623)
+ action(0,'Wind the leader','The splice goes past so fast. Rewind to the first clear strip.','shutter',1.623)
  const roll=group(root,-118.561,-1.859,143.103,[0,pi])
  part(roll,'Perforated leader',g=>{
     g.box(0,-.003,0,1.177,.006,.133,0x351713)

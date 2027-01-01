@@ -1,4 +1,4 @@
-"""Validate the paper design with Python 3.9+. Does not run the proposed game.
+"""Validate the authored story, floor survey and game data with Python 3.9+.
 Usage: python3 plan/tests/check_plan.py [--verify-files] [--report]
 """
 from collections import defaultdict, Counter
@@ -6,6 +6,7 @@ from itertools import product, permutations, combinations
 from pathlib import Path
 import sys, math, json, hashlib, struct
 from heapq import heappush, heappop
+from xml.etree import ElementTree as ET
 
 root=Path(__file__).resolve().parents[2]
 data=root/"plan/data"
@@ -142,6 +143,66 @@ def verify_asset(path):
     assert all(x.get("mode",4)==4 for x in p)
     return dict(file=path.name,bytes=len(raw),meshes=len(m["meshes"]),vertices=sum(m['accessors'][v["attributes"]["POSITION"]]["count"] for v in p),triangles=sum(m['accessors'][v["indices"]]["count"]//3 for v in p),skins=len(m.get('skins',[])),animations=len(m.get("animations",[])),morphs=sum(len(v.get("targets",[])) for v in p),textures=textures,extensions=m.get("extensionsUsed"),meta=m["asset"]["extras"])
 
+def check_survey(district,cases):
+    places=read("locations.json")
+    authored={p["id"]:p for p in district["places"]}
+    survey=read("survey.json")
+    sheets=survey["sheets"]
+    assert set(authored)==set(sheets)=={p["id"] for p in places}
+    assert len(places)==30
+    points=walkable=levels=0
+    for site in places:
+        name=site["id"]
+        for key,value in authored[name].items():
+            assert site.get(key)==value,(name,key)
+        assert all((root/item).is_file() for item in site["kit"]),name
+        assert (root/"assets/interface/ward"/(name+".jpg")).is_file()
+        assert site["levels"]==[s["name"] for s in sheets[name]]
+        for s in sheets[name]:
+            levels+=1
+            x,z,w,h=s["rect"]
+            cols,rows=s["grid"]
+            assert math.isclose(cols*s["step"],w) and math.isclose(rows*s["step"],h)
+            points+=cols*rows
+            walkable+=s["open"]
+            assert 0<s["open"]<=cols*rows
+            assert all(x<=a<=x+w and z<=b<=z+h for a,b,*rest in s["spots"])
+            # The SVG and the in-game chart rely on non-overlapping run lengths.
+            mask=bytearray(cols*rows)
+            for key in ["void","walls","margin"]:
+                for a,b,across,down in s[key]:
+                    assert 0<=a<a+across<=cols and 0<=b<b+down<=rows,(name,key)
+                    for j in range(b,b+down):
+                        start=j*cols+a
+                        assert not any(mask[start:start+across]),(name,key,start)
+                        mask[start:start+across]=bytes([1])*across
+            assert mask.count(0)==s["open"],(name,s["name"])
+    assert survey["total"]==dict(points=points,passable=walkable)
+    files=["Egret-Ward"]+list(authored)
+    evidence=read("evidence.json")
+    for story in cases:
+        files.append("Case-"+story["id"])
+        for f in story["frames"]:
+            marks=evidence[f["id"]]
+            sheet=next(s for s in sheets[f["at"]] if s["name"]==marks["level"])
+            x,z,w,h=sheet["rect"]
+            for item in marks["views"]+marks["clues"]:
+                for key in ["stand","target"]:
+                    u,v=item[key][0],item[key][-1]
+                    assert x<=u<=x+w and z<=v<=z+h,(f["id"],key,u,v)
+            for view in f["views"]:
+                assert (root/"assets/interface/angles"/(view["id"]+".jpg")).is_file()
+    for name in files:
+        raw=(root/"plan/maps"/(name+".svg")).read_text(encoding="utf-8")
+        assert not any(t in raw for t in ("undefined","NaN","Infinity","<script")),name
+        svg=ET.fromstring(raw)
+        assert svg.tag=="{http://www.w3.org/2000/svg}svg" and svg.get("viewBox"),name
+    book=read("production.json")
+    for chapter in book["chapters"]:
+        assert all((root/f).is_file() for f in chapter["files"])
+        assert all(0<n<=len(book["sources"]) for n in chapter["sources"])
+    return dict(places=len(places),levels=levels,drawings=len(files),samples=points,walkable=walkable)
+
 def main():
     cs=read("cases.json"); district=read("district.json")
     # references/ is optional (local studies, excluded from the public build), so
@@ -149,6 +210,7 @@ def main():
     character_path=root/"references/anime_character__chen_xiaoshi.glb"
     character=verify_asset(character_path) if character_path.is_file() else "skipped: optional references/ not included"
     summary=dict(cases=[check_case(c) for c in cs],map=check_district(district,cs),character=character)
+    summary['survey']=check_survey(district,cs)
     locations_path=data/"locations.json"
     if "--verify-files" in sys.argv and (root/"references/INDEX.json").is_file() and locations_path.is_file():
         images=json.loads((root/"references/INDEX.json").read_text(encoding="utf-8"))

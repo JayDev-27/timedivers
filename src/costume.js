@@ -1,26 +1,47 @@
 import {pi,mix,sin,cos,pow,abs,max,fade,tint,clamp,part,sheet,inkMaterial,gauss,section} from './drawing.js'
-const white=0xf8f2eb,navy=0x353443,flax=0xe0e3dd,graphite=0x515b70,russet=0x983f48,lead=0x544746
-export const measurements=ling=>ling?{eyes:1504,shoulder:1308,span:145,arm:242,forearm:229,waist:990,hip:866,skin:0xf1c1a8}:{eyes:1645,shoulder:1418,span:176,arm:272,forearm:251,waist:1015,hip:917,skin:0xeec4af}
+const white=0xf8f2eb,navy=0x353443,flax=0xe0e3dd,graphite=0x565f6d,russet=0x983f48,lead=0x544746
+export const measurements=ling=>ling?{eyes:1504,shoulder:1308,span:145,arm:242,forearm:229,waist:990,hip:866,skin:0xf1c1a8}:{eyes:1623,shoulder:1439,span:176,arm:272,forearm:251,waist:1015,hip:917,skin:0xeec4af}
 export function dress(group,ling){
  const {shoulder,eyes,waist,skin}=measurements(ling),back=sheet(),line=sheet()
  const collar=ling?white:flax
  const trace=(f,d,col,N=20)=>line.strand(Array.from({length:N+1},(_,i)=>f(i/N).slice(0,3)),d,col,N+3)
- back.ring([[shoulder-44,104,62,0,-14],[shoulder+12,77,54,0,-21],[shoulder+58,52,43,0,-28],[eyes-124,43,43,0,-23],[eyes-82,42,44,0,-25],[eyes-38,52,53,0,-23]],
-  (u,v)=>tint(skin,(.98-.31*fade(.48,.86,v))*(.89+.1*cos(u*6.28))),40,18)
+ if(ling){
+  back.ring([[shoulder-44,104,62,0,-14],[shoulder+12,77,54,0,-21],[shoulder+58,52,43,0,-28],[eyes-124,43,43,0,-23],[eyes-82,42,44,0,-25],[eyes-38,52,53,0,-23]],
+   (u,v)=>tint(skin,(.98-.31*fade(.48,.86,v))*(.89+.1*cos(u*6.28))),40,18)
+ }else{
+  // The upper trapezius broadens into the collar. The short taper under
+  // the ear remains behind the jaw when Lu inclines his head to the paper.
+  back.ring([[1374,114,59,0,-19],[1424,83,55,0,-22],[1456,61,49,0,-22],[1482,49,44,0,-21],
+    [1503,46,44,0,-23],[1528,46,45,0,-25],[1557,49,46,0,-26],[1591,57,54,0,-25],[1607,52,47,0,-23]],
+    skin,76,34,([x,y,z],a,v)=>{
+     const throat=gauss(x,13)*fade(-4,16,z)*gauss(y-1519,19)
+     const tendon=gauss(abs(x)-30-(y-1510)*.216,6)*fade(-21,5,z)
+     const jaw=fade(1492,1543,y+16*cos(a))
+     return [x+1.29*sin(a)*tendon,y,z+2.5*throat+1.37*tendon,
+       tint(skin,.765-.268*jaw+.066*cos(a)+.034*throat-.029*tendon)]
+    })
+ }
  const top=ling?
   [[960,104,78,-5],[997,104,76,-6],[1027,112,81,-7],[1044,113,79,-8],[1116,119,89,-5],[1189,127,101,-1],[1233,131,111,-4],[1268,137,96,-8],[1310,157,77,-14],[1337,134,65,-19],[1369,53,50,-22],[1371,46,48,-22]]:
   [[868,149,102,1],[899,151,103,0],[936,143,101,2],[948,148,102,0],[967,143,95,1],[1035,131,94,-2],[1170,133,97,-6],[1265,142,105,-5],[1324,153,104,-6],[1416,178,89,-12],[1443,155,79,-14],[1466,91,71,-18],[1484,57,53,-19]]
  const high=top.at(-1)[0],bottom=top[0][0]
  function knit(a,y,off=0){
   const [,rx,d,z]=section(top,y)
-  const step=sin(3.343*a+y/81)+.5*cos(5.67*a-y/38)
+  const step=sin(3*a+y/81)+.5*cos(6*a-y/38)
   const strength=ling?gauss(y-1055,75):gauss(y-974,99)
   const f=strength*(.47*sin(a*13.5+y/22)+.358*cos(a*14+y/9)+.76*cos(y/7.54+a*6.1))+step*.21
-  return [(rx+f*3.2)*sin(a),y,z+(d+f*3.6)*cos(a)+off,tint(ling?white:graphite,(.926+.121*f)*(.959+.041*cos(a*3.615)))]
+  const scoop=ling?0:16.8*pow(.5+.5*cos(a),1.96)*fade(1366,1479,y)
+  return [(rx+f*3.2)*sin(a),y-scoop,z+(d+f*3.6)*cos(a)+off,tint(ling?white:graphite,(.926+.121*f)*(.959+.041*cos(a*3.615)))]
  }
  back.patch(56,52,(u,t)=>knit(u*2*pi,mix(bottom,high,t)),white,false,true)
  if(!ling){
-  for(let i=0;i<3;i++)trace(t=>{let a=mix(-1.4,1.4,t);return knit(a,1462-32*cos(a)+i*3.61,3.1)},3.671,i===0?0x313744:0x657085,30)
+  // A continuous ribbed crew neck hugs the collarbone.
+  const band=(a,f,d=0)=>{
+   const h=1483.3-1.3*cos(a)-f*9.4
+   return knit(a,h,1.84+1.13*sin(pi*f)+d)
+  }
+  back.patch(69,7,(u,v)=>band(2*pi*u,v),0x343647,true,true)
+  for(let k of [0,1])trace(t=>band(t*2*pi,k,.129),k?1.39:2.11,k?0x414655:0x2c303b,63)
   // Outer shirt. Separate panels leave a long opening and form the falling lapel.
   const over=[[798,177,135,0],[884,174,134,2],[1024,159,119,2],[1194,154,113,0],[1343,175,119,-6],[1418,187,101,-8],[1452,152,81,-16],[1486,58,62,-19]]
   const surface=(s,u,y,add=0)=>{
@@ -68,18 +89,38 @@ export function dress(group,ling){
    }
    for(let j=0;j<5;j++)line.oval(...knit((j-2)*.045,1056+62*j,1.88).slice(0,3),3.085,3.26,2.044,0xbdad9b,12,7)
  }
- const highCollar=ling?1402:1519,lowCollar=ling?1346:1459
+ // The collar stand closes the gap between the neckline and the fold.
+ // Keep the tips close to the shirt as it drops away over the clavicle.
+ const edge=[[0,96,1425,94],[.103,83,1446,77],[.201,89,1458,60],
+   [.324,104,1466,41],[.458,109,1475,1],[.605,95,1477,-43],
+   [.781,59,1479,-79],[.926,21,1479,-88],[1,0,1479,-89]]
  for(let s of [-1,1]){
-  const corner=(u,v)=>{
-    let a=mix(ling?.069:.316,pi,u)
-    let x=sin(a)*(ling?52:57),z=-22+cos(a)*58
-    let r=fade(.54,0,u),base=highCollar+7*sin(a)
-    let y=mix(base-(ling?22:28)*r,lowCollar+37-53*r-32*gauss(u-.149,.154),v)
-    return [s*(x+v*(ling?18:25)+17*v*r),y,z+v*(ling?14:26)*cos(a)+v*(ling?49:69)*r,tint(collar,.83+.152*v)]
+  const fold=u=>{
+   const a=mix(.784,pi,u)
+   return [s*54*sin(a),1511-22*fade(.451,0,u)+3*sin(a),-21+56*cos(a)]
   }
-  back.patch(26,9,corner,collar,s>0)
-  trace(t=>corner(t,1),2.33,0x717682,33)
-  trace(t=>corner(0,t),1.791,0x877b78,9)
+  if(!ling)back.patch(46,8,(u,v)=>{
+    const [x,y,z]=fold(u),a=mix(.784,pi,u)
+    return [mix(s*58*sin(a),x,v),mix(1466-9*fade(.21,0,u),y,v),
+     mix(-21+71*cos(a),z,v),tint(flax,.581+.191*v)]
+  },flax,s<0)
+  const corner=(u,v)=>{
+   if(ling){
+    const a=mix(.069,pi,u)
+    const x=sin(a)*52,z=-22+cos(a)*58
+    const r=fade(.54,0,u),base=1402+7*sin(a)
+    const y=mix(base-22*r,1346+37-53*r-32*gauss(u-.149,.154),v)
+    return [s*(x+v*18+17*v*r),y,z+v*14*cos(a)+v*49*r,tint(collar,.83+.152*v)]
+   }
+   const [x,y,z]=fold(u),[,ex,ey,ez]=section(edge,u)
+   const turn=sin(pi*v),a=mix(.784,pi,u),front=fade(.286,0,u)
+   return [mix(x,s*ex,v)+s*5.8*sin(a)*turn,mix(y,ey,v)-turn*(.45+1.1*front),
+    mix(z,ez,v)+(7.5*cos(a)+11*front)*turn,tint(flax,.928-.154*turn+.077*front)]
+  }
+  back.patch(46,12,corner,collar,s>0)
+  trace(t=>corner(t,1),ling?2.33:1.76,0x717682,46)
+  trace(t=>corner(0,t),ling?1.791:1.515,0x736e75,13)
+  if(!ling)trace(t=>corner(t,0),1.1,0x90999b,35)
  }
  if(ling){
   back.ring([[721,164,131,0,6],[741,162,131,0,5],[847,149,121,0,2],[907,134,105,0,0],[978,110,85,0,0],[997,104,82,0,0]],russet,48)
@@ -103,8 +144,17 @@ export function dress(group,ling){
  }
  const cloth=inkMaterial('shirt',{light:.258,edge:.768,rim:.213})
  const trunk=part(group,'Shirt and collar',0,waist,0)
- back.build(trunk,'Woven panels',cloth).position.y=-waist
- line.build(trunk,'Stitches and buttonholes',cloth).position.y=-waist
+ for(const mesh of [back.build(trunk,'Woven panels',cloth),line.build(trunk,'Stitches and buttonholes',cloth)]){
+   mesh.position.y=-waist
+   if(ling)continue
+   // Raise the shoulder yoke, collar and all sewn details together. Keep
+   // the waist and hem unchanged for both the studio and walkable rigs.
+   const p=mesh.geometry.attributes.position
+   for(let i=0;i<p.count;i++){
+    const y=p.getY(i)
+    p.setY(i,y+21*fade(1210,1420,y))
+   }
+ }
  return trunk
 }
 

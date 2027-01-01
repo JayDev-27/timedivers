@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "python3 tools/serve.py",
-    "test": "node tools/case-tests.mjs && python3 plan/tests/check_plan.py --verify-files",
+    "test": "node tools/case-tests.mjs && node tools/route-tests.mjs && node tools/crossings.mjs && python3 plan/tests/check_plan.py --verify-files && node tools/plans.mjs --check && node tools/book.mjs --check",
+    "test:guide": "node tools/check-book.cjs && node tools/check-atlas.cjs",
+    "test:map": "node tools/walk.cjs && node tools/guides.cjs && node tools/landing.cjs && node tools/portrait.cjs && node tools/orbit.cjs",
+    "guide": "node tools/plans.mjs && node tools/book.mjs && node tools/atlas.mjs",
+    "test:controls": "node tools/controls.cjs && node tools/handclap.cjs && node tools/posture.cjs",
     "test:browser": "node tools/browser.cjs"
   },
   "devDependencies": {

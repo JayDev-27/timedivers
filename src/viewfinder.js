@@ -10,7 +10,7 @@ const metres=x=>x>=108?'∞':(x<2?x.toFixed(2):x<10?x.toFixed(1):x.toFixed(0))+'
 export function lensControls({redraw,blocked}){
  const finder=$('finder')
  const macro=profile.enhanced
- let active=false,length=5,iris=3,exposure=0,lock=false,distance=10,want=10,fresh=true,epoch=0,spin=0
+ let mounted=false,active=false,length=5,iris=3,exposure=0,lock=false,distance=10,want=10,fresh=true,epoch=0,spin=0
  let lastTick=0,targetFov=42,grid=0
  const inner=$('glassReadout')
  const dial=(key,label,before,after,down,up)=>'<div class="dial" data-name="'+key+'"><button data-control="'+key+'-" title="'+before+' ('+down+')" aria-label="'+before+'">−</button><div><span>'+label+'</span><b id="reading-'+key+'"></b></div><button data-control="'+key+'+" title="'+after+' ('+up+')" aria-label="'+after+'">+</button></div>'
@@ -64,7 +64,7 @@ export function lensControls({redraw,blocked}){
   refresh();synchronize()
  }
  function enable(on){
-   active=on;epoch++;fresh=true;spin=0
+   active=on;mounted=false;epoch++;fresh=true;spin=0
    finder.hidden=!on
    document.body.classList.toggle('shooting',on)
    if(on){
@@ -112,7 +112,12 @@ export function lensControls({redraw,blocked}){
   if(Math.abs(spin)<19)return
   change((e.shiftKey?'plane':e.altKey?'iris':'focal')+(spin<0?'+':'-'));spin=0
  },{passive:false})
- return {enable,autofocus,key,tick,reset:()=>change('reset'),
+ function telephoto(){
+   if(!active)return
+   mounted=true;length=mm.indexOf(100);refresh();synchronize()
+ }
+ return {enable,autofocus,key,tick,telephoto,reset:()=>change('reset'),
+  get mounted(){return mounted},
   get status(){return {active,mm:mm[length],fstop:stops[iris],ev:exposure/3,distance,want,lock,grid}}}
 }
 

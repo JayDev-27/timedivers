@@ -1,3 +1,4 @@
+import {lines as scoreLines} from './lines.js'
 import {emulsion} from './sleeves.js'
 import {returnViews} from './traces/returns.js'
 import {showPresent} from './echo.js'
@@ -32,12 +33,15 @@ function duo(team,k){
 export function intake(team,story,light,done){
  const a=scenarios[Number(story.id)-1],first=story.id==='01'
  const {lu}=team
+ const promise=first?scoreLines.lu.first:scoreLines.lu.last
  let item,stamp=-1
  loadPlayer()
  lu.paper.change('assets/interface/stills/'+story.id+'.jpg').catch(()=>{})
  const setting='Case '+story.id+'　　 '+story.name
  play({
    title:setting+'　　 '+story.present,duration:32.18,
+   beats:[[6.496,'qiao',a.report],[11.79,'qiao',a.secret],[14.571,'cheng',a.reaction],
+    [17.213,'lu',a.insight],[22.284,'cheng',a.protest],[24.709,'lu',promise],[28.622,'qiao',a.wish]],
    start(){
      showPresent(story.id);item=packet(story);team.notes={};sound('load')
      light(a.night[0],0,a.night[1])
@@ -81,7 +85,7 @@ export function intake(team,story,light,done){
       }else{
         read.smile=.249*k(25.631,26.84)
         duo(team,k(24.47,28.88))
-        subtitle('Lu Guang',first?'I’ll be in your ear. Two dives to watch. One chance to change it.':'I’ll keep watch. Only the last print lets you change a thing.','guide')
+        subtitle('Lu Guang',promise,'guide')
       }
     }else{
       if(stamp<3){stamp=3;sound('shutter');slate(setting)}
@@ -104,7 +108,8 @@ export function reprise(team,story,state,done){
  team.lu.paper.change(image).catch(()=>{})
  loadPlayer()
  play({
-   duration:14.833,title:'Return　 /　 '+story.name+'　　 '+story.present,
+   duration:14.833,
+   beats:[[0,'qiao',lines[0]],[4.539,'lu',lines[1]],[9.014,who,lines[2]]],title:'Return　 /　 '+story.name+'　　 '+story.present,
    start(){team.notes={};sound('negative')},
    frame(s,t){
     const k=(a,b)=>ease(a,b,s)

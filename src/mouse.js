@@ -2,7 +2,25 @@
 // Dragging a scene pulls the picture, while mouse look turns toward the mouse.
 export function bindMouse({canvas,blocked,rotate,stop,drag,toast,click}){
  const locked=()=>document.pointerLockElement===canvas
- let resume=false,waiting=false,leaving=false,failed=false
+ let resume=false,waiting=false,leaving=false,failed=false,press=null
+ // The click that captures is never an interaction or exposure. Wait for
+ // mouseup so touch and deliberate drag-to-turn still work without locking.
+ canvas.addEventListener('pointerdown',e=>{
+  press=e.button===0&&e.pointerType==='mouse'&&!locked()&&!blocked()&&window.ready
+    ?{id:e.pointerId,x:e.clientX,y:e.clientY}:null
+ })
+ canvas.addEventListener('pointermove',e=>{
+  if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>4)press=null
+ })
+ canvas.addEventListener('pointerup',e=>{
+  const tap=press
+  press=null
+  if(tap?.id!==e.pointerId||e.button!==0||blocked()||locked()||!window.ready)return
+  drag()
+  if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)
+  capture()
+ })
+ canvas.addEventListener('pointercancel',()=>{press=null})
  function feedback(){
   document.body.classList.toggle('captured',locked())
   const button=document.getElementById('capture')
@@ -18,7 +36,7 @@ export function bindMouse({canvas,blocked,rotate,stop,drag,toast,click}){
  }
  function capture(){
   if(waiting||blocked()||locked())return
-  failed=false;stop();waiting=true
+  failed=false;drag();waiting=true
   if(!canvas.requestPointerLock)return rejected()
   try{canvas.requestPointerLock()?.catch(rejected)}catch{rejected()}
  }
@@ -60,7 +78,7 @@ export function bindMouse({canvas,blocked,rotate,stop,drag,toast,click}){
  // Opening the map, a conversation, a recipe or the album must expose the cursor
  // even if that panel was opened by an asynchronous scene event.
  function panelChange(){
-  if(blocked()){if(locked()&&!leaving)release(true);return}
+  if(blocked()){press=null;if(locked()&&!leaving)release(true);return}
   if(resume&&!leaving&&!document.hidden&&document.hasFocus()){
    resume=false;capture()
   }
@@ -68,10 +86,16 @@ export function bindMouse({canvas,blocked,rotate,stop,drag,toast,click}){
  const observer=new MutationObserver(panelChange)
  observer.observe(document.body,{attributes:true,attributeFilter:['class']})
  observer.observe(document.getElementById('map'),{attributes:true,attributeFilter:['hidden']})
- window.addEventListener('blur',()=>release(false))
+ window.addEventListener('blur',()=>{press=null;release(false)})
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release(false)})
  const button=document.getElementById('capture')
- if(button)button.onclick=toggle
+ if(button)button.onclick=()=>{
+  // Close the quick tray inside the activation task. Deferring this until
+  // the bubbling click can lose the browser's user gesture on Safari.
+  if(document.body.classList.contains('quick-open'))document.getElementById('moreKey').click()
+  if(!locked())capture()
+  else release()
+ }
  feedback()
  return {locked,toggle,release}
 }

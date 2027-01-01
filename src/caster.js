@@ -21,14 +21,25 @@ export function shadowCoach(root){
   vehicleDepth.add(part)
  }
 }
+const bodyDepth=new T.Group(),skins=new WeakMap()
+shadowScene.add(bodyDepth)
 export function attachCaster(actor){
+ if(!actor||body===actor.group)return
  body=actor.group
- for(const skin of body.children)if(skin.isSkinnedMesh){
-   const copy=new T.SkinnedMesh(skin.geometry,mat)
-   copy.bind(skin.skeleton,skin.bindMatrix)
+ bodyDepth.clear()
+ if(!skins.has(body)){
+  const parts=[]
+  body.traverse(skin=>{
+   if(!skin.isMesh||skin.name==='Jaw line')return
+   const copy=skin.isSkinnedMesh?new T.SkinnedMesh(skin.geometry,mat):new T.Mesh(skin.geometry,mat)
+   if(skin.isSkinnedMesh)copy.bind(skin.skeleton,skin.bindMatrix)
    copy.frustumCulled=false;copy.matrixAutoUpdate=false
-   shadowScene.add(copy)
+   copy.userData.transformSource=skin
+   parts.push(copy)
+  })
+  skins.set(body,parts)
  }
+ bodyDepth.add(...skins.get(body))
 }
 export const castUniforms={
   movingDepth:{value:depth},sunDepth:{value:null},
@@ -61,11 +72,8 @@ export function movingDepth(){
  }
  cam.position.copy(sun.position).sub(sun.target.position).normalize().multiplyScalar(span*2.48).add(center)
  cam.lookAt(center);cam.updateMatrixWorld()
- for(const copy of shadowScene.children)if(copy.isSkinnedMesh){
-   copy.visible=person
-   if(person)copy.matrix.copy(body.matrixWorld)
- }
- for(const group of [bikeDepth,vehicleDepth])if(group.visible){
+ bodyDepth.visible=person
+ for(const group of [bikeDepth,vehicleDepth,bodyDepth])if(group.visible){
   for(const o of group.children)o.matrix.copy(o.userData.transformSource.matrixWorld)
  }
  q.casterPV.value.multiplyMatrices(bias,cam.projectionMatrix).multiply(cam.matrixWorldInverse)

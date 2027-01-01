@@ -1,88 +1,178 @@
-import {lastParked} from './cycling.js'
+import {buildingGuide} from './site.js'
+import {lastParked,riding} from './cycling.js'
 import {player} from './actor.js'
 import {camera} from './engine.js'
-const $=sel=>document.querySelector(sel)
-const dist=(place)=>Math.hypot(player.x-place.at[0],player.z-place.at[2])
-const routeColors=['#bb4d32','#2e6170','#4d7956','#8c5366','#59587b','#9c712d']
-const points=arr=>arr.map(p=>p[0]+','+p.at(-1)).join(' ')
-const rect=(r,cls)=>'<rect class="'+cls+'" x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="1.1"/>'
-const svg=(d)=>`
-<svg viewBox="-292 -235 620 458" id="wardmap" role="group" aria-label="District map. Choose numbered stops to visit.">
-<defs>
-<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#92a7a4" stroke-width=".5" opacity=".38"/></pattern>
-<pattern id="ripples" width="16" height="6" patternUnits="userSpaceOnUse"><path d="M0 3 Q4 1 8 3T16 3" stroke="#9dc4c2" stroke-width=".55" fill="none"/></pattern>
-</defs>
-<rect width="620" height="458" x="-292" y="-235" fill="#88afb2"/>
-<rect width="620" height="458" x="-292" y="-235" fill="url(#ripples)"/>
-<polygon points="${points(d.soil)}" fill="#f3ead4" stroke="#587b78" stroke-width="2"/>
-<polygon points="${points(d.soil)}" fill="url(#grid)"/>
-${d.parks.map(r=>rect(r,'gardens')).join('')}
-${d.massing.map(r=>rect(r,'parcel')).join('')}
-${d.streets.map(s=>`<polyline points="${points(s.line)}" class="street ${s.kind}" stroke-width="${s.width}" />`).join('')}
-${d.places.map(p=>rect(p.rect,'place')).join('')}
-<g class="maptext">
-<text x="-166" y="-162">BELL  HILL</text><text x="49" y="-160">NORTH  RIDGE</text>
-<text x="221" y="-66">RAIL  YARD</text><text x="-221" y="94" class="bay">Net Basin</text><text x="12" y="213" class="bay">LUCHAO  HARBOR</text>
-<text x="116" y="-3">Salt Street</text><text x="-55" y="42">North Quay</text><text x="116" y="-103">Clock Road</text>
-<path d="M-277 -184l5 -24 5 24 -5 -5z" fill="#223f41"/><text x="-272" y="-212">N</text>
-<path d="M198 196v5h50v-5m-25 0v5" fill="none" stroke="#244c52" stroke-width="1.8"/><text x="263" y="202">50 m</text></g>
-<g id="pathGroup"></g>
-${d.places.map((p,i)=>{
- const offsets=[[6,-13],[1,14],[-6,-12],[0,-11],[0,-10],[0,-5],[0,-4],[0,0],[0,-6],[0,-7],[0,-5],[0,0],[0,7],[0,6],[0,6],[0,0],[0,-6],[0,-11],[0,-5],[0,-5],[0,-7],[0,0]]
- const [u,v]=p.offset||offsets[i]||[0,0]
- let x=p.at[0]+u,z=p.at[2]+v
- return `<g data-place="${p.id}" class="pin" tabindex="0" role="button" aria-label="Visit ${p.name}" transform="translate(${x} ${z})">
- <title>${p.name}</title><path d="M0 0L${-u} ${-v}" stroke="#194a48" stroke-width="1.6"/>
- <circle r="10.6" fill="${routeColors[Number(p.case)-1]||'#173e40'}" stroke="#f9f1df" stroke-width="1.25"/>
- <text y="3.2">${p.id.slice(1)}</text></g>`
-}).join('')}
-<g id="mapBike" pointer-events="none" visibility="hidden"><circle r="9" fill="#164a49" stroke="#fbf2df" stroke-width="1"/><g fill="none" stroke="#fffce9" stroke-width=".82"><circle cx="-3.8" cy="1.5" r="2.6"/><circle cx="3.8" cy="1.5" r="2.6"/><path d="M-3.8 1.5L-1.7 -2L0 1.5L2.7 -2H-1.7L-2.3 -3.1H-3.2M3.8 1.5L2 -4H3.3"/></g></g>
-<g id="mapUser" pointer-events="none"><path d="M0 -10l5 16 -5 -3 -5 3Z" fill="#fbaf24" stroke="#183c41" stroke-width="1.3"/></g>
-</svg>`
-export function districtMap(data,cases,closeAndVisit){
- const panel=$('#map')
+import {streetGraph} from './route.js'
+import {chart,navigation,dots,pins} from './chart.js'
+const $=s=>document.querySelector(s)
+const road=(line,style)=>'<polyline points="'+dots(line)+'" class="'+style+'" />'
+const compass='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>'
+export function districtMap(data,cases,evidence,closeAndVisit){
+ const panel=$('#map'),guide=streetGraph(data)
+ const placeIndex=new Map(data.places.map(p=>[p.id,p]))
+ const keep=p=>!filter||filter.includes(p.id)
+ const number=p=>p.id.slice(1)
+ panel.tabIndex=-1;panel.setAttribute('aria-modal','true')
  panel.innerHTML=`
  <section class="atlas" aria-label="District guide">
- <header><div><small>LUCHAO　/　鹭 巢</small><h1>Egret Ward</h1></div><div id="placeHover">Select a pin to travel</div><nav class="routing"><button id="visitMode" aria-pressed="true">Travel</button><button id="routeMode" aria-pressed="false">Directions</button></nav><button id="exitMap"  aria-label="Close district map">Close &nbsp; M</button></header>
- <div class="atlasbody"><div class="chart">${svg(data)}<div class="legend"><span><b>▲</b> Your position</span><span id="itinerary">Free exploration</span></div></div>
- <div class="index"><select id="caseRoute" aria-label="Preview a case route"><option value="">All locations</option>${cases.map(c=>`<option value="${c.id}">${c.id}　${c.name}</option>`).join('')}</select>
- <div class="entries">${data.places.map((p,i)=>`<button data-place="${p.id}"><i style="background:${routeColors[Number(p.case)-1]||'#173e40'}">${p.id.slice(1)}</i><strong>${p.name}</strong><span>${p.cn}</span></button>`).join('')}</div></div>
- </div></section>`
- let pinning=false
- function travelMode(active){
-  pinning=active
-  $('#visitMode').setAttribute('aria-pressed',String(!active))
-  $('#routeMode').setAttribute('aria-pressed',String(active))
-  $('#placeHover').textContent=active?'Pick a walking or cycling destination':'Select a pin to travel'
+  <header><div><small>Luchao　 /　鹭 巢</small><h1>Egret Ward</h1></div>
+    <div id="itinerary"></div>
+    <select id="caseRoute" aria-label="Preview a case route"><option value="">All locations</option>${cases.map(c=>`<option value="${c.id}">${c.id}　${c.name}</option>`).join('')}</select>
+    <button id="exitMap" aria-label="Close district map">Close <kbd>M</kbd></button>
+  </header>
+  <div class="atlasbody">
+   <div class="chart">${chart(data)}
+    <div class="compass">N<i></i></div>
+    <div class="mapTools">
+     <button data-scale="locate" title="Find my position" aria-label="Find my position">${compass}</button>
+     <button data-scale="out" aria-label="Zoom out">−</button>
+     <button data-scale="in" aria-label="Zoom in">+</button>
+     <button data-scale="reset" title="Show whole district (0)">Fit</button>
+    </div>
+    <div id="measure">25 m</div>
+    <div id="placeHover" hidden></div>
+    <div class="legend"><span><b>▲</b> You</span><span><i></i> Route</span><span>Drag to pan　 /　 Scroll to zoom</span></div>
+   </div>
+   <div class="index">
+    <div id="destination">
+     <figure><img alt=""><span></span></figure>
+     <div class="placeInfo"><small></small><h2></h2><p></p></div>
+     <nav class="routing">
+      <button id="siteMode" aria-label="Show floor plan" aria-expanded="false">Plan</button><button id="routeMode">Directions</button><button id="visitMode">Travel</button>
+     </nav>
+    </div>
+    <div class="find"><input id="mapSearch" type="search" aria-label="Find a place" placeholder="Find a place" spellcheck="false" autocomplete="off"><span id="placeCount"></span></div>
+    <div class="entries">${data.places.map(p=>`<button data-place="${p.id}"><i>${number(p)}</i><strong>${p.name}</strong><span lang="zh">${p.cn}</span></button>`).join('')}
+    <p id="nothing" hidden>No matching stops. Try another name or choose all locations.</p></div>
+   </div>
+  </div>
+ </section>`
+ const opts=$('#caseRoute'),svg=$('#wardmap'),tooltip=$('#placeHover')
+ const search=$('#mapSearch'),tools=navigation(svg,$('#measure'))
+ const rows=[...panel.querySelectorAll('.entries [data-place]')],pegs=[...svg.querySelectorAll('.pin')]
+ const findNode=(p,collection=rows)=>collection[+number(p)-1]
+ const getPlace=b=>placeIndex.get(b.dataset.place)
+ let current,filter,first
+ const site=buildingGuide(panel,cases,evidence)
+ $('#siteMode').onclick=()=>site.active?site.leave():site.open(current)
+ function select(p,align=false){
+   if(!p)return
+   current=p
+   if(site.active&&site.id!==p.id)site.open(p)
+   for(const b of [...rows,...pegs]){
+     const chosen=b.dataset.place===p.id
+     b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen))
+   }
+   const selected=findNode(p)
+   if(align&&!selected.hidden)selected.scrollIntoView({block:'nearest',inline:'nearest'})
+   const way=guide.search(player.x,player.z,p.id,!!riding)
+   const metres=Math.round(way?.meters||0)
+   const along=metres<7?'Here':metres+' m'
+   const caption=along+'　/　'+(riding?(way?.steps?'On foot':'Cycle'):'Walk')
+   $('#destination figure img').src='assets/interface/ward/'+p.id+'.jpg'
+   $('#destination figure span').textContent=p.cn
+   $('#destination small').textContent=p.zone+'　·　'+caption
+   $('#destination h2').textContent=p.name
+   $('#destination p').textContent=p.threshold
+   $('#destination p').title=p.threshold
+   const line=$('#goalLine')
+   line.innerHTML=way&&metres>5?road([[player.x,player.z],way.points[0]],'lead')+road(way.points,'pathOutline')+road(way.points,'toDoor'):''
+   if(tools.scale>1&&align)tools.locate(...pins(p).slice(0,2))
  }
- $('#visitMode').onclick=()=>travelMode(false)
- $('#routeMode').onclick=()=>travelMode(true)
- const options=$('#caseRoute')
- options.onchange=()=>{
-  const r=data.routes[options.value]
-  $('#itinerary').textContent=r?Math.round(r.meters)+' m route  ·  '+r.stops.length+' stops':'Free exploration'
-  $('#pathGroup').innerHTML=r?r.legs.map((l,i)=>`<polyline points="${points(l.points)}" fill="none" stroke="${routeColors[+options.value-1]}" stroke-width="3" stroke-dasharray="5 2" stroke-linejoin="round"/>`).join(''):''
-  for(const node of panel.querySelectorAll('[data-place]')){
-   let active=!r||r.stops.includes(node.dataset.place)||r.optional.includes(node.dataset.place)
-   node.classList.toggle('dim',!active);if(node.tagName==='BUTTON')node.hidden=!active
+ function highlight(p,on,node){
+   const row=findNode(p),pin=findNode(p,pegs)
+   pin.classList.toggle('aimed',on);row.classList.toggle('aimed',on)
+   if(!on){tooltip.hidden=true;return}
+   const r=pin.getBoundingClientRect(),w=svg.getBoundingClientRect()
+   if(!w.width||r.left<w.left||r.top<w.top||r.right>w.right||r.bottom>w.bottom)return
+   tooltip.textContent=p.name
+   tooltip.hidden=false
+   const extra=tooltip.offsetWidth*.5+4
+   tooltip.style.left=Math.max(extra,Math.min(w.width-extra,r.left+r.width/2-w.left))+'px'
+   tooltip.style.top=Math.max(36,r.top-w.top-5)+'px'
+ }
+ function applyFilter(){
+  const q=search.value.toLowerCase().trim()
+  let count=0;first=null
+  for(const [i,b]of rows.entries()){
+   const p=getPlace(b),visible=keep(p)&&(!q||[p.name,p.id,p.cn,p.kind,p.zone].some(s=>s.toLowerCase().includes(q)))
+   b.hidden=!visible;pegs[i].classList.toggle('dim',!visible)
+   if(visible){count++;first??=p}
+  }
+  $('#placeCount').textContent=String(count).padStart(2,'0')
+  $('#nothing').hidden=!!count
+  if(first&&(!current||findNode(current).hidden))select(first)
+ }
+ function route(){
+  const r=data.routes[opts.value]
+  filter=r?[...r.stops,...r.optional]:null
+  $('#itinerary').textContent=r?Math.round(r.meters)+' m　 /　'+r.stops.length+' stops':''
+  $('#pathGroup').innerHTML=r?r.legs.map(leg=>road(leg.points,'itineraryPath')).join(''):''
+  search.value='';applyFilter()
+ }
+ opts.onchange=()=>{route();tools.home();if(first)select(first,true)}
+ search.oninput=applyFilter
+ for(const item of [...rows,...pegs]){
+  const p=getPlace(item)
+  item.onmouseenter=item.onfocus=()=>highlight(p,true,item)
+  item.onmouseleave=item.onblur=()=>highlight(p,false,item)
+  item.onclick=e=>{
+    if(e.shiftKey)return closeAndVisit(p,true)
+    if(e.detail>1)return closeAndVisit(p,false)
+    if(item.classList.contains('dim')){
+     opts.value='';route()
+    }
+    select(p,true)
+    if(item.tagName==='BUTTON'&&e.detail===0)$('#routeMode').focus({preventScroll:true})
   }
  }
- for(const node of panel.querySelectorAll('[data-place]')){
-  const p=data.places.find(p=>p.id===node.dataset.place)
-  node.onmouseenter=node.onfocus=()=>{
-   $('#placeHover').textContent=p.name+'　·　'+Math.round(dist(p))+' m'
-   for(const n of panel.querySelectorAll('[data-place]'))n.classList.toggle('hilite',n.dataset.place===p.id)
-  }
-  node.onclick=e=>closeAndVisit(p,pinning||e.shiftKey)
-  if(node.tagName!=='BUTTON')node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();closeAndVisit(p,pinning||e.shiftKey)}}
+ for(const btn of panel.querySelectorAll('[data-scale]'))btn.onclick=()=>{
+   const op=btn.dataset.scale
+   if(op==='locate')tools.locate(player.x,player.z,2.45)
+   else if(op==='reset')tools.home()
+   else tools.zoom(op==='out'?1/1.5:1.5)
+   tooltip.hidden=true
  }
+ $('#visitMode').onclick=()=>closeAndVisit(current,false)
+ $('#routeMode').onclick=()=>closeAndVisit(current,true)
  $('#exitMap').onclick=()=>closeAndVisit()
  panel.addEventListener('click',e=>{if(e.target===panel)closeAndVisit()})
- return ()=>{
-  let b=lastParked();$('#mapBike').setAttribute('visibility',b?'visible':'hidden')
+ panel.addEventListener('keydown',e=>{
+   const input=e.target===search
+   if(e.code==='Tab'){
+    const interactive=[...panel.querySelectorAll('button:not([hidden]),select,input,[tabindex="0"]')].filter(b=>b.getBoundingClientRect().width)
+    const i=interactive.indexOf(document.activeElement)
+    const n=i<0?(e.shiftKey?interactive.length-1:0):(i+interactive.length+(e.shiftKey?-1:1))%interactive.length
+    e.preventDefault();interactive[n]?.focus();return
+   }
+   if(e.code==='Escape'&&input&&search.value){e.preventDefault();search.value='';applyFilter();return}
+   if(input&&e.code==='Enter'){e.preventDefault();select(first,true);if(first)$('#routeMode').focus();return}
+   if(input&&e.code!=='ArrowDown')return
+   if(site.active&&site.key(e))return
+   if(e.target===opts||e.target.tagName==='SELECT')return
+   if(!site.active&&tools.key(e))return
+   if(e.code==='Slash'){e.preventDefault();search.focus();search.select();return}
+   if(e.code==='ArrowUp'||e.code==='ArrowDown'){
+     const list=rows.filter(o=>!o.hidden)
+     if(!list.length)return
+     const i=list.indexOf(document.activeElement)
+     const j=i<0?0:(i+list.length+(e.code==='ArrowUp'?-1:1))%list.length
+     e.preventDefault();list[j].focus();select(getPlace(list[j]),true)
+   }
+ })
+ window.addEventListener('resize',()=>{if(!panel.hidden){tools.refresh();site.refresh()}})
+ return (suggestion)=>{
+  site.leave()
+  let b=lastParked()
+  $('#mapBike').setAttribute('visibility',b?'visible':'hidden')
   if(b)$('#mapBike').setAttribute('transform','translate('+b.x+' '+b.z+')')
   $('#mapUser').setAttribute('transform','translate('+player.x+' '+player.z+') rotate('+(-camera.rotation.y*180/Math.PI)+')')
-  travelMode(false)
-  options.onchange()
+  const home=data.places.find(p=>p.name===$('#name').textContent)||data.places.reduce((a,b)=>Math.hypot(b.at[0]-player.x,b.at[2]-player.z)<Math.hypot(a.at[0]-player.x,a.at[2]-player.z)?b:a)
+  tooltip.hidden=true
+  for(const item of [...pegs,...rows])item.classList.remove('aimed')
+  current=placeIndex.get(suggestion)||home
+  route();tools.home();select(current,true)
+  if(current===data.places[0])$('.entries').scrollTop=0
+  panel.focus({preventScroll:true})
  }
 }

@@ -1,0 +1,508 @@
+{
+  "chapters": [
+    {
+      "title": "A photo with two witnesses",
+      "unit": "Narrative and interaction",
+      "lead": "The client brings a story they already believe. By the third photograph, the strongest way to stop the crime should also be the hardest thing to ask of a friend.",
+      "sections": [
+        [
+          "The agreement",
+          "Qiao Ling handles the request. Lu Guang reads the matching archive exposure from the studio. Cheng Xiaoshi enters its past and sees what was outside the crop. The player’s three present-day pictures are keys to that archive. This is how a picture taken after a crime can lead to an earlier moment."
+        ],
+        [
+          "Rules that carry across files",
+          "Reserve one exposure per stop. Either angle at each stop works. The roll can be shot in any order, giving 48 capture paths per case. Never consume a frame on a miss. Each return locks the next print in story order. The first two memories allow observation. Only the third can change custody, timing or a witness’s decision."
+        ],
+        [
+          "A human cost",
+          "Give the client an object, a mistaken inference and a reason they cannot rectify the situation alone. The first print challenges the inference. The second identifies an actor with access. The last gives the player one chance to change what that person can do. Keep a choice that protects the object yet costs a relationship."
+        ],
+        [
+          "Closing the file",
+          "Stage all endings in a location the player can revisit. Leave a physical detail and a changed line of dialogue there. Preserve the other five files. Let a player revisit the final decision without erasing the photographs or making one outcome the price of admission to the next case."
+        ]
+      ],
+      "files": [
+        "src/scenarios.js",
+        "src/investigation.js",
+        "src/episodes.js",
+        "src/echo.js",
+        "src/aftermath.js"
+      ],
+      "sources": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "gate": "Ask testers why their photo reached the past, who could intervene and what changed. A valid ending with no understood connection is a story failure."
+    },
+    {
+      "title": "The district at walking speed",
+      "unit": "World and level design",
+      "lead": "Start with the camera height, the doorway and the place where a rider can stop. Build the skyline after the walk works.",
+      "sections": [
+        [
+          "Metric blockout",
+          "Use metres throughout. X increases east, Y is up, Z increases south. The chart covers 640 × 480 m including sea and margins. The studio entrance is the survey anchor. Entrance nodes are distinct from fast-travel camera poses, best photographic views and interior landings."
+        ],
+        [
+          "Routes before facades",
+          "Lay Salt Street, the ridge, canal, markets, railway and ferry edges first. Add a curb, a stopping place, one quiet footpath and long views to a clock, bridge or tower. Treat the route lengths as measured graph itineraries. Lifts, detours, waiting and searching are extra."
+        ],
+        [
+          "Specificity by distance",
+          "At 100 m, separate the roofline from coastal haze. At 20 m, give each business a fascia, a recognizable doorway and real parallax through glass. At 2 m, replace the patch under a clue with geometry, local marks and an interaction. Reserve room for the third-person camera on both sides of the door."
+        ],
+        [
+          "Navigation and the chart",
+          "The map and directional needle share a weighted street graph. Dijkstra distances are cached per destination and mode. Bikes avoid the ridge stair on through routes. Generate each floor diagram using collision samples, seat positions, photo pairs and lift stops from the running build. Include the sidewalk when a shot starts outside."
+        ]
+      ],
+      "files": [
+        "plan/data/district.json",
+        "src/quarter.js",
+        "src/route.js",
+        "src/portals.js",
+        "src/floorplan.js",
+        "tools/survey.cjs"
+      ],
+      "sources": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "gate": "Walk every entrance, run past at street speed, turn around and read the sign again. Regenerate the plans after moving any solid, step, lift or camera target."
+    },
+    {
+      "title": "From reference to set",
+      "unit": "Art direction and environment",
+      "lead": "Build the impression of an inhabited coastal street from its shape, wear and light. Keep real materials legible under a restrained painted finish.",
+      "sections": [
+        [
+          "Visual research",
+          "The art interview links the old district to Xiamen. Use supplied studies for the studio, production galleries for the range of light and field photographs for drainage, shutters, cables, signs and stalls. Tag every decision as observed, inferred or original when checking a new room. The ward layout and all six cases are original."
+        ],
+        [
+          "Continuity in the studio",
+          "From the bend, read green joinery against chipped plaster. Inside, turn from the dark photo wall past the working counter into the higher lounge. Use the vertical grid of glass behind a warm leather sofa to set scale. Keep leaf silhouettes at several depths. The tabletop, cushions and lamp should catch different amounts of sky."
+        ],
+        [
+          "Materials at hand distance",
+          "Use colour maps in sRGB. Keep roughness, normals and packed masks linear. Give tempting silhouettes a second edge and believable thickness. Push dirt into joints and places touched by hands. Use instances for bottles, tiles, lamps and bolts. Give stateful objects their own pivot, collision, disposal and save rules."
+        ],
+        [
+          "Trees and signage",
+          "Start branches at unequal heights with irregular forks. Place cutout leaf sprays in small overlapping fans, with alpha coverage and gaps that reveal the sky. Apply the same wind phase to neighboring tips and keep the trunk still. Read building numbers and the largest characters before adding another sign."
+        ]
+      ],
+      "files": [
+        "src/studio.js",
+        "src/parlour.js",
+        "src/wintergarden.js",
+        "src/archiveShelf.js",
+        "src/sprigs.js",
+        "src/signage.js"
+      ],
+      "sources": [
+        5,
+        6,
+        7,
+        8,
+        13,
+        14,
+        24
+      ],
+      "gate": "Compare the same standing view in noon sun, rain and lamp light. Reject faceted bulk in a canopy, flat white glazing, floating clutter and highlights that erase the face."
+    },
+    {
+      "title": "Where the light comes from",
+      "unit": "Rendering and technical art",
+      "lead": "Preserve the line of a roof against the sky, the low contrast of a distant hill and the contact between a shoe and the street in the same frame.",
+      "sections": [
+        [
+          "Camera and colour",
+          "Three.js r188 uses WebGL 2. The walking camera starts at 61° vertical field of view with 0.048 m near and 1,100 m far planes. Decode colour textures once. Accumulate light in linear space, apply ACES filmic mapping and encode for display once. Inspect a neutral print before grading skin or sky."
+        ],
+        [
+          "Sun and moving shadows",
+          "Combine a directional sun with hemispherical fill, emissive signs and local pools of light. A 4,096² PCF map covers a 60 m sun window. Add a separate moving-caster pass. Keep pale cloth blue in the night shadow and let a warm edge explain the nearest practical lamp."
+        ],
+        [
+          "Image passes",
+          "With float-colour support, resolve a four-sample half-float colour target and depth. Gather 16 depth comparisons near geometry at half width and height. Fade obscurance between 25 and 70 m. Combine restrained bloom, shafts, the studio skylight, street wetness and lens blur. Composite the interface after the world. Test the direct-render fallback separately."
+        ],
+        [
+          "Changing weather",
+          "Blend light direction, fog, haze, sky, exposure and lamp strength across five periods. Treat active rainfall and a wet street after rain as separate conditions. Reflect strong signs in broken puddles and limit bright effects in the darkroom. On a dive, restore the recorded time and the partner’s point of view together."
+        ]
+      ],
+      "files": [
+        "src/engine.js",
+        "src/film.js",
+        "src/lamplight.js",
+        "src/lightwell.js",
+        "src/climate.js",
+        "src/downpour.js"
+      ],
+      "sources": [
+        15,
+        16,
+        17
+      ],
+      "gate": "Capture a bright street, a lamp-lit interior and the wet quay at identical poses on each tier. Check highlight detail, moving shadows, camera depth, light leaks and readable dark UI."
+    },
+    {
+      "title": "A photograph the player owns",
+      "unit": "Camera and evidence",
+      "lead": "Make the viewfinder, Lu Guang’s hands, the case file and the gallery show the same exposure. The player should recognize their own framing at every handoff.",
+      "sections": [
+        [
+          "Exposure",
+          "C raises the camera. The viewfinder supports focal length, aperture, exposure compensation and manual distance. F frames a target. The depth pass packs a 5 × 5 spot into 100 bytes, reads it back asynchronously and weights the centre before taking a median. Reject a capture through an obstruction or from the wrong floor."
+        ],
+        [
+          "A single original",
+          "Keep the full-size JPEG in IndexedDB and a portable proof with the case state. Bind both to the same exposure. Prefer the original in the magnifier, at the handoff and on projection surfaces. If a quota or privacy setting blocks the larger store, keep the small image usable. Keep scenic photographs separate from the case roll."
+        ],
+        [
+          "Deducing the minute",
+          "Offer three plausible times. The evidence file must give the player enough information to calculate one. A miss keeps the frame and invites a review. Answers, discarded readings, the clock rule and the matched pair are documented under each dive. Some answers cross a date boundary."
+        ],
+        [
+          "Proof through an action",
+          "Use one close view per clue. Permit either of the first two observations first. The third requires both. Hinge a lid, shift a strip or uncover a mark before asking for a comparison. Reversible movement in a memory reveals evidence. It cannot alter the present until the last decision."
+        ]
+      ],
+      "files": [
+        "src/viewfinder.js",
+        "src/optics.js",
+        "src/sleeves.js",
+        "src/loupe.js",
+        "src/macro.js",
+        "src/traces/start.js",
+        "src/comparator.js"
+      ],
+      "sources": [
+        15,
+        17
+      ],
+      "gate": "Take an off-centre photo. Reopen the case after a reload. Compare the crop in the loupe, in the reader’s hands and in the archive. Repeat with the original store unavailable."
+    },
+    {
+      "title": "Three points of view",
+      "unit": "Performance, direction and dialogue",
+      "lead": "Qiao Ling knows what the client is leaving out. Cheng Xiaoshi can move through a scene. Lu Guang can hold the whole photograph in view. Keep each contribution visible.",
+      "sections": [
+        [
+          "Qiao Ling at the desk",
+          "Open on an object in the studio before explaining the crime. Follow her eyes to what the client brought. Use a reverse angle to let Cheng question the first assumption. Return to the same object or a matching surface in the changed present. Give her a new reason to meet the client after each outcome."
+        ],
+        [
+          "Cheng Xiaoshi in motion",
+          "Both leads use 16 bones for walking, riding and reaching. K switches between them in the present. Keep the upper body steady on stairs, match wrists to the bicycle grips and test the full orbit on a slope. Position the other partner by the studio window."
+        ],
+        [
+          "Lu Guang as reader",
+          "Both must clap at home. Space triggers contact. K opens Lu’s print. Click a marker or press 1–3. Z enlarges it. L repeats the line. E guides Cheng. K returns."
+        ],
+        [
+          "Dialogue and timing",
+          "The local edition has 314 English cues for the three leads. Match the mouth to the decoded waveform. Extend camera beats to fit the line and lower environmental sound while a lead speaks. Keep captions for every exchange, including supporting roles and portable play."
+        ]
+      ],
+      "files": [
+        "src/actor.js",
+        "src/xiaoshi.js",
+        "src/principals.js",
+        "src/paperHand.js",
+        "src/printStock.js",
+        "src/partners.js",
+        "src/drama.js",
+        "src/channel.js",
+        "src/reader.js",
+        "src/dialogue.js",
+        "src/cues.js"
+      ],
+      "sources": [
+        3,
+        4,
+        18,
+        19
+      ],
+      "gate": "Check hands and neck with tools/posture.cjs. Verify the print, time and speech after a skip."
+    },
+    {
+      "title": "Life between cases",
+      "unit": "Simulation, transport and sound",
+      "lead": "Let travel answer a question a menu cannot. Which way does the tide run, who still has a light on, and what could a person on this bus have seen?",
+      "sections": [
+        [
+          "Road and water",
+          "Walk, run, take a cycle or scooter, board bus 07 or pilot a launch between three piers. Clock Road has seven stops in both directions. Give a moving vehicle room to slow before a stop and keep both wheels clear of narrow obstacles. The harbor route buffers static moorings before steering toward a landing."
+        ],
+        [
+          "A place to stop",
+          "Attach verbs to visible objects and the correct floor. Make seats change the viewpoint, the market supply a meal and a photograph become a physical print. Use the cinema, darkroom, press, tea counter and projection surfaces as distinct destinations. The observation scope can save a scenic picture even during a case."
+        ],
+        [
+          "Crowd continuity",
+          "Use corners, stops and shop thresholds to set the rhythm of a street. Test the same junction while walking, sitting, cycling and following the coach. Expand the range of bystander silhouettes and individual routines. Time changes should affect who is there, as well as the colour of the pavement."
+        ],
+        [
+          "Listening pass",
+          "Begin audio on a real input. Schedule footfalls by distance and vary the sole, speed and floor. Layer splashes only under open sky. Crossfade traffic, birds, water, night and rain as the listener moves. Check separate dialogue, footstep and ambience controls and verify that mute survives a pause."
+        ]
+      ],
+      "files": [
+        "src/cycling.js",
+        "src/transit.js",
+        "src/steer.js",
+        "src/fieldwork.js",
+        "src/leisure.js",
+        "src/basin.js",
+        "src/sound.js",
+        "src/foley.js",
+        "src/mixer.js"
+      ],
+      "sources": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "gate": "Board and leave at every stop, miss a stop deliberately, approach a seat from the wrong side, then use a nearby clue. A scenic photograph or a ride must never consume a story frame."
+    },
+    {
+      "title": "From title to the street",
+      "unit": "Interaction design and access",
+      "lead": "The first minute has three jobs. Establish the studio, let the player find a person to trust and explain how to take the first photograph.",
+      "sections": [
+        [
+          "Arrival",
+          "Use an in-engine district view as the opening plate while geometry, characters and first-view textures load. Show named steps and a recoverable error. On return present the last case state. Distinguish a new story, an existing file and free roam. Set a deliberate focus target for keyboard play."
+        ],
+        [
+          "Mouse ownership",
+          "Click the 3D view or press Tab to capture the mouse. Tab releases it. Keep drag-look available. A capture click must never open a door or use an exposure. Return the pointer to maps, choices, the archive and settings. Leave keyboard focus traversal available in panels."
+        ],
+        [
+          "Readable hierarchy",
+          "Outside a case, let the scene carry the screen. During work keep a single action near the object, a short next objective and the remaining exposures visible where needed. Use J for the case file, M for location and P for personal pictures. Preserve the previous mode on return. Allow captions, reduced motion and slower looking."
+        ],
+        [
+          "Recovery",
+          "Test resizing while a clue is open, switching tabs while accelerating, restoring a half-solved puzzle, denying storage, losing a graphics context and skipping a handoff. Keep the last good proof. Never grant a clue for closing a dialog. Provide a legible return action after every interruption."
+        ]
+      ],
+      "files": [
+        "src/startup.js",
+        "src/front.js",
+        "src/pause.js",
+        "src/mouse.js",
+        "src/director.js",
+        "src/journal.js",
+        "src/map.js"
+      ],
+      "sources": [
+        20
+      ],
+      "gate": "With no instructions, a first-time player must start a case, find the first destination, free the pointer, read the file and resume without losing camera direction or walking into a wall."
+    },
+    {
+      "title": "Frame budget and asset flow",
+      "unit": "Engine and build engineering",
+      "lead": "Measure the slowest visible transitions on the machines people will use. A single still can establish visual direction. It cannot prove frame pacing.",
+      "sections": [
+        [
+          "Visibility",
+          "Batch repeated opaque parts by material and location. Cull against the camera, then use conservative depth coverage from opaque boxes to drop completely hidden groups. Use lower detail away from the player. Compare with the full scene at every sharp corner. Never let a photograph, clue or case-dependent prop disappear behind a false occluder."
+        ],
+        [
+          "Asset path",
+          "Record source, author, license, units, pivot and hash. Keep raw models separate from playable GLBs. Simplify and repack static props offline, check UV seams and normals, then test at hand distance. Keep a lossless master for texture conversion. Trial KTX2 on the largest repeat materials first and measure cold load, upload time and GPU memory."
+        ],
+        [
+          "Proposed speed targets",
+          "Profile High at 1,920 × 1,080 on a named desktop and Ultra at 2,560 × 1,440 on a named discrete GPU. Target a median of 16.7 ms and a 95th percentile under 22 ms at High. On an integrated GPU target 33.3 ms on Balanced. Report hardware, display scale, thermal state, browser and actual render size."
+        ],
+        [
+          "Instrument before cutting",
+          "Record a cold and warm start, a 90-second ride through the market, a rain transition, a stair, a photo and a linked view. Log JS update, GPU time where available, p50, p95, p99 and frames above 50 ms. Separate shader compilation from steady travel. Reduce the dominant cost first and rerun the exact route."
+        ]
+      ],
+      "files": [
+        "src/visibility.js",
+        "src/preferences.js",
+        "src/engine.js",
+        "tools/cook_models.py",
+        "assets/PROVENANCE.json"
+      ],
+      "sources": [
+        15,
+        16,
+        21,
+        22,
+        23
+      ],
+      "gate": "All four quality presets should keep navigation, clue geometry and legible faces. A hardware result needs raw measurements and a repeatable route. Headless automation verifies behavior only."
+    },
+    {
+      "title": "Shipping a playable chapter",
+      "unit": "Quality, production and iteration",
+      "lead": "Take one case through a blind playtest before spreading a change to all six. Preserve a saved run for every outcome and an alternate-angle playthrough.",
+      "sections": [
+        [
+          "Stage 1 • Art and traversal",
+          "World and lighting own the street, the studio, the three stops and a return route. Freeze scales, thresholds and light scripts. Record day, dusk, night, clear and wet captures. Run the clearance sweep, resample floor plans and inspect a foreground tree and mirror in motion."
+        ],
+        [
+          "Stage 2 • Story and performance",
+          "Narrative and gameplay agree on who can witness each fact. Record the six angle options and nine clues for the case. Stage the briefing, three handoffs and three changed presents. Check wrong clock readings and both clue orders with hints disabled. Keep the ending alternatives comprehensible."
+        ],
+        [
+          "Stage 3 • Independent sessions",
+          "Give at least five fresh players per case a clean profile. With permission record active time by phase, aim misses, clue backtracking, hint use, reset, ending and recall. Target 20–25 minutes per first run, with at least 15 minutes of meaningful play. Short runs need deeper observation. Long stalls need better cues. Never fill a gap with a locked timer."
+        ],
+        [
+          "Stage 4 • Candidate build",
+          "Engineering checks fresh installs, missing optional files, restored saves and context loss. QA checks mouse lock, keyboard, readability, drift and the three outcomes. Review source rights and credits separately. Fix all lost progress, impossible routes and conflicting clue logic before calling a build ready for wider testing."
+        ]
+      ],
+      "files": [
+        "plan/tests/check_plan.py",
+        "tools/case-tests.mjs",
+        "tools/browser.cjs",
+        "tools/walk.cjs",
+        "tools/route-tests.mjs",
+        "tools/landing.cjs"
+      ],
+      "sources": [],
+      "gate": "Deliver a test log, identified build, known limitations, screenshots, frame-time trace and first-play timing distribution. These are acceptance criteria. A scripted solution provides no evidence of discovery time."
+    }
+  ],
+  "sources": [
+    [
+      "Director interview · The Beijing News",
+      "Photographs, family memories and the cost of regret",
+      "https://m.bjnews.com.cn/detail/1667384742169105.html?show_type=article&show_uuid=1667384742169105&uuid=1667384742169105"
+    ],
+    [
+      "Director interview · Sina",
+      "Independent case structure and the questions behind it",
+      "https://k.sina.com.cn/article_3840084769_e4e30b2101901ba9s.html"
+    ],
+    [
+      "Official character guide · Season one",
+      "Roles, partnership and character silhouettes",
+      "https://link-click.jp/1st/character/"
+    ],
+    [
+      "Official character guide · Season two",
+      "Performance and continuity across the trio",
+      "https://link-click.jp/2nd/character/"
+    ],
+    [
+      "Art direction interview · PASH! PLUS",
+      "Xiamen, soft line work and the green studio glazing",
+      "https://www.pashplus.jp/anime/233439/"
+    ],
+    [
+      "Official scene gallery · Season one",
+      "Spatial continuity and everyday props",
+      "https://link-click.jp/1st/special/scene/"
+    ],
+    [
+      "Official scene gallery · Season two",
+      "Light changes and evening exteriors",
+      "https://link-click.jp/2nd/special/scene2/"
+    ],
+    [
+      "Official episode archive · Bridon",
+      "Station, hillside streets and night windows",
+      "https://link-click.jp/story/?id=01"
+    ],
+    [
+      "Fujian Civil Affairs · Eighth Market",
+      "Stall spacing and old market streets",
+      "https://mzt.fujian.gov.cn/gk/wpldq/202509/t20250908_7002320.htm"
+    ],
+    [
+      "Fujian Provincial Government · Shapowei",
+      "Fishing shelter and its relationship to the streets",
+      "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202603/t20260313_7109299.htm"
+    ],
+    [
+      "Fujian transport department · Harbor",
+      "Waterfront circulation and passenger movement",
+      "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202611/t20261109_7246518.htm"
+    ],
+    [
+      "Xiamen · Railway cultural park",
+      "The old line as a walking route",
+      "https://www.xmcdi.gov.cn/szzl/ljwh/yyqlld/202204/t20220408_277259.htm"
+    ],
+    [
+      "UNESCO · Kulangsu",
+      "Coastal morphology, gardens and mixed building forms",
+      "https://whc.unesco.org/en/list/1541/"
+    ],
+    [
+      "Memory Echoes exhibition · Guangzhou",
+      "Room set for the scale of sofa, mullions and counter",
+      "https://www.sina.cn/news/detail/5377551331230568.html"
+    ],
+    [
+      "Three.js · WebGLRenderer",
+      "Render targets, readback, viewport and scissor",
+      "https://threejs.org/docs/pages/WebGLRenderer.html"
+    ],
+    [
+      "Three.js · r188",
+      "Version boundary for the vendored engine",
+      "https://github.com/mrdoob/three.js/releases/tag/r188"
+    ],
+    [
+      "MDN · EXT_color_buffer_float",
+      "Float target support in WebGL 2",
+      "https://developer.mozilla.org/en-US/docs/Web/API/EXT_color_buffer_float"
+    ],
+    [
+      "Three.js · SkinnedMesh",
+      "Skeleton, skin indices and weights",
+      "https://threejs.org/docs/pages/SkinnedMesh.html"
+    ],
+    [
+      "Qiu_Ryzu · Anime Character / Chen XiaoShi",
+      "User-supplied local mesh and author credit",
+      "https://sketchfab.com/3d-models/anime-character-chen-xiaoshi-5b304e78039144f0b1c11555faf635be"
+    ],
+    [
+      "MDN · Pointer Lock API",
+      "Request, release, changes and errors",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API"
+    ],
+    [
+      "Meshoptimizer · gltfpack",
+      "Offline optimization of GLB geometry",
+      "https://github.com/zeux/meshoptimizer/blob/master/gltf/README.md"
+    ],
+    [
+      "Poly Haven · License",
+      "Source material terms and author links",
+      "https://polyhaven.com/license"
+    ],
+    [
+      "Three.js · KTX2Loader",
+      "Candidate compressed texture path",
+      "https://threejs.org/docs/pages/KTX2Loader.html"
+    ],
+    [
+      "Alborz · User-supplied video reference",
+      "Foreground depth, traveler silhouette, water wake and distant haze. A visual benchmark only.",
+      "https://x.com/borzy247/status/2138375029876494526?s=20"
+    ]
+  ]
+}

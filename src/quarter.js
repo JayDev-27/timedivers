@@ -1,3 +1,4 @@
+import {plate} from './library.js'
 import {apron} from './saltCurve.js'
 import {paveSaltStreet} from './saltPaving.js'
 import {screens} from './addresses.js'
@@ -72,23 +73,13 @@ function doorPanel(x,y,z,w,h,angle){
  place(0,.41,0,w-.12,1.62,.014,pale,'clear')
  place(.31,-.27,.07,.04,.31,.072,0xd8b480,'metal')
 }
-export const heroPhotos=[
- 'references/02_time_photo_studio/Time_Photo_Studio_Interior_3.png',
- 'references/03_neighborhood_hub/EP2_Reunion_at_the_New_Xialin_Noodle_House.png',
- 'references/06_props_and_mechanics/EP3_Chen_Xiaos_Photo.png',
- 'references/03_neighborhood_hub/EP3_Cheng_Xiaoshis_First_Shot.png',
- 'references/04_episodic_crime_locations/EP41_Old_train_station.png',
- 'references/04_episodic_crime_locations/EP30_Lu_Guang_returns_to_the_train_station.png',
- 'references/04_episodic_crime_locations/EP25_At_the_Bridge.png',
- 'references/05_characters/Cheng_Xiaoshi_S2_Character_Poster.png',
- 'references/05_characters/lu_guang/Lu_Guang_Profile_S2.png',
- 'references/05_characters/Qiao_Ling_S2_Character_Poster.png']
+const heroPhotos=['L01','L03','L15','L06','L17','L19','L12','L09','L27','L23']
 const pictureMats=[]
 export function frame(x,y,z,w,h,ry=0,num=0){
  const sx=Math.sin(ry),cz=Math.cos(ry)
  B(x,y,z,w,h,.044,pick([ink,coffee,antique]),'wood',0,ry)
  B(x+.026*sx,y,z+.026*cz,w-.035,h-.035,.016,0xfffbef,'flat',0,ry)
- pictureMats[num]??=new T.MeshBasicMaterial({map:texture(encodeURI(heroPhotos[num])),color:0xded6be})
+ pictureMats[num]??=new T.MeshBasicMaterial({map:texture(plate('frame'+num,heroPhotos[num])),color:0xded6be})
  const f=obj(new T.PlaneGeometry(w*.815,h*.8),pictureMats[num],x+.04*sx,y,z+.04*cz,false)
  f.rotation.y=ry
  return f

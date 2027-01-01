@@ -1,3 +1,5 @@
+import {isReader} from './actor.js'
+import {localFile,districtBook} from './library.js'
 import {loupe,metadata} from './loupe.js'
 import {preparePrint,develop} from './negative.js'
 import {postcardDesk,drawCard} from './postcard.js'
@@ -66,17 +68,18 @@ export function cabinet({restored,stop,redraw,toast,project,casePrints,showMount
  album.id='album';album.setAttribute('role','dialog');album.setAttribute('aria-modal','true');album.tabIndex=-1;album.hidden=true;album.setAttribute('aria-label','Photographic album')
  document.body.append(album)
  let postmark=0,inscription=''
- let mine=[],plates=[],pinned={},choice=0,source='mine',intent=null,pending=null
+ let mine=[],places=false,plates=[],pinned={},choice=0,source='mine',intent=null,pending=null
  let ready=Promise.all([
   db(s=>s.getAll()).catch(()=>[]),
-  fetch('./references/INDEX.json').then(r=>r.json()).catch(()=>[]),restored
+  localFile('plates')?fetch(localFile('plates')).then(r=>r.json()).catch(()=>[]):[],restored
  ]).then(([photos,assets])=>{
    mine=photos.sort((a,b)=>b.id-a.id)
    plates=selection.map((id,i)=>{
-    let a=assets.find(f=>f.id===id)
+    let a=Array.isArray(assets)&&assets.find(f=>f.id===id)
     if(!a)return
     return {id,src:a.path,name:captions[i],location:'Field study  /  '+a.id,credit:a.creator+' · '+a.license,link:a.source}
    }).filter(Boolean)
+   if(!plates.length){places=true;plates=districtBook()}
    try{let prefs=JSON.parse(localStorage.getItem(printID));if(prefs&&typeof prefs==='object')pinned=prefs}catch{}
    const latest=mine.find(o=>o.id===pinned.stall?.id)
    if(latest)apply('stall',{...latest,...pinned.stall})
@@ -108,14 +111,14 @@ export function cabinet({restored,stop,redraw,toast,project,casePrints,showMount
    },
    done(){close();sound('shutter');toast('Your postcard is on the counter.',2050)}
   })
-  album.innerHTML='<article><header><div><small>YUGUANG　/　PHOTO STUDIO</small><h1>'+(intent==='partner'?'Choose a print for Lu Guang':intent==='lab'?'Develop a print':intent==='ward'?'A view for Room 1':intent==='projector'?'Choose a slide':intent==='book'?'A walk through Xiamen':intent==='album'?'The studio wall':'Print cabinet')+'</h1></div><button data-do="back">Close　P</button></header><nav>'+
+  album.innerHTML='<article><header><div><small>YUGUANG　/　PHOTO STUDIO</small><h1>'+(intent==='partner'?(isReader()?'Choose a print to read':'Choose a print for Lu Guang'):intent==='lab'?'Develop a print':intent==='ward'?'A view for Room 1':intent==='projector'?'Choose a slide':intent==='book'?(places?'A walk through Egret Ward':'A walk through Xiamen'):intent==='album'?'The studio wall':'Print cabinet')+'</h1></div><button data-do="back">Close　P</button></header><nav>'+
   toolbar('mine','Your prints',mine.length)+toolbar('sleeves','Case prints',casePrints().length)+toolbar('plates','Field book',plates.length)+'</nav>'+
   (!p?'<div class="noplate"><h2>No prints in this sleeve</h2><p>'+(source==='mine'?'In free roam, press C and then Space. The original resolution is kept here. Select Save JPEG for a copy.':'Photographs from each investigation appear here when exposed.')+'</p><button data-tab="plates">Browse the field book</button></div>':
    '<figure class="negative"><div class="carrier"><img src="'+safe(p.src)+'" alt="'+safe(p.name)+'" draggable="false"></div>'+(n>1?'<div class="arrows"><button data-do="left" aria-label="Previous photograph">‹</button><button data-do="right" aria-label="Next photograph">›</button></div>':'')+'<button data-do="enlarge" class="enlarge">Enlarge　Z</button></figure><section><div><small>'+String(choice+1).padStart(2,'0')+' / '+n+'　　 '+safe(p.location)+'</small><h2>'+safe(p.name)+'</h2>'+
    metadata(p.settings)+
    (p.credit?'<a target="_blank" rel="noopener" href="'+safe(p.link)+'">'+safe(p.credit)+'　↗</a>':'')+
    '</div><footer>'+(source!=='plates'?'<a href="'+safe(p.src)+'" download="Egret-'+p.id+'.jpg">Save JPEG</a>':'')+(source==='mine'?'<button data-do="remove">'+(pending===p.id?'Remove this print?':'Remove')+'</button>':'')+
-   (intent==='partner'?'<button data-do="partner" class="primary">Hand it to Lu Guang</button>':intent==='lab'?'<button data-do="lab" class="primary">Develop this photograph</button>':intent==='ward'?'<button data-do="ward" class="primary">Leave by the bed</button>':'<button data-do="lounge" class="primary">Hang in studio</button><button data-do="cinema" class="primary">Project at cinema</button>')+'</footer></section>')+'</article>'
+   (intent==='partner'?'<button data-do="partner" class="primary">'+(isReader()?'Read this print':'Hand it to Lu Guang')+'</button>':intent==='lab'?'<button data-do="lab" class="primary">Develop this photograph</button>':intent==='ward'?'<button data-do="ward" class="primary">Leave by the bed</button>':'<button data-do="lounge" class="primary">Hang in studio</button><button data-do="cinema" class="primary">Project at cinema</button>')+'</footer></section>')+'</article>'
   if(p)loupe(album)
   sound('page')
  }

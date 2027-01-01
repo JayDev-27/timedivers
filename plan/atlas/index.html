@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Visual studies · Timedivers</title>
+ <link rel="icon" href="../../assets/interface/mark.svg">
+ <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+ <header>
+  <a class="brand" href="../index.html"><img src="../../assets/interface/mark.svg" alt="">Timedivers</a>
+  <span class="sep"></span><span>Visual studies</span>
+  <nav><a href="../index.html#locations">Location guide</a><a href="../maps/Egret-Ward.svg">District map</a><a href="http://127.0.0.1:5173/?play" class="enter">Play ↗</a></nav>
+ </header>
+ <main>
+  <aside>
+   <div class="eyebrow">Collection</div>
+   <nav id="groups"></nav>
+   <div class="eyebrow">Location</div>
+   <select id="locations" aria-label="Location"></select>
+   <a class="match" id="match" hidden><img alt="" id="placeImage"><span id="placeName"></span></a>
+   <p id="notes"></p>
+   <a class="action" id="plan" hidden>Open floor plan ↗</a>
+   <div class="eyebrow">Source folder</div>
+   <select id="shelf" aria-label="Source folder"></select>
+   <button id="reset">Clear filters</button>
+   <p class="usage">Local study library. Check individual credits and permissions before sharing an image.</p>
+  </aside>
+  <article>
+   <section id="head">
+    <div><div class="eyebrow" id="sect">EGRET WARD</div><h1>Reference atlas</h1></div>
+    <label class="filter"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="find" autocomplete="off" aria-label="Search references" placeholder="Search ID, subject or source"><kbd>/</kbd></label>
+   </section>
+   <div id="sort"><span id="total" role="status"></span>
+    <select id="order" aria-label="Sort results"><option value="curated">Study order</option><option value="az">By ID</option><option value="pixels">Largest first</option><option value="linked">Most locations</option></select>
+   </div>
+   <div id="gallery"></div>
+   <div class="pages"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+  </article>
+ </main>
+ <dialog id="viewer" aria-label="Reference viewer">
+  <form method="dialog"><div id="number"></div><button type="button" id="compare" hidden>Compare with game</button><button type="button" id="back" aria-label="Previous image">←</button><button type="button" id="forward" aria-label="Next image">→</button><button>Close <kbd>Esc</kbd></button></form>
+  <div id="spread"><div class="photos"><div id="images"></div></div><section id="detail"></section></div>
+ </dialog>
+ <script src="../data/guide.js"></script>
+ <script src="../../references/atlas-local.js"></script>
+ <script src="atlas.js"></script>
+</body>
+</html>

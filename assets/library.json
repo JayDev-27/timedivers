@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "dialogue": "references/13_performances/dialogue.json",
+    "player": "references/anime_character__chen_xiaoshi.glb",
+    "cinema": "references/10_field_photographs/water_market_transit/B000_shapowei.jpg",
+    "plates": "references/INDEX.json",
+    "frame0": "references/02_time_photo_studio/Time_Photo_Studio_Interior_3.png",
+    "frame1": "references/03_neighborhood_hub/EP2_Reunion_at_the_New_Xialin_Noodle_House.png",
+    "frame2": "references/06_props_and_mechanics/EP3_Chen_Xiaos_Photo.png",
+    "frame3": "references/03_neighborhood_hub/EP3_Cheng_Xiaoshis_First_Shot.png",
+    "frame4": "references/04_episodic_crime_locations/EP41_Old_train_station.png",
+    "frame5": "references/04_episodic_crime_locations/EP30_Lu_Guang_returns_to_the_train_station.png",
+    "frame6": "references/04_episodic_crime_locations/EP25_At_the_Bridge.png",
+    "frame7": "references/05_characters/Cheng_Xiaoshi_S2_Character_Poster.png",
+    "frame8": "references/05_characters/lu_guang/Lu_Guang_Profile_S2.png",
+    "frame9": "references/05_characters/Qiao_Ling_S2_Character_Poster.png"
+  }
+}

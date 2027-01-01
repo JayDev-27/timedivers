@@ -1,5 +1,5 @@
 const key='egret-preferences-1'
-const defaults={render:2,sensitivity:100,gain:76,ambience:68,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
+const defaults={render:2,sensitivity:100,gain:76,ambience:68,steps:79,dialogue:100,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
  tips:true,invert:false,stats:false,subtitles:1,reticle:true,download:false}
 export const prefs={...defaults}
 try{

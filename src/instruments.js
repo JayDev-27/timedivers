@@ -2,6 +2,7 @@
 // pointer lock is released while it needs the cursor.
 const $=s=>document.querySelector(s)
 const paths={
+ switchKey:'M3 7h17l-4-4m5 14H4l4 4M6 4v3m12 10v3',
  bikeKey:'M5.5 12a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9m13 0a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M5.5 16.5l4.1-8H16l-4 8H5.5m6.5 0L8 5H6m1 0h3m8.5 11.5L15 4h4v2',
  caseKey:'M2.4 7V5a1 1 0 0 1 1-1H10l2 2h8.5a1 1 0 0 1 1 1v12.5H2.4V7m0 2.5h19m-11 4h4m-2 0V16',
  playerKey:'M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Zm7.5 0a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0',
@@ -23,7 +24,7 @@ export function controlsHUD({pause,stop}){
   const b=$('#'+id),text=b.firstChild
   const tip=()=>b.setAttribute('aria-label',text.nodeValue.trim()+' ('+b.querySelector('kbd').textContent+')')
   tip()
-  if(id==='bikeKey'||id==='rainKey')new MutationObserver(tip).observe(text,{characterData:true})
+  if(id==='bikeKey'||id==='rainKey'||id==='switchKey')new MutationObserver(tip).observe(text,{characterData:true})
   b.insertAdjacentHTML('beforeend',glyph(id))
  }
  function show(yes){

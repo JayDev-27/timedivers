@@ -60,20 +60,27 @@ Six original cases unfold across a living district of streets, shops, a harbor, 
 | **Dive in sequence** | Enter prints in order. Find the exact time, compare three clues, and reconstruct what really happened. The first two dives are for observation — the third lets you intervene. |
 | **A living district** | Streets, interiors, lifts, shops, a cinema, a hospital and a harbor, with citizens going about their day. Free-roam mode lets you explore without a case. |
 | **Daylight and weather** | Five times of day (dawn to night) and shifting rain (`T` / `Y`). The district — and some evidence — changes with the light. |
+| **Two playable partners** | Switch between Cheng Xiaoshi and Lu Guang in the present. During a dive, Lu reads the photo at home and can guide Cheng to a trace. |
+| **Sound and dialogue** | Sampled footsteps respond to terrain, speed and rain. The local edition includes English dialogue for all three leads. Adjust footsteps, dialogue and ambience separately in Settings. |
 | **Getting around** | Walk or run, ride a bicycle or scooter (`B`), catch bus 07, or board a harbor launch. First- and third-person views (`V`). |
 | **The camera is the mechanic** | Focus (`F`), shoot (`Space`), keep a photo album (`P`), save free-roam prints as JPEGs, and even mail a postcard from your own photograph. |
 | **Your progress, your browser** | Each case saves separately in your browser profile — no account, no server saves. |
+
+## Field guide
+
+Open [the field guide](plan/index.html) locally in a browser. It works from disk and includes the [district map](plan/maps/Egret-Ward.svg), 30 detailed locations, 39 floor surveys, six walking routes, story choices, the production plan and a first-play worksheet. The study viewer in [plan/atlas](plan/atlas/index.html) also works with just the location captures. An optional local archive adds comparison views and source records. Story pages hide solutions behind disclosure controls.
 
 ## How to play
 
 1. Choose **Start story**, **Case files**, or **Free roam** on the title screen.
 2. Press `J` to open the case file and see where the evidence is.
-3. Travel to a stop (follow the goal needle, or open the district map with `M`).
+3. Follow the goal needle or open the map with `M`. Select a place to preview the route, inspect its floors or travel. Press `/` to search. Zoom with the wheel and drag to pan.
 4. Press `C` to raise the camera, `F` to focus, and `Space` to take the photograph.
-5. Reopen the case file (`J`), study the print, pick the correct time, and dive in.
-6. Examine clues inside the print (`E`), compare them (`J`), and — on the third dive — change the outcome.
+5. Study the print in the file. Choose a time to return to Yuguang Studio. When both hands are raised, press `Space` or click **Clap hands**. Skipping stops at this moment. Press `Esc` before the strike to keep the print and try later.
+6. Examine traces inside the print (`E`). Press `K` to switch to Lu, click a marker on your photo or select a trace with the arrows. Use `Z` to enlarge it, then press `E` to guide Cheng to it. The last trace opens after the first two. Use `K` to return without moving.
+7. Compare your evidence. The third print is your chance to change the outcome.
 
-A missed focus costs no film, so experiment freely. Full controls are also in `Esc → Controls` in-game.
+A missed focus costs no film. Try the camera on the console in the studio lounge for a group portrait. Press `E`, choose a pose with `1–3` and press `Space`. The portrait and the long-lens view at Basin Steps go into your personal album and preserve your case exposures. Full controls are also in `Esc → Controls` in-game.
 
 <details>
 <summary><strong>All controls</strong></summary>
@@ -82,16 +89,22 @@ A missed focus costs no film, so experiment freely. Full controls are also in `E
 | --- | --- |
 | Walk / steer | `W A S D` (or arrow keys) |
 | Run / pedal faster | `Shift` |
-| Mouse look (lock/free pointer) | `Tab` — or drag to look |
+| Capture pointer · Toggle capture · Look without capture | Click the 3D scene · `Tab` · drag |
+| Switch Cheng / Lu · More actions | `K` · `Q` |
+| At home with a case print | `Space` to skip to the clap, then `Space` or `E` to clap · `Esc` to cancel |
+| Lu’s view inside a print | Click a marker, `1–3` or arrows to select · `Z` to enlarge · `Space` to look up · `L` to listen · `E` to guide Cheng · `K` to return |
 | Use, talk, board, stand up | `E` |
 | First / third person | `V` |
 | Bicycle / scooter | `B` |
 | Return to the studio | `R` |
 | Open case file | `J` |
 | Camera up/down · Shutter · Focus | `C` · `Space` · `F` |
-| Evidence guide | `G` |
-| Photo album | `P` |
-| District map · Cycle guide | `M` · `N` |
+| Zoom · Aperture · Exposure | Wheel or `1 2` · `[ ]` · `− +` |
+| Manual focus · Focus lock · Cycle display · Reset lens | `, .` · `X` · `H` · `0` |
+| Evidence guide · Repeat Lu Guang’s latest clue | `G` · `L` |
+| Inspect a clue · Move an object · Next clue | `E` · `Space` · `F` |
+| Photo album · Enlarge · Pan | `P` · `Z` · drag |
+| District map · Cycle small map · More actions | `M` · `N` · `Q` |
 | Change time of day · Rain | `T` · `Y` |
 | Pause / settings | `Esc` |
 | On wheels: steer · pedal/reverse · brake · bell/horn | `A D` · `W S` · `Space` · `H` |
@@ -109,9 +122,11 @@ A missed focus costs no film, so experiment freely. Full controls are also in `E
 | Data | JSON case/evidence data in `plan/data/` |
 | Server | Python 3 standard library (`tools/serve.py`, port 5173) |
 | Tests | Node 18+ unit tests (`tools/case-tests.mjs`), Python design checks (`plan/tests/check_plan.py`), Playwright end-to-end playback (`tools/browser.cjs`) |
-| Assets | CC0 Poly Haven skies/materials/models, synthesized sound effects — full register in [`CREDITS.md`](CREDITS.md) |
+| Assets | Poly Haven skies, materials and models, recorded foley, rendered ambience and Web Audio effects. Full register in [`CREDITS.md`](CREDITS.md) |
 
 ## Installation & quick start
+
+On a Mac with Python 3, double-click **Play Timedivers.command** in the project folder. It starts or reuses the local preview and opens the game. For other systems, run `python3 tools/serve.py` in the project folder.
 
 **Requirements:** a desktop browser with JavaScript and WebGL 2, and Python 3 to serve the game. Node.js 18+ is only needed for the test suite.
 
@@ -123,18 +138,29 @@ npm start           # serves the game with Python 3
 
 Then open **http://127.0.0.1:5173/** and pick **Start story** — or press `J` in free roam to browse the case files.
 
-> **About the public build:** third-person mode and the in-world series prints come from local reference studies whose underlying rights are not cleared for redistribution, so `references/` is not included in this repository. The public build plays in first person and those frames simply stay blank. If you are working from your own local copy of those studies, place them in `references/` (see `references/INDEX.json` in a full local checkout) and everything lights up again. Everything else — all six cases, the district, vehicles, weather, camera — is fully playable as cloned.
+**Local and portable editions**
+
+The local server picks up optional recordings and art from `references/`. The three leads use synthetic voices for 314 original lines in this workspace. Other characters use captions. Play with `?portable&title` to check the game without the private library. The built-in rigs support both leads in first and third person. Local views of the district fill the frames, projector and album in the portable edition.
+
+The recording sheet comes from `node tools/voice-sheet.mjs output/dialogue.json`. The private master is `references/13_performances/dialogue.json`. Speech plays locally. There is no cloud key or microphone access in the game. Keep the recordings and source samples out of public builds.
 
 <details>
 <summary><strong>Running the tests</strong></summary>
 
 ```bash
 npm install                  # Playwright, for the browser test only
-npm test                     # case-logic tests + design/data checks
+npm test                     # case rules, route pairs, harbor, floors, drawings
+npm run test:guide           # offline guide, atlas and responsive layouts
+npm run test:map             # movement, floor UI, scope and group portraits
+npm run test:controls        # pointer, audio, partners, clap, reader and hand contact
 npm run test:browser         # end-to-end playback in headless Chrome
 ```
 
 The browser test expects the game server on port 5173 (`npm start` in another terminal) and a Chrome/Chromium install; in CI it runs with `BROWSER=bundled`. Set `CAPTURE=1` to save stills of every case step into `output/checks/`.
+
+On Node 24 the same scripts also run with `node --run test`, `node --run test:guide` and `node --run test:map`. Use `node tools/check-atlas.cjs --decode` to check every optional study in Chrome. The six guided files have three ending routes. Use `ALT=1 ROUTE=partial` and `ROUTE=unchanged` with the browser script to test the alternatives. A measured first play requires a fresh player. [Record timings here](plan/tests/session.csv).
+
+After moving a building, collision volume, seat or field action, start the server, run `node tools/survey.cjs`, then `npm run guide`. The latter regenerates the diagrams, offline data and optional private archive index. Edit the JSON and scene scripts directly. The guide data is generated. The local print export also uses captures in `output/playtest/` via `node tools/print-book.cjs`.
 
 </details>
 
@@ -152,6 +178,9 @@ timedivers/
 │   ├── pause.js          # settings + controls reference
 │   └── …                 # district builders: harbor, shops, interiors, citizens…
 ├── plan/
+│   ├── index.html        # field guide and production plan
+│   ├── atlas/            # offline study viewer and comparison
+│   ├── maps/             # district, case routes and floor drawings
 │   ├── data/             # cases, evidence, reconstructions, street graph (JSON)
 │   └── tests/            # design/data validation
 ├── tools/                # dev server, tests, capture and asset tools
@@ -174,4 +203,4 @@ Contributions are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup
 - **Third-party assets** keep their own licenses (CC0, MIT, CC-BY, SIL OFL); every source is registered in [`CREDITS.md`](CREDITS.md). Three.js is © the Three.js authors, MIT (`vendor/THREE-LICENSE`).
 - **Disclaimer:** an unofficial fan project inspired by *Link Click*. No affiliation or endorsement by the series' creators or rights holders; underlying series rights are not cleared for public redistribution, which is why those materials ship separately from this repository.
 
-<p align="center"><sub>Timedivers · Egret Ward — three photographs, three chances to change the past.</sub></p>
+<p align="center"><sub>Timedivers · Egret Ward — three photographs, one chance to change the past.</sub></p>

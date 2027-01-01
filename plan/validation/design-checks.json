@@ -74,10 +74,10 @@
     }
   ],
   "map": {
-    "places": 22,
-    "junctions_and_doors": 104,
-    "links": 140,
-    "centerline_m": 6420.5,
+    "places": 30,
+    "junctions_and_doors": 121,
+    "links": 158,
+    "centerline_m": 6505.7,
     "street_loops": 6
   },
   "character": {
@@ -112,5 +112,18 @@
       "source": "https://sketchfab.com/3d-models/anime-character-chen-xiaoshi-5b304e78039144f0b1c11555faf635be",
       "title": "Anime Character / Chen XiaoShi"
     }
+  },
+  "survey": {
+    "places": 30,
+    "levels": 39,
+    "drawings": 37,
+    "samples": 3764827,
+    "walkable": 2726577
+  },
+  "visuals": {
+    "Supplied": 151,
+    "Study": 398,
+    "Field": 151,
+    "Concept": 9
   }
 }

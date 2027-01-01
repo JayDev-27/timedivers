@@ -26,7 +26,7 @@ export function nearObject(player){
   let d=toward.length()
   if(d>reach||Math.abs(y-player.y)>1.86)continue
   const face=eye.dot(toward.normalize())
-  if(face<.152&&d>1.609)continue
+  if(face<.152&&d>1.609||spot.alignment!=null&&face<spot.alignment)continue
   let through=false
   for(let k=.088;k<d-.59;k+=.101){
    if(occludes(player.x+k*toward.x,player.z+k*toward.z,player.y+k*toward.y)){through=true;break}

@@ -1,3 +1,5 @@
+import {plate} from './library.js'
+import {basin} from './basin.js'
 import {screens} from './addresses.js'
 import {T,scene,rand,pick,pi,model,texture,instance as I,B,C,S,solid,line,flush,obj,light,label,v} from './engine.js'
 import {height,ramp,ink,teal,blue,green,antique,coffee,fen,cable,frame} from './quarter.js'
@@ -107,7 +109,7 @@ function cinema(){
  }
  B(-26,y+4.49,167.531,40.837,9.581,.62,0x352b32)
  B(-26,y+4.89,167.167,20.914,8.894,.17,ebony)
- const projection=new T.MeshBasicMaterial({map:texture('references/10_field_photographs/water_market_transit/B000_shapowei.jpg'),color:0xffdab2})
+ const projection=new T.MeshBasicMaterial({map:texture(plate('cinema','L22')),color:0xffdab2})
  const screen=obj(new T.PlaneGeometry(19.136,8.477),projection,-26,y+4.857,167.073,false)
  screen.rotation.y=pi;screens.cinema=screen
  for(let step=0;step<6;step++){
@@ -203,14 +205,6 @@ function seaWalk(){
   if(x%24===0)tree(x,178.31,-3.022,1.136)
  }
  flush('Sea walk');{const leaves=greens();if(leaves)leaves.userData.detail=[0,174,96]}
- for(let i=0;i<6;i++){
-  let x=-79.469+i*1.242
-  for(let j=0;j<9;j++){
-   let z=78.504+j*2.541,yy=height(x,z)-.094-(5-i)*.162
-   pad(x,yy,z,1.25,2.543,0xb3a897,'stone',1.408)
-  }
- }
- for(let z of [78.16,90.774,99.656])line([-79.46,height(-79.46,z)+.141,z],[-72.651,height(-72.65,z)+1.063,z],.042,iron,'metal')
- flush('Basin landing')
+ basin()
 }
 export function southBank(){archive();cinema();tea();seaWalk()}

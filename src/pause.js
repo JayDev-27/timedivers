@@ -4,10 +4,11 @@ import {sound,mixLevel,duck} from './sound.js'
 import {profile} from './film.js'
 const $=s=>document.querySelector(s)
 const shortcuts=[
- ['Explore',[['W A S D','Walk or steer'],['Shift','Run or pedal faster'],['Tab','Lock or free the pointer'],['E','Use, talk or stand up'],['V','First or third person'],['B','Ride or park a bicycle'],['R','Return to the studio']]],
+ ['Explore',[['W A S D','Walk or steer'],['Shift','Run or pedal faster'],['Click / Tab','Capture the pointer'],['Tab','Release the pointer'],['E','Use, talk or stand up'],['V','First or third person'],['K','Switch Cheng and Lu'],['B','Ride or park a bicycle'],['R','Return to the studio']]],
  ['Investigate',[['J','Open case file'],['C','Raise or lower camera'],['Space','Take a photograph'],['F','Focus on a subject'],['G','Toggle evidence guide'],['P','Open photo album']]],
  ['Navigate',[['M','District map'],['N','Cycle mini map'],['Q','More actions'],['T','Change time of day'],['Y','Rain and wet streets'],['Esc','Back or pause']]],
  ['Camera',[['Wheel or 1 2','Zoom'],['[ ]','Aperture'],['− +','Exposure'],[', .','Manual focus'],['X','Focus lock'],['H','Cycle display'],['0','Reset camera']]],
+ ['In the print',[['Space','Clap hands at the studio'],['K','Read the print as Lu'],['1–3 / ← →','Select a trace as Lu'],['Z','Enlarge or fit the print'],['Space','Look up or view print'],['E','Guide Cheng'],['L','Repeat guidance'],['J','Review or leave a print']]],
  ['On wheels',[['A D','Steer'],['W S','Pedal or reverse'],['Space','Brake'],['H','Bell or horn'],['E','Dismount or request stop'],['1 – 7','Choose a bus stop'],['1 – 3','Navigate to a pier']]]
 ]
 const range=(key,label,min=0,max=100,step=1)=>'<label class="slider"><span>'+label+'</span><div><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" data-pref="'+key+'" value="'+prefs[key]+'"><output>'+prefs[key]+'%</output></div></label>'
@@ -28,7 +29,7 @@ export function pauseMenu({stop,redraw,journal,home}){
   document.body.classList.toggle('no-reticle',!prefs.reticle)
   stats.hidden=!statsOn()
   document.documentElement.style.setProperty('--subtitle',String(prefs.subtitles))
-  mixLevel(prefs.gain*.01,prefs.ambience*.01)
+  mixLevel(prefs.gain*.01,prefs.ambience*.01,prefs.steps*.01,prefs.dialogue*.01)
   if(resize)screen()
   redraw()
  }
@@ -61,7 +62,7 @@ export function pauseMenu({stop,redraw,journal,home}){
    profileNames.map((p,i)=>'<button data-quality="'+i+'" aria-pressed="'+(prefs.render===i)+'">'+p+'</button>').join('')+'</div>'+
    '<small id="dimensions"></small>'+check('motion','Camera motion & transitions')+check('stats','Frame rate')+
    (document.fullscreenEnabled?action('fullscreen','Full screen'):'')+
-   '<h3>Sound</h3>'+range('gain','Master')+range('ambience','Ambience')+'</div>'+
+   '<h3>Sound</h3>'+range('gain','Master')+range('dialogue','Dialogue')+range('steps','Footsteps')+range('ambience','Ambience')+'</div>'+
    '<div><h3>Controls</h3>'+range('sensitivity','Look sensitivity',25,200,5)+check('invert','Invert vertical look')+check('reticle','Mouse look reticle')+
    '<h3>Interface</h3>'+check('tips','Control hints')+check('download','Download each free photo')+
    '<label class="slider"><span>Subtitle size</span><select data-pref="subtitles">'+[.88,1,1.24].map((k,i)=>'<option value="'+k+'" '+(prefs.subtitles===k?'selected':'')+'>'+['Small','Standard','Large'][i]+'</option>').join('')+'</select></label>'+

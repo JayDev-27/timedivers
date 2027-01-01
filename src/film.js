@@ -71,7 +71,9 @@ const finish=pass(casterFilter+lightWell+streetFilm+lensKernel+`
   if(flux>.0){
     vec2 dir=uv-vec2(.5,.516);
     float r=length(dir);
-    uv-=dir*(.409*flux+.079*sin(57.*r-17.*flux)*flux);
+    // Keep radial distance monotonic all the way into the corners.
+    // Folded samples would reverse the studio light normal in dark arcs.
+    uv-=dir*(.398+.014*sin(46.*r-13.*flux))*flux;
   }
   vec3 col=texture2D(frame,uv).rgb;
   vec4 center=texture2D(effects,uv);
@@ -98,7 +100,13 @@ const finish=pass(casterFilter+lightWell+streetFilm+lensKernel+`
   col*=1.-min(edge*.023,.115)*(1.-smoothstep(24.,90.,z));
   if(afternoon>.001 || drawCaster>.5){
     vec3 world=(eyeToWorld*vec4(pos(uv),1.)).xyz;
-    if(afternoon>.001)col=westernLight(col,eyeToWorld[3].xyz,world);
+    if(afternoon>.001){
+      // Protect a close exposure from the hot window reflection. Keep the
+      // original light shaft visible on the furniture and wall beyond it.
+      float closeFocus=smoothstep(.09,.17,focusMetres)*(1.-smoothstep(.423,.61,focusMetres));
+      float protection=closeFocus*(1.-smoothstep(.16,.33,abs(z-focusMetres)));
+      col=mix(col,westernLight(col,eyeToWorld[3].xyz,world),1.-.87*protection);
+    }
     col*=1.-movingShade(world)*vec3(.694,.63,.479);
    }
   if(afterDark>.0){
@@ -186,6 +194,15 @@ export function spotFocus(callback){
 export const profile={draws:0,triangles:0,enhanced:enabled,visibility:visibilityStats}
 export function skyBand(period,k){common.eyeToWorld.value=camera.matrixWorld;daypart=k??[1,.591,.039,0,.158][period]}
 let daypart=1
+// Use the same scene lights, target format and tone mapping as a play
+// frame. Compile only the characters, leaving the city to normal culling.
+export function prepareCast(groups){
+ const prior=renderer.getRenderTarget()
+ if(enabled)renderer.setRenderTarget(linear)
+ try{
+  for(const group of groups)renderer.compile(group,camera,scene)
+ }finally{renderer.setRenderTarget(prior)}
+}
 export function draw(){
  const q=camera.position
  const indoors=Math.max(0,Math.min(1,(7.6-Math.abs(q.x))*.397,(q.z+18.6)*.461,(4.87-q.z)*.236,(7.32-q.y)*.391))

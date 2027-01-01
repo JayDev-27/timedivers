@@ -18,10 +18,11 @@
 <link rel="stylesheet" href="./src/player.css">
 <link rel="stylesheet" href="./src/finder.css">
 <link rel="stylesheet" href="./src/gallery.css">
+<link rel="stylesheet" href="./src/chart.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
 </head>
 <body class="loading">
-<canvas id="world" aria-label="Timedivers. Tab toggles mouse look. WASD to walk. Escape opens settings."></canvas>
+<canvas id="world" aria-label="Timedivers. Click to capture the pointer or press Tab to toggle mouse look. WASD to walk. Escape opens settings."></canvas>
 <section id="opening" aria-label="Timedivers">
  <div id="plate"></div><div class="burn"></div>
  <div class="cover">
@@ -47,8 +48,8 @@
 </section>
 <script src="./src/startup.js"></script>
 <div id="hud">
- <div class="area"><div class="locationText"><span class="sector" lang="zh">余光照相馆</span><strong id="name">Yuguang Studio</strong></div><div id="localTime"></div></div>
- <div id="hint"><kbd>Tab</kbd> Mouse look <i></i> <kbd>WASD</kbd> Move <i></i> <kbd>Shift</kbd> Run</div>
+ <div class="area"><div class="locationText"><span class="sector" lang="zh">余光照相馆</span><strong id="name">Yuguang Studio</strong></div><div class="localStatus"><div id="localTime"></div><button id="identity" aria-label="Switch to Lu Guang (K)"><span>Cheng Xiaoshi</span> <kbd>K</kbd></button></div></div>
+ <div id="hint"><kbd>Click</kbd> Mouse look <i></i> <kbd>Tab</kbd> Toggle <i></i> <kbd>WASD</kbd> Move <i></i> <kbd>Shift</kbd> Run</div>
  <button id="act" aria-live="polite"></button>
  <div id="speed" hidden></div>
  <div class="tools">
@@ -59,6 +60,7 @@
   <button id="moreKey" aria-expanded="false" aria-controls="extra">More <kbd>Q</kbd></button>
   <div id="extra" hidden>
    <button id="albumKey">Album <kbd>P</kbd></button>
+   <button id="switchKey">Play as Lu Guang <kbd>K</kbd></button>
    <button id="playerKey" aria-pressed="false">View <kbd>V</kbd></button>
    <button id="sunKey">Light <kbd>T</kbd></button>
    <button id="rainKey" aria-pressed="false">Rain <kbd>Y</kbd></button>

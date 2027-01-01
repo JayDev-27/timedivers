@@ -61,7 +61,12 @@ export function paths(d){
      let off=t*(w/2-cut+.066),xx=x-dz*off,zz=z+dx*off
      let slope=(height(xx+.5*dx,zz+.5*dz)-height(xx-.5*dx,zz-.5*dz))
      B(xx,height(xx,zz)+dep+.014,zz,.154,.074,l-.006,0xb7afa1,'stone',-slope,sy)
-     if(i%13===7&&t===(i%2?-1:1)&&Math.abs(z-6)>7)lampPost(xx-dz*t*.463,height(xx,zz)-.081,zz+dx*t*.463,Math.atan2(dz*t,-dx*t))
+     if(i%13===7&&t===(i%2?-1:1)&&Math.abs(z-6)>7){
+     const a=xx-dz*t*.463,b=zz+dx*t*.463
+     // Keep the pole beside the middle planter, outside the stair mouths.
+     const atSteps=Math.abs(a+71.139)<.12&&b>86&&b<88
+     lampPost(a,height(a,atSteps?88.492:b)-.081,atSteps?88.492:b,Math.atan2(dz*t,-dx*t))
+    }
     }
     if(i%2===0)B(x,height(x,z)+dep+.008,z,.093,.009,l-.21,paint,'flat',height(x-dx*.5,z-dz*.5)-height(x+dx*.5,z+dz*.5),sy)
    }
@@ -91,6 +96,7 @@ export function coastline(){
   for(let j=0;j<n;j++){
    let xx=mix(x,u,(j+.5)/n),zz=mix(z,w,(j+.5)/n),y=height(xx,zz)
    if(Math.abs(xx+164)<3.12&&(zz===60||zz===120))continue
+   if(xx===-80&&zz>76&&zz<104)continue
    B(xx,y-6.11,zz,.71,12,step+.036,0x948573,'brick',0,angle)
    B(xx,y+.017,zz,.884,.28,step+.024,0xe0cdb2,'stone',0,angle)
    if(Math.abs(zz-186)<.01&&[-208,1.5,207].some(x=>Math.abs(xx-x)<1.237))continue

@@ -1,9 +1,10 @@
+import {lines} from './lines.js'
 import {T,scene,solid,camera,pi,v,clamp,mix} from './engine.js'
 import {principal} from './principals.js'
 import {fieldStop} from './fieldwork.js'
 import {play,shot,subtitle,ease,directing,reduced} from './director.js'
 import {sound} from './sound.js'
-import {player,loadPlayer} from './actor.js'
+import {player,loadPlayer,isReader,placePartner} from './actor.js'
 import {levelName} from './portals.js'
 export const positions={reader:[-3.205,.263,-13.568,1.369],desk:[-2.417,.259,-3.601,.174]}
 export function partnership({journal,album,redraw}){
@@ -25,7 +26,9 @@ export function partnership({journal,album,redraw}){
   const see=playScene||inStudio&&levelName()==='Street'
   const court=see&&(playScene||camera.position.z< -4.736)
   const reception=see&&(playScene||camera.position.z> -13.636)
-  lu.hide(!court);qiao.hide(!reception)
+  const swap=isReader()&&!playScene
+  ask.verb=swap?'Study a print with Cheng Xiaoshi':'Show Lu Guang a print'
+  lu.hide(!court||swap);qiao.hide(!reception)
   if(!see)return
   const k=1-Math.exp(-dt*5.36)
   if(reception){
@@ -38,14 +41,19 @@ export function partnership({journal,album,redraw}){
    const d=Math.hypot(player.x-x,player.z-z)
    lg+=((d<2.985?focus(x,z,a):0)-lg)*k
    lean+=((d<2.985?.311:.815)-lean)*k
+   if(swap){
+    placePartner(t,x,y,z,a,{turn:lg*.588,lean:d<3.1?.069:0,pocket:.934,smile:.33})
+    return
+   }
    lu.animate(t,playScene?actorNotes.lu:{turn:lg*.61,read:lean,lean:d<2.985?-.083:0})
+   if(playScene)actorNotes.afterPose?.()
   }
  }
  function request(){
    const cases=journal.status.case
-   const line=cases?'I kept the file out for you. Let’s go over what we have.':'A woman from Copper Spoon came by. She left a key and two meal tickets.'
+   const line=cases?lines.qiao.open:lines.qiao.new
    play({
-    title:'Yuguang Studio　 /　 Reception',duration:cases?3.9:5.84,
+    title:'Yuguang Studio　 /　 Reception',duration:cases?3.9:5.84,beats:[[0,'qiao',line]],
     start(){actorNotes={};sound('page')},
     frame(s){
      shot([-1.791,1.836,-1.582,dx,1.694,dz,29],[-1.973,1.796,-2.061,dx,1.718,dz,23],ease(0,5.8,s))
@@ -59,29 +67,31 @@ export function partnership({journal,album,redraw}){
   const s=Math.sin(a),c=Math.cos(a)
   return [x+lateral*c+front*s,y+h,z-lateral*s+front*c,x+u*c+w*s,y+up,z-u*s+w*c,fov]
  }
- function seePrint(t,zoom=0){
+ function seePrint(t,zoom=0,inspect=null){
    lu.root.updateMatrixWorld(true)
-   const top=lu.paper.emulsion.getWorldPosition(v())
-   const p=v(129*(1-zoom)+22,1614,124).applyMatrix4(lu.root.matrixWorld)
-   shot([p.x,p.y,p.z,top.x,top.y,top.z,39.6-11.41*zoom])
+   const paper=lu.paper.emulsion
+   const top=paper.localToWorld(v(inspect?.x??0,inspect?.y??-17.5,0))
+   const p=v(inspect?129*(1-zoom)+22:100*(1-zoom)+32,1614,124).applyMatrix4(lu.root.matrixWorld)
+   const fov=inspect?inspect.fov:47.35-7.13*zoom
+   shot([p.x,p.y,p.z,top.x,top.y,top.z,fov])
  }
  function study(p){
   lu.paper.change(p.src).catch(()=>journal.toast('That print could not be opened.'))
   play({
-    duration:7.54,title:'Yuguang Studio　 /　 The reader',
+    duration:7.54,beats:[[0,'lu',lines.lu.study],[5.08,'lu',lines.lu.light]],title:'Yuguang Studio　 /　 The reader',
     start(){actorNotes={};sound('page')},
     frame(s){
       const k=ease(.158,2.294,s)
       actorNotes.lu={read:.44+.496*k,lean:.037,link:ease(3.545,4.957,s),talk:speech(s-.386,2.386)}
       if(s<2.8){
         shot(luView(-.561,1.542,1.434,.012,1.478,.132,35),luView(-.442,1.686,1.379,0,1.491,.124,33.6),k)
-        subtitle('Lu Guang','Hold on. Let me see what you saw.','guide')
+        subtitle('Lu Guang',lines.lu.study,'guide')
       }else if(s<5.08){
         subtitle();seePrint(s,.361*ease(2.8,5.08,s))
       }else{
         actorNotes.lu.talk=speech(s-5.12,2.03)
         shot(luView(-.316,1.509,.692,0,1.573,.032,31),luView(-.339,1.52,.663,0,1.572,.032,28.1),ease(5,7.6,s))
-        subtitle('Lu Guang','The light changed before you pressed the shutter.','guide')
+        subtitle('Lu Guang',lines.lu.light,'guide')
       }
     },
     end(){actorNotes=null;redraw()}

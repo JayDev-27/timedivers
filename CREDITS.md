@@ -22,13 +22,44 @@ The district, the six cases and the game code are an independent prototype. The 
 - [S097 · Lu Guang Profile S2](references/05_characters/lu_guang/Lu_Guang_Profile_S2.png)
 - [S131 · EP3 Chen Xiaos Photo](references/06_props_and_mechanics/EP3_Chen_Xiaos_Photo.png)
 
+## Field guide and captures
+
+The district, case photographs and group portrait in the guide are captures from this build. The group portrait includes the supplied character model credited above. Qiao Ling and Lu Guang are modeled in code using local turnarounds S102 and S094. The individual source notes for the optional reference archive stay with those files in `references/`. The atlas separates local material, production studies, field photography, early concepts and game captures.
+
+The Chinese location labels in the field guide use a subset of [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), copyright 2014–2021 Adobe, under the [SIL Open Font License 1.1](vendor/OFL-NotoSansSC.txt). The source TTF is processed with `tools/guide-type.py`.
+
 ## Dependencies and research
 
 - Raised storefront letters use [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), © 2014–2021 Adobe, under the [SIL Open Font License 1.1](vendor/OFL-NotoSansSC.txt). The script in `tools/signage.py` extracts outlines for the lettering and the game builds their bevels and sides.
 - [Three.js](https://github.com/mrdoob/three.js/releases/tag/r188) r188 and official add-ons are used under the [MIT license](vendor/THREE-LICENSE). This includes GLTFLoader, its utility imports, Water and RoundedBoxGeometry. The water and surface materials receive local shader changes at runtime.
 - [meshoptimizer / gltfpack](https://github.com/zeux/meshoptimizer) was used offline to package the scene props. The resource archive contains the source models, final GLBs and processing settings.
 - The [source index](references/INDEX.json) records the local plates, creators, terms and original source pages. The street survey contains [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data licensed under the ODbL. Egret Ward's navigable street graph was drawn independently.
-- The physical sound effects use synthesized noise. This prototype includes no soundtrack or series audio.
+
+## Audio
+
+The English dialogue is original to these six cases. The local build uses synthesized performances for the three leads created with [Sarvam voice cloning](https://docs.sarvam.ai/api/api-guides-tutorials/voice-cloning/overview) from the supplied, authorized voice samples. These are synthetic readings. The cast did not record the new script. The local dialogue, source samples and other private studies stay outside the code repository and its license. The game has no music track.
+
+The stereo district, courtyard, weather, pier, camera, cloth and time-transition effects use original Sound renders, edited for this game. Other effects use Web Audio synthesis. Tools in `tools/` handle looping, timing, filtering and mixing.
+
+### Recorded footsteps and hand contact
+
+`assets/audio/footwork.wav` combines excerpts from these Freesound recordings. The edits include cutting, layering, equalization, speed changes, time offsets and gain adjustment. The [source register](assets/audio/credits.json) and [mixing script](tools/foley.py) describe the edits.
+
+- [Footsteps - sneakers on concrete (walking)](https://freesound.org/people/AlexMurphy53/sounds/580433/) by AlexMurphy53 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Footsteps, Puddles, D.wav](https://freesound.org/people/InspectorJ/sounds/329606/) by InspectorJ (www.jshaw.co.uk) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The following recordings are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- [Asphalt sneakers steps](https://freesound.org/people/Vladislav_Sazonov/sounds/851919/) by Vladislav_Sazonov
+- [walking indoors on concrete floor 1](https://freesound.org/people/FOSSarts/sounds/740419/) by FOSSarts
+- [Footsteps on wood floor](https://freesound.org/people/IENBA/sounds/485421/) by IENBA
+- [Footsteps - Trainers on Stairs, Thin Carpet, Foley](https://freesound.org/people/jamesdrake89/sounds/664157/) by jamesdrake89
+- [stepping on grass 1](https://freesound.org/people/FOSSarts/sounds/740144/) by FOSSarts
+- [Dry Grass Steps](https://freesound.org/people/qubodup/sounds/442826/) by qubodup
+- [Footsteps On Metal](https://freesound.org/people/IENBA/sounds/834029/) by IENBA
+- [Footsteps on Metal](https://freesound.org/people/IENBA/sounds/698697/) by IENBA
+- [Hand Clap / High Five / Realistic Slap Sound Effect](https://freesound.org/people/olehenriksen/sounds/771247/) by olehenriksen
+- [highfive.wav](https://freesound.org/people/Citlaly/sounds/412065/) by Citlaly
 
 ## Poly Haven library
 

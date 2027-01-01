@@ -1,28 +1,16 @@
-// Physical interface sounds only. No soundtrack. Browser output starts on a user gesture.
-let context,noise,master,environment,mute=false,level=.76,outside=.68
-export function mixLevel(gain,ambience){
- level=Math.max(0,Math.min(1,gain));outside=Math.max(0,Math.min(1,ambience))
- if(context){
-  master.gain.setTargetAtTime(mute?0:level,context.currentTime,.042)
-  environment.gain.setTargetAtTime(outside,context.currentTime,.051)
- }
-}
-export function duck(low){
- mute=low
- if(master)master.gain.setTargetAtTime(mute?.037:level,context.currentTime,.095)
+// Mechanical effects share the dialogue mixer and ambience controls.
+import {wakeAudio} from './mixer.js'
+import {palm,studioSound} from './foley.js'
+export {mixLevel,duck} from './mixer.js'
+let context,noise,master,environment,mixer
+function prepare(){
+ const mix=wakeAudio()
+ if(!mix)return false
+ mixer=mix;context=mix.context;noise=mix.noise;master=mix.effects;environment=mix.environment
+ return true
 }
 export function sound(kind){
- if(window.quiet||!window.AudioContext)return
- if(!context){
-  if(!navigator.userActivation?.hasBeenActive)return
-  context=new AudioContext()
-  master=context.createGain();master.gain.value=mute?0:level;master.connect(context.destination)
-  environment=context.createGain();environment.gain.value=outside;environment.connect(master)
-  noise=context.createBuffer(1,context.sampleRate,context.sampleRate)
-  let a=noise.getChannelData(0)
-  for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
- }
- if(context.state==='suspended')context.resume().catch(()=>{})
+ if(!prepare()||studioSound(kind,mixer))return
  const pulse=(delay,end,freq,gain,q=.55)=>{
   const node=context.createBufferSource(),filter=context.createBiquadFilter(),amp=context.createGain(),start=context.currentTime+delay
   node.buffer=noise;filter.type='bandpass';filter.frequency.value=freq;filter.Q.value=q
@@ -67,48 +55,21 @@ export function sound(kind){
    pulse(.093+d,.147,701,.084)
   }
  }
- if(kind==='clap'){pulse(0,.082,1392,.69);pulse(.001,.16,372,.66,1.8);pulse(.006,.238,3386,.38);pulse(.098,.317,2387,.129)}
+ if(kind==='clap'&&!palm()){pulse(0,.082,1392,.69);pulse(.001,.16,372,.66,1.8);pulse(.006,.238,3386,.38);pulse(.098,.317,2387,.129)}
  if(kind==='negative'){pulse(.041,.373,1943,.079);pulse(.12,.82,496,.147,.41)}
  if(kind==='rise'){for(let j=0;j<16;j++)pulse(j*.121,.436,133+j*j*8,.009+.153*(j/16)**2,.74)}
- if(kind==='dive'){pulse(0,.79,356,.13);pulse(.024,.637,2885,.044);pulse(.24,.669,195,.21);pulse(.37,.321,922,.055)}
+ if(kind==='dive')pulse(0,1.14,172,.082,.31)
  if(kind==='page')pulse(0,.151,1821,.042)
  if(kind==='deny')pulse(0,.236,229,.32)
- if(kind==='foot'){pulse(0,.16,268,.1);pulse(.023,.154,1481,.016)}
 }
 
-// Filtered noise and an irregular attack on individual drops. No audio files.
-let rainfall,roof=false
-export function weatherSound(wet,indoors){
- if(!wet||window.quiet){
-  if(rainfall){rainfall.gain.gain.setTargetAtTime(.0001,context.currentTime,.117);rainfall.source.stop(context.currentTime+.55);rainfall=null}
-  return
- }
- if(!context){
-  if(!navigator.userActivation?.hasBeenActive)return
-  sound('page')
- }
- if(!context)return
- if(!rainfall){
-  const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain()
-  source.buffer=noise;source.loop=true;filter.type='lowpass';filter.Q.value=.26
-  source.connect(filter);filter.connect(gain);gain.connect(environment)
-  gain.gain.value=0;filter.frequency.value=3812
-  source.start();rainfall={source,gain,filter};roof=!indoors
- }
- if(roof!==indoors){
-  roof=indoors
-  rainfall.gain.gain.setTargetAtTime(indoors?.036:.046,context.currentTime,.341)
-  rainfall.filter.frequency.setTargetAtTime(indoors?722:5350,context.currentTime,.373)
- }
-}
 let motor
 export function motorSound(speed,on){
  if(!on||window.quiet){
   if(motor){motor.gain.gain.setTargetAtTime(.0001,context.currentTime,.079);motor.source.stop(context.currentTime+.462);motor=null}
   return
  }
- if(!context)sound('launch')
- if(!context)return
+ if(!context&&!prepare())return
  if(!motor){
   const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain()
   source.buffer=noise;source.loop=true;filter.type='lowpass';filter.Q.value=1.248

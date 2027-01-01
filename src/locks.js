@@ -1,15 +1,15 @@
 import {pi,sin,cos,mix,pow,abs,max,min,fade,part,clamp,curve,gradient,tint,sheet,inkMaterial,vector,gauss} from './drawing.js'
 // Tapered 3D locks with a bevel, a cool under-plane and a narrow ink edge.
 // Root, comb and tip are authored in the face coordinate system.
-export function haircut(parent,ling){
+export function haircut(parent,ling,photographer=false){
  const hair=part(parent,'Hair'),base=sheet(),fine=sheet(),rear=sheet()
- const colour=ling?0x292535:0xf3f1fb
- const shaded=ling?0x191b2a:0xb6b9d6,shadow=ling?0x141526:0x989fbe
- const ink=ling?0x110f1d:0x747d9c,gleam=ling?0x504456:0xffffff
+ const colour=photographer?0x28283b:ling?0x292535:0xf3f1fb
+ const shaded=photographer?0x141728:ling?0x191b2a:0xb6b9d6,shadow=photographer?0x0c1121:ling?0x141526:0x989fbe
+ const ink=photographer?0x0a0b15:ling?0x110f1d:0x747d9c,gleam=photographer?0x494861:ling?0x504456:0xffffff
  const capH=ling?134:139,rx=ling?88:87
  base.patch(82,32,(u,v)=>{
   const a=(u-.5)*2*pi,b=cos(a)
-  const low=ling?-39+79*fade(.09,.746,b):-18+49*fade(-.74,-.061,b)+27*fade(.13,.843,b)
+  const low=photographer?-36+75*fade(-.02,.871,b):ling?-39+79*fade(.09,.746,b):-18+49*fade(-.74,-.061,b)+27*fade(.13,.843,b)
   const y=low+(capH-low)*v
   const r=Math.sqrt(max(.0001,1-pow(max(0,y-37)/(capH-37),2)))
   const d=1+.012*sin(a*18+v*.914)
@@ -46,7 +46,7 @@ export function haircut(parent,ling){
    const cool=opt.deep?shadow:shaded
    let c=gradient(opt.deep?ink:cool,opt.deep?shaded:colour,lobe)
    c.multiplyScalar((.95+.048*cos(index*7.143))*(.773+.227*fade(-55,33,loc.y)))
-   const glint=gauss(loc.y-(ling?57:78)+sin(k*4.4)*2.4+k*6.1+14*sin(index*15.7),ling?8.1:18.8)
+   const glint=gauss(loc.y-(ling?57:78)+sin(k*4.4)*2.4+k*6.1+14*sin(index*15.7),ling||photographer?8.1:18.8)
    c=gradient(c,gleam,glint*(.47+.24*sin(k*9.7))*lobe)
    if(opt.edge&&i===3)c=gradient(c,ink,.476)
    return [...loc.toArray(),c]
@@ -60,7 +60,52 @@ export function haircut(parent,ling){
    shape.strand(line,t=>.72*pow(max(.001,sin(t*pi)),.361)+.048,ink,16,4)
   }
  }
- if(ling){
+ if(photographer){
+  // Loose nape, stepped side tufts and a long swept centre fringe. The
+  // silhouette stays open at both eyes in three-quarter and profile shots.
+  for(let j=-7;j<=7;j++){
+   const a=pi+.218*j,s=sin(a),c=cos(a),n=[s,.14,c],k=sin(j*3.879)
+   lock([[39*s,58,-22+69*c],[80*s,18,-19+101*c],[72*s,-31,-18+79*c],[(70+7*k)*s,-91+44*s*s+10*k,-9+72*c]],21,n,{deep:j%3===0,edge:true,twist:k*.33})
+   lock([[39*s,101,-17+35*c],[68*s,81,-22+77*c],[90*s,14,-22+107*c],[(103+9*k)*s,-18+14*k,-19+(119+8*k)*c]],20.32,n,{twist:.55*k,edge:true})
+   lock([[8+21*s,122,13],[66*s,102,-21+74*c],[81*s,61,-19+102*c],[(104+5*k)*s,34+19*k,-24+(116+8*k)*c]],21.46,n,{edge:true,twist:s*.43})
+   lock([[32,128,6],[59*s,125,-21+67*c],[73*s,93,-21+81*c],[98*s,96+21*k,-23+105*c]],20.91,n,{twist:.741*k})
+  }
+  for(let s of [-1,1]){
+   lock([[8,122,-8],[48*s,126,47],[84*s,71,12],[106*s,86,-7]],17.12,[.52*s,0,1],{edge:true})
+   lock([[20*s,112,18],[66*s,91,-11],[92*s,43,-25],[119*s,52,-34]],12.47,[s,.27,1],{edge:true})
+   lock([[42*s,89,8],[83*s,29,-8],[95*s,2,-24],[114*s,10,-6]],16.57,[s,.3,1],{edge:true})
+   lock([[33*s,112,46],[83*s,61,46],[83*s,8,23],[67*s,-47,26]],17.44,[s*.57,.07,1],{edge:true})
+   lock([[68*s,58,37],[78*s,32,44],[73*s,3,32],[60*s,-27,36]],8.194,[s*.33,0,1],{edge:true})
+   lock([[54*s,104,38],[81*s,73,37],[91*s,31,15],[96*s,-13,31]],11.1,[s*.71,0,1],{twist:-.542*s,edge:true})
+   lock([[52*s,14,-54],[58*s,-42,-65],[51*s,-81,-48],[71*s,-98,-46]],11.7,[s,0,-1],{deep:true,edge:true})
+  }
+  const front=[
+   [[16,114,4],[12,137,33],[-39,135,17],[-85,133,11]],
+   [[24,121,-5],[67,111,27],[82,94,33],[107,112,23]],
+   [[18,117,4],[11,139,39],[-61,102,63],[-106,94,39]],
+   [[15,116,24],[-49,114,56],[-78,65,38],[-95,8,19]],
+   [[27,116,31],[-28,96,73],[-64,45,62],[-59,-31,54]],
+   [[21,115,9],[55,115,52],[81,66,51],[94,4,19]],
+   [[35,106,31],[68,96,63],[71,53,55],[56,7,61]],
+   [[26,116,30],[57,91,73],[63,39,62],[58,-12,53]],
+   [[19,105,24],[26,114,67],[48,71,78],[34,29,83]],
+   [[22,116,31],[6,93,86],[20,54,93],[41,13,87]],
+   [[20,111,61],[-36,98,84],[-57,55,69],[-55,-19,57]],
+   [[26,98,58],[-28,79,97],[-44,52,91],[-56,22,66]],
+   [[24,100,67],[-15,78,102],[-33,44,90],[-60,14,59]],
+   [[-7,91,77],[-4,79,90],[-17,36,92],[-16,3,91]],
+   [[21,124,30],[-4,107,87],[-16,61,99],[1,5,97]],
+   [[24,112,52],[-8,85,101],[-8,28,104],[13,-18,101]],
+   [[26,116,35],[5,101,91],[6,54,103],[23,10,99]]
+  ]
+  front.forEach((line,i)=>lock(line,[20,14,22,19,16,19,15,12,13,11,18,14,11,9,17,16,11][i],[line[2][0]*.007,.08,1],{edge:true,twist:sin(i*4.231)*.376}))
+  lock([[23,116,7],[19,144,12],[31,156,-2],[68,141,-16]],7.6,[0,.2,1],{edge:true})
+  lock([[26,125,9],[9,134,23],[-7,156,33],[-41,160,33]],6.39,[0,.2,1],{edge:true})
+  lock([[-16,113,8],[-29,134,-13],[-59,138,-22],[-71,153,-23]],7.81,[0,.2,1])
+  fine.strand([[10,114,68],[-19,92,96],[-16,39,109],[8,-7,112]],.85,ink,28)
+  fine.strand([[22,123,31],[36,101,79],[56,47,77],[47,8,65]],1.012,ink,19)
+  fine.strand([[16,111,-39],[39,117,-89],[75,79,-95],[89,51,-91]],.87,gleam,18)
+ }else if(ling){
   // High crown and long, straight bob. A few ends bend forward onto
   // the collar. Two pieces swing free of the main shell.
   // A second inside plane carries the silhouette between the long locks.
@@ -151,7 +196,7 @@ export function haircut(parent,ling){
   fine.strand([[-48,95,75],[-62,68,83],[-68,27,58],[-62,-2,43]],.796,ink,25)
   fine.strand([[17,91,86],[42,74,93],[46,37,81],[38,13,80]],.664,ink,25)
  }
- const paint=inkMaterial('hair',{light:.198,rim:ling?.199:.097,edge:ling?.58:.76})
+ const paint=inkMaterial('hair',{light:.198,rim:photographer?.115:ling?.199:.097,edge:ling||photographer?.58:.76})
  base.build(hair,'Comb and fringe',paint)
  fine.build(hair,'Flyaway strands',paint)
  let bob=ling?rear.build(hair,'Loose hair',paint):null

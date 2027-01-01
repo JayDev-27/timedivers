@@ -1,0 +1,102 @@
+{
+  "file": "footwork.wav",
+  "treatment": "Excerpts cut, layered, equalized, resampled, time-shifted and mixed in tools/foley.py.",
+  "recordings": [
+    {
+      "title": "Asphalt sneakers steps",
+      "credit": "Vladislav_Sazonov",
+      "url": "https://freesound.org/people/Vladislav_Sazonov/sounds/851919/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/851/851919_15807083-hq.mp3",
+      "source_id": 851919
+    },
+    {
+      "title": "Footsteps - sneakers on concrete (walking)",
+      "credit": "AlexMurphy53",
+      "url": "https://freesound.org/people/AlexMurphy53/sounds/580433/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "https://cdn.freesound.org/previews/580/580433_5447302-hq.mp3",
+      "source_id": 580433
+    },
+    {
+      "title": "walking indoors on concrete floor 1",
+      "credit": "FOSSarts",
+      "url": "https://freesound.org/people/FOSSarts/sounds/740419/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/740/740419_14631530-hq.mp3",
+      "source_id": 740419
+    },
+    {
+      "title": "Footsteps on wood floor",
+      "credit": "IENBA",
+      "url": "https://freesound.org/people/IENBA/sounds/485421/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/485/485421_9616576-hq.mp3",
+      "source_id": 485421
+    },
+    {
+      "title": "Footsteps - Trainers on Stairs, Thin Carpet, Foley",
+      "credit": "jamesdrake89",
+      "url": "https://freesound.org/people/jamesdrake89/sounds/664157/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/664/664157_4980667-hq.mp3",
+      "source_id": 664157
+    },
+    {
+      "title": "stepping on grass 1",
+      "credit": "FOSSarts",
+      "url": "https://freesound.org/people/FOSSarts/sounds/740144/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/740/740144_14631530-hq.mp3",
+      "source_id": 740144
+    },
+    {
+      "title": "Dry Grass Steps",
+      "credit": "qubodup",
+      "url": "https://freesound.org/people/qubodup/sounds/442826/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/442/442826_71257-hq.mp3",
+      "source_id": 442826
+    },
+    {
+      "title": "Footsteps On Metal",
+      "credit": "IENBA",
+      "url": "https://freesound.org/people/IENBA/sounds/834029/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/834/834029_9616576-hq.mp3",
+      "source_id": 834029
+    },
+    {
+      "title": "Footsteps on Metal",
+      "credit": "IENBA",
+      "url": "https://freesound.org/people/IENBA/sounds/698697/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/698/698697_9616576-hq.mp3",
+      "source_id": 698697
+    },
+    {
+      "title": "Footsteps, Puddles, D.wav",
+      "credit": "InspectorJ (www.jshaw.co.uk)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://freesound.org/people/InspectorJ/sounds/329606/",
+      "src": "https://cdn.freesound.org/previews/329/329606_5121236-hq.mp3",
+      "source_id": 329606
+    },
+    {
+      "title": "Hand Clap / High Five / Realistic Slap Sound Effect",
+      "credit": "olehenriksen",
+      "url": "https://freesound.org/people/olehenriksen/sounds/771247/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/771/771247_3316599-hq.mp3",
+      "source_id": 771247
+    },
+    {
+      "title": "highfive.wav",
+      "credit": "Citlaly",
+      "url": "https://freesound.org/people/Citlaly/sounds/412065/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://cdn.freesound.org/previews/412/412065_7971659-hq.mp3",
+      "source_id": 412065
+    }
+  ]
+}

@@ -4,9 +4,9 @@ const fs=require('node:fs')
 const cases=require('../plan/data/cases.json'),proofs=require('../plan/data/reconstructions.json')
 const wanted=process.argv.slice(2).filter(arg=>/^\d\d$/.test(arg))
 const alt=Number(process.env.ALT??0),show=!!process.env.CAPTURE
-process.env.PARAM='?case='+(wanted[0]||'01')
+process.env.PARAM='?case='+(wanted[0]||'01')+(process.env.PORTABLE?'&portable':'')
 require('./chrome.cjs')(async({p,snap,key,wait,ready,assert,failures,out})=>{
- const report={browser:'Chrome / WebGL',angle:alt,mode:'guided',cases:[],traces:0,actions:0,stills:0,deductions:0}
+ const report={browser:'Chrome / WebGL',angle:alt,mode:'guided',cases:[],traces:0,actions:0,stills:0,deductions:0,claps:0,relays:0}
  const ids=cases.map(c=>c.id).filter(id=>!wanted.length||wanted.includes(id))
  const status=()=>p.evaluate(()=>game.journal.status)
  const readyFor=k=>p.waitForFunction(k=>game.journal.status.page===k,k,{timeout:7000})
@@ -25,7 +25,7 @@ require('./chrome.cjs')(async({p,snap,key,wait,ready,assert,failures,out})=>{
   }
  }
  const capture=async(name,delay=231)=>{if(show)await snap(name,delay)}
- await p.evaluate(()=>{window.quiet=true})
+ if(!process.env.VOICES)await p.evaluate(()=>{window.quiet=true})
  try{
  for(const [num,id]of ids.entries()){
    const idx=cases.findIndex(c=>c.id===id),story=cases[idx]
@@ -43,18 +43,37 @@ require('./chrome.cjs')(async({p,snap,key,wait,ready,assert,failures,out})=>{
      await key('Space')
      await p.waitForFunction(i=>game.journal.status.photos===i,j+1,{timeout:4400})
      report.stills++
+     await key('k')
+     const role=await p.evaluate(()=>game.role)
+     assert.equal(role,report.stills%2?'lu':'cheng',n+' outdoor switch')
      await key('j');await click('frame '+j)
      await click('time '+f.times.find(t=>t!==f.answer))
      assert((await p.locator('#journal .answer').innerText()).length>4,n+' feedback')
      await capture('time'+n)
      const before=await p.evaluate(()=>[game.period,game.weather()])
      await click('time '+f.answer)
-     await p.waitForFunction(()=>document.body.classList.contains('directing'))
-     await maybeSkip()
+     await p.waitForFunction(()=>game.handclap.phase==='reading')
+     await key('Space')
+     await p.waitForFunction(()=>game.handclap.phase==='poised')
+     assert.equal((await status()).dive,undefined,n+' must wait for the player')
+     assert.equal(await p.evaluate(()=>game.handclap.contact),report.claps,n+' cannot skip the clap')
+     await capture('ready'+n)
+     if(process.env.POINTER)await p.locator('#fastForward.clapNow').click({timeout:5200})
+     else await key('e')
      await p.waitForFunction(s=>game.journal.status.dive===s&&game.link.active,n,{timeout:16000})
+     const clap=await p.evaluate(()=>game.handclap)
+     assert.equal(clap.contact,++report.claps,n+' one handclap')
+     assert(clap.home&&clap.gap<=.045,n+' hands met in the studio')
+     assert.equal(await p.evaluate(()=>game.role),'cheng',n+' enters as Cheng')
      await p.waitForFunction(s=>game.team.lu.paper.image===game.journal.prints().find(q=>q.id.startsWith(s+'-'))?.src,n,{timeout:6300})
      await capture('enter'+n,806)
-     await key('f')
+     await key('k')
+     await p.waitForFunction(()=>game.role==='lu'&&game.link.consulting)
+     assert(await p.locator('#readPrint [data-reader="2"]').isDisabled(),n+' third trace locked')
+     await capture('desk'+n,1800)
+     await key('e')
+     await p.waitForFunction(()=>game.role==='cheng'&&!game.link.consulting)
+     report.relays++
      for(let k=0;k<3;k++){
        await wait(102)
        await key('e');await readyFor('witness')
@@ -87,6 +106,7 @@ require('./chrome.cjs')(async({p,snap,key,wait,ready,assert,failures,out})=>{
      assert.equal((await status()).links.length,j+1)
      assert.deepEqual(await p.evaluate(()=>[game.period,game.weather()]),before,n+' restores conditions')
      assert.equal(await p.evaluate(()=>game.link.active),false)
+     assert.equal(await p.evaluate(()=>game.role),role,n+' present role restored')
      console.log(n,'passed',report.traces,'traces')
    }
    await readyFor('ending')

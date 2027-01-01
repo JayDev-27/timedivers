@@ -1,3 +1,5 @@
+import {archiveShelf} from './archiveShelf.js'
+import {climbers} from './climbers.js'
 import {negative} from './negative.js'
 import {visitors,galleryCorner,washroom} from './reception.js'
 import {courtGlass} from './wintergarden.js'
@@ -5,7 +7,7 @@ import {plateCabinet,buttonBack,oval,easyChair,patioGarden} from './parlour.js'
 import {seat,screens} from './addresses.js'
 // The rooms behind the street elevation. Floor heights and the steel stair are in metres.
 import {T,scene,rand,pick,mix,pi,clamp,texture,model,surface,material,mats,instance as I,B,C,S,solid,line,flush,obj,light,label,v} from './engine.js'
-import {height,ramp,ink,teal,blue,green,antique,coffee,frame,heroPhotos,cable} from './quarter.js'
+import {height,ramp,ink,teal,blue,green,antique,coffee,frame,cable} from './quarter.js'
 import {iron,steel,porcelain,ebony,rust,cream,disk,hoop,wall,table,stool,lamps,clock,bike,plant,lunch,postbox,vase,paper,detail} from './props.js'
 import {rack,threshold} from './building.js'
 import {leafy,greens} from './lane.js'
@@ -168,6 +170,7 @@ function parlour(){
  screens.lounge=frame(-2.786,2.403,-11.175,2.089,1.176,pi,5)
  frame(-.998,2.296,-11.174,.819,.597,pi,3)
  model('chinese_cabinet',-4.228,y,-13.493,2.134,pi*.5)
+ archiveShelf()
  for(let j=0;j<5;j++)vase(4.447,2.88,-15.427+j*.191,j%2?ink:brass,.184+rand()*.263)
  model('chinese_console_table',-2.755,y,-11.521,.883,pi)
  solid(-2.755,-11.533,1.912,.48,y,1.133)
@@ -340,7 +343,7 @@ function darkroom(){
 let glass,motes
 function glazing(){
  // Frosted light well. Two layers of foliage sit behind the wire glass.
- glass=material('lightwell',{transparent:true,color:0xd5fff8,emissive:0xfff7e2,emissiveIntensity:.571,opacity:.129,side:T.DoubleSide,depthWrite:false,roughness:.249})
+ glass=material('lightwell',{transparent:true,color:0xd5fff8,emissive:0xfff7e2,emissiveIntensity:.571,opacity:.078,side:T.DoubleSide,depthWrite:false,roughness:.249})
  B(0,2.483,-15.799,9.694,4.427,.034,0xd4ebe0,'lightwell')
  const back=courtGlass()
  let winter=obj(new T.PlaneGeometry(9.788,4.633),back,0,2.413,-15.931,false)
@@ -350,6 +353,14 @@ function glazing(){
    line([x,.23,z],[x+.468,1.79,z-.014],.017,0x646342)
    for(let j=0;j<9;j++)leafy(x+Math.sin(j*.73+n)*.451,1.162+j*.391,z,.306,.358,.045,13,[0x77ac39,0x9abd52,0x387744,0x719736,0xedcb45],.117)
  }
+ const ivy=climbers('Courtyard • creeper',0,-15,29)
+ for(const [x,y,w,d] of [[-3.84,1.16,.54,.242],[-3.277,.867,-.521,.296],[-2.74,1.83,.51,.331],[-1.919,.89,-.564,.189],[-.956,.492,.36,.25],[.049,.837,-.523,.199],[.941,1.728,-.537,.293],[1.383,.957,-.353,.23],[2.931,.794,.31,.23],[3.827,2.208,-.622,.287]]){
+  ivy.trail(x,.307,-16.04,-y,w,d,false,.808)
+ }
+ for(const [x,h,w] of [[-2.662,1.077,.666],[-1.941,1.763,-.479],[-.062,.628,-.411],[.962,1.137,.483],[3.026,1.526,-.532],[3.738,.749,.452]]){
+  ivy.trail(x,4.583,-15.948,h,w,.137,false,.737)
+ }
+ ivy.finish()
  for(let n=-5;n<=5;n++)B(.96*n,2.419,-15.742,.067,4.596,.109,0x32564f,'metal')
  for(let h of [.469,1.434,3.661,4.547])B(0,h,-15.754,9.639,.081,.127,0x406058,'metal')
  for(let u of [-3.848,-.966,1.907,3.862]){
@@ -357,7 +368,7 @@ function glazing(){
   B(u,2.526,-15.694,.024,2.153,.042,0x8b926a,'metal')
  }
  for(let s of [-1,1]){
-  B(s*4.757,2.408,-13.446,.068,4.376,4.767,0xc3aa92,'brick')
+  B(s*4.757,2.408,-13.446,.068,4.376,4.767,0x8b9694,'brick')
   B(s*4.681,2.508,-11.071,.178,4.395,.196,ink,'metal')
  }
  // Small airborne fibres are world points with independent positions and sinusoidal advection.
@@ -385,7 +396,7 @@ export function atelier(){
 export function sideLight(time,period,value){
  let shine=value??[.982,.937,.31,.046,.61][period]
  glass.emissiveIntensity=shine*.67
- glass.userData.back.color.setRGB(1.69*shine+.045,1.72*shine+.068,1.41*shine+.103)
+ glass.userData.back.color.setRGB(1.521*shine+.041,1.532*shine+.061,1.312*shine+.113)
  studioLight.value=shine;motes.material.uniforms.seconds.value=time;motes.material.uniforms.power.value=shine
 }
 

@@ -20,3 +20,9 @@ __pycache__/
 *.swp
 .idea/
 .vscode/
+
+# Cloudflare local state and credential files
+.cloudflare/
+.wrangler/
+.env*
+.dev.vars*

@@ -1,3 +1,4 @@
+import {say,stopVoice} from './dialogue.js'
 import {restoreOriginals,keep,forget,emulsion,slimProof} from './sleeves.js'
 import {whatRemains} from './aftermath.js'
 import {test as actionFor,turn} from './traces/start.js'
@@ -33,6 +34,7 @@ export function investigation(api){
   api.face(x,z,...target);api.finder.autofocus(Math.hypot(target[0]-x,target[1]-player.y,target[2]-z));redraw()
  }
  function panel(k,sub,title,body,foot='',wide=false){
+  stopVoice('file');stopVoice('radio')
   if(k!=='witness')api.macro.exit()
   file.dataset.page=k
   page=k;stop();clearTimeout(toastTimer);notice.hidden=true
@@ -43,6 +45,7 @@ export function investigation(api){
   sound('page')
  }
  function close(){
+  stopVoice('file')
   api.macro.exit()
   file.hidden=true;document.body.classList.remove('reading')
   file.innerHTML='';page='';stop();redraw()
@@ -106,7 +109,7 @@ export function investigation(api){
   }
   if(f!==frame())return panel('frame','Negative　 /　'+f.label,f.caption,'<div class="study">'+body+'<section><p>'+f.file+'</p><p class="note">Enter '+frame().caption+' first. Its evidence will supply the missing link.</p></section></div>',btn('current','Case file')+btn('frame '+state.links.length,'Go to '+frame().caption,'prime'),true)
   panel('time','Dive 0'+(i+1)+'　 /　'+f.label,f.caption,
-   '<div class="study">'+body+'<section><h3>Locate the moment</h3><p>'+f.file+'</p><p class="note">'+f.proof+'</p>'+
+   '<div class="study">'+body+'<section><h3>Choose a time to take back to the studio</h3><p>'+f.file+'</p><p class="note">'+f.proof+'</p>'+
    '<div class="times">'+f.times.map(t=>btn('time '+t,t)).join('')+'</div><div class="answer" role="status"></div></section></div>',
    btn('current','Case file')+btn('hint','Ask Lu Guang'),true)
  }
@@ -115,15 +118,20 @@ export function investigation(api){
   if(result!=='entered'){
    if(result==='mismatch'){
     sound('deny');$('.answer').textContent='The scene won’t hold at '+t+'. '+f.hint+' Try another time.'
+    say('lu',f.hint,'file')
     persist()
    }
    return
   }
   persist()
   selected=active.frames.indexOf(f)
-  const photo=state.photos[f.id],a=evidence[f.id]
+  const saved=state.photos[f.id],a=evidence[f.id]
+  const photo={...saved,image:emulsion(f.id,saved)}
   close();api.lens(false)
-  api.connect({f,photo:{...photo,image:emulsion(f.id,photo)},enter(){
+  api.connect({f,photo,cancel(error){
+    details(selected)
+    $('.answer').textContent=error||'You’re at the studio. The print is safe. Choose the time again when you’re ready.'
+  },enter(){
     dive=f
     enterLevel(a.level)
     api.stage(f,a,photo,state.visits[f.id])
@@ -139,8 +147,8 @@ export function investigation(api){
  }
  function surface(){
   if(!dive)return
-  let f=dive;dive=null
-  api.unstage();api.lens(false);go(at(f.at));close();flash('surface')
+  dive=null
+  api.unstage();api.lens(false);api.studioHome();close();flash('surface')
  }
  let examining=-1
  function read(index){
@@ -162,6 +170,8 @@ export function investigation(api){
     '<h3>'+node.speaker+'</h3><blockquote>“'+node.text+'”</blockquote>',
     btn('close','Back　<kbd>E</kbd>')+(task?btn('touch',action,accept?'':'prime'):'')+
     (accept?btn(done?'deduce':'follow',(done?'Connect':'Next trace')+'　<kbd>F</kbd>','prime'):''))
+   if(!accept)say('lu',task.prompt,'file')
+   else if(node.speaker==='Lu Guang')say('lu',node.text,'file')
  }
  function touch(){
    if(page!=='witness'||!actionFor(examining))return
@@ -210,9 +220,15 @@ export function investigation(api){
  }
  function follow(){
   if(!dive)return
-  const a=evidence[dive.id],k=a.clues.findIndex((n,i)=>!state.visits[dive.id].includes(i))
+  const k=evidence[dive.id].clues.findIndex((n,i)=>!state.visits[dive.id].includes(i))
   if(k===-1)return conclusion()
-  const n=a.clues[k]
+  relay(k)
+ }
+ // Lu can direct Cheng back to an earlier trace without claiming a clue.
+ // A sealed third trace stays sealed even if it is targeted from the desk.
+ function relay(k){
+  if(!dive||!Number.isInteger(k)||k<0||k>2||k===2&&state.visits[dive.id].length<2)return
+  const a=evidence[dive.id],n=a.clues[k]
   close();api.lens(false);enterLevel(a.level);look(...n.stand,...n.target);focusTarget(n.target);flash('approach')
  }
  function dispatch(action){
@@ -226,8 +242,8 @@ export function investigation(api){
    case 'leave':return leave()
    case 'current':return current()
    case 'frame':return details(i)
-   case 'hint':$('.answer').textContent=frame().hint;return
-   case 'pin':api.lens(false);selected=i;guided=true;close();toast('Tracking '+at(active.frames[i].at).name);return
+   case 'hint':$('.answer').textContent=frame().hint;say('lu',frame().hint,'file');return
+   case 'pin':api.lens(false);selected=i;guided=true;close();api.pin(at(active.frames[i].at));return
    case 'go':close();api.lens(false);selected=i;go(at(active.frames[i].at));flash('approach');return
    case 'aim':return quickFrame(i,Number(b))
    case 'time':return startDive(a)
@@ -289,7 +305,8 @@ export function investigation(api){
  function update(lens,lift){
   scan();let goal='',hint='',info=''
   marker.hidden=true
-  if(active&&!state.ending){
+  const scope=api.finder.mounted
+  if(active&&!state.ending&&!scope){
    let f=frame()
    if(dive){
     let n=state.visits[dive.id].length
@@ -315,7 +332,7 @@ export function investigation(api){
    if(!aim&&lens)info='Open the case file to enter your prints'
   }
   if(dive&&aim&&!aim.visible&&!hint)hint='F　·　Approach '+aim.name.toLowerCase()
-  if(!goal&&lens)info='Scroll to zoom'
+  if(!goal&&lens)info=scope?'Needle Bridge   ·   Album photo':'Scroll to zoom'
   if(lift)hint='E　·　Lift to '+lift.next.name
   if(goal!==instructions.innerHTML)instructions.innerHTML=goal
   instructions.hidden=!goal
@@ -324,14 +341,15 @@ export function investigation(api){
    if(match)marker.hidden=true
    const spot=$('#finder')
    spot.classList.toggle('targeted',!!match)
-   const left=active&&!state.ending?captured()+' / 3':'Free'
+   const left=active&&!state.ending&&!scope?captured()+' / 3':'Free'
    if($('#rollInfo').textContent!==left)$('#rollInfo').textContent=left
-   $('#focusKey').hidden=!active||!!state.ending
+   $('#focusKey').hidden=scope||!active||!!state.ending
   }
   if(lensInfo.textContent!==info)lensInfo.textContent=info
-  $('#shutter').disabled=Boolean(active&&!state.ending&&(!match||dive))
+  $('#shutter').disabled=Boolean(active&&!scope&&!state.ending&&(!match||dive))
  }
  function focus(){
+  if(api.finder.mounted)return api.finder.autofocus(api.finder.status.want)
   scan()
   if(aim?.visible&&!dive){api.lens(true);focusTarget(aim.node.target);return}
   if(dive)return follow()
@@ -343,7 +361,7 @@ export function investigation(api){
   if(isOpen())return
   if(dive)return toast('The past is for observation. Press E near a trace.')
   render();scan()
-  if(!active||state.ending){
+  if(!active||state.ending||api.finder.mounted){
    const image=canvas.toDataURL('image/jpeg',.947)
    api.receive?.(image,api.finder.status)
    if(prefs.download){
@@ -357,6 +375,13 @@ export function investigation(api){
   camera.getWorldDirection(dir);dir.multiplyScalar(4).add(player)
   const token=Date.now().toString(36)+'-'+performance.now().toString(36)
   const proof=slimProof(canvas,token,api.finder.status)
+  // Save the genuine shutter projection. The field of view can still be
+  // settling and may differ from the focal length displayed in the HUD.
+  proof.marks=evidence[f.id].clues.map(({target})=>{
+   const point=v(...target).project(camera)
+   if(Math.abs(point.z)>1||Math.abs(point.x)>.997||Math.abs(point.y)>.997)return null
+   return [point.x,point.y].map(q=>Math.round(q*1e5)/1e5)
+  })
   if(exposure(state,f,f.views[j],{...proof,pose:[player.x,player.z,dir.x,dir.y,dir.z]})){
    keep(f.id,proof,canvas.toDataURL('image/jpeg',.945))
    flash('exposure');sound('shutter');persist()
@@ -426,5 +451,5 @@ export function investigation(api){
   }))
  }
  const navigation=()=>guided&&aim&&!dive&&!isOpen()&&aim.d>10.9?aim.f.at:null
- return {restored,brief,opening,leave,prints,navigation,key,interact,talk,shoot,focus,current,catalog,isOpen,close,update,toast,boot,inDive:()=>Boolean(dive),get status(){return {case:active?.id,photos:captured(),page,dive:dive?.id,links:state?.links,ending:state?.ending,match:match?.name}}}
+ return {restored,brief,opening,leave,prints,navigation,relay,key,interact,talk,shoot,focus,current,catalog,isOpen,close,update,toast,boot,inDive:()=>Boolean(dive),get status(){return {case:active?.id,photos:captured(),page,dive:dive?.id,links:state?.links,ending:state?.ending,match:match?.name}}}
 }

@@ -38,8 +38,10 @@ export function inkMaterial(kind='cloth',options={}){
  // the night side. The rim follows the view and the world light.
  const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.778})
  m.name='Ink / '+kind
- const key=kind+(options.pattern?' details':'')
- m.customProgramCacheKey=()=>'ink-4-'+key
+ // Light, rim and edge are compiled as constants. Sharing the hair program
+ // used to give both partners the rim of whichever one drew first.
+ const key=[kind,options.light,options.rim,options.edge,options.glsl,options.pattern].join('|')
+ m.customProgramCacheKey=()=>'ink-5-'+key
  m.onBeforeCompile=s=>{
   Object.assign(s.uniforms,{late:nocturne},options.uniforms||{})
   s.vertexShader='varying vec3 brush;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nbrush=position;')
@@ -53,7 +55,7 @@ export function inkMaterial(kind='cloth',options={}){
    float shape=smoothstep(-.33,.84,dot(normal,vec3(-.52,.53,.69)));
    vec3 reflectance=paintColour*mix(vec3(.739,.775,.923),vec3(1.045,1.038,1.076),shape);
    vec3 pigment=mix(reflectance,naturalLight,${options.light??.278});
-   pigment=mix(pigment,pigment*vec3(.624,.741,.939),late*.796);
+   pigment=mix(pigment,pigment*vec3(.418,.505,.684),late*.896);
    float backlit=smoothstep(.11,.984,dot(normal,vec3(.864,.214,.19)));
    pigment+=vec3(.82,.472,.171)*(1.-edge)*backlit*${options.rim??.187};
    pigment*=mix(${options.edge??.714},1.,edge);
@@ -133,5 +135,5 @@ export function sheet(){
   if(parent)parent.add(mesh)
   return mesh
  }
- return {patch,oval,strand,ring,build}
+ return {patch,oval,strand,ring,build,count}
 }
