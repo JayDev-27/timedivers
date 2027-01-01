@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support & FAQ
+    url: https://github.com/JayDev-27/timedivers/blob/main/SUPPORT.md
+    about: Blank page, lost saves, first-person fallback and other common questions.
+  - name: Community discussions
+    url: https://github.com/JayDev-27/timedivers/discussions
+    about: Questions, help and ideas that are not bugs.

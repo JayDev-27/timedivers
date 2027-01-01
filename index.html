@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c171e">
+<title>Timedivers · Egret Ward</title>
+<link rel="icon" href="./assets/interface/mark.svg">
+<link rel="preload" href="./assets/interface/studio.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="./assets/interface/barlowcondensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/interface/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/screen.css">
+<link rel="stylesheet" href="./src/journal.css">
+<link rel="stylesheet" href="./src/leisure.css">
+<link rel="stylesheet" href="./src/field.css">
+<link rel="stylesheet" href="./src/cut.css">
+<link rel="stylesheet" href="./src/front.css">
+<link rel="stylesheet" href="./src/player.css">
+<link rel="stylesheet" href="./src/finder.css">
+<link rel="stylesheet" href="./src/gallery.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body class="loading">
+<canvas id="world" aria-label="Timedivers. Tab toggles mouse look. WASD to walk. Escape opens settings."></canvas>
+<section id="opening" aria-label="Timedivers">
+ <div id="plate"></div><div class="burn"></div>
+ <div class="cover">
+  <div class="signature"><img src="assets/interface/mark.svg" width="42" height="42" alt="">LINK CLICK <i></i><span lang="zh">时光代理人</span></div>
+  <h1 aria-label="Timedivers"><span>TIME</span><span>DIVERS<em>Ⅲ</em></span></h1>
+  <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="loading" role="progressbar" aria-label="Loading game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+   <div><span id="loadStatus">Opening the shutter</span><b><span id="loadValue">00</span>%</b></div>
+   <div class="loadTrack"><i></i></div>
+  </div>
+  <nav id="startActions" hidden aria-label="Main menu">
+   <button id="resumeCase" hidden>Continue</button>
+   <button id="storyStart">Start story</button>
+   <button id="caseList">Case files</button>
+   <button id="freeRoam">Free roam</button>
+   <button id="startSettings">Settings</button>
+  </nav>
+  <div id="recovery" hidden><p id="failure"></p><button id="retry">Reload game</button></div>
+ </div>
+ <div class="plateInfo"><span class="timeMark"></span><span><b lang="zh">鹭湾</b>Egret Ward</span></div>
+ <div id="keyCue" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Select <i></i> <kbd>Enter</kbd> Confirm</div>
+ <noscript>Enable JavaScript in a desktop browser with WebGL 2 to play.</noscript>
+</section>
+<script src="./src/startup.js"></script>
+<div id="hud">
+ <div class="area"><div class="locationText"><span class="sector" lang="zh">余光照相馆</span><strong id="name">Yuguang Studio</strong></div><div id="localTime"></div></div>
+ <div id="hint"><kbd>Tab</kbd> Mouse look <i></i> <kbd>WASD</kbd> Move <i></i> <kbd>Shift</kbd> Run</div>
+ <button id="act" aria-live="polite"></button>
+ <div id="speed" hidden></div>
+ <div class="tools">
+  <button id="bikeKey" aria-pressed="false">Bike <kbd>B</kbd></button>
+  <button id="caseKey">Cases <kbd>J</kbd></button>
+  <button id="mapKey">Map <kbd>M</kbd></button>
+  <button id="lensKey">Camera <kbd>C</kbd></button>
+  <button id="moreKey" aria-expanded="false" aria-controls="extra">More <kbd>Q</kbd></button>
+  <div id="extra" hidden>
+   <button id="albumKey">Album <kbd>P</kbd></button>
+   <button id="playerKey" aria-pressed="false">View <kbd>V</kbd></button>
+   <button id="sunKey">Light <kbd>T</kbd></button>
+   <button id="rainKey" aria-pressed="false">Rain <kbd>Y</kbd></button>
+   <button id="capture" aria-pressed="false">Mouse look <kbd>Tab</kbd></button>
+   <button id="settingsKey">Settings <kbd>Esc</kbd></button>
+  </div>
+ </div>
+ <div id="aimpoint" aria-hidden="true"></div>
+</div>
+<div id="map" hidden role="dialog" aria-label="District map"></div>
+<button hidden id="goal"></button><div id="needle" hidden></div><div id="toast" role="status" hidden></div>
+<div id="finder" hidden>
+ <div id="finderFrame"><i></i><i></i><i></i><i></i></div>
+ <div class="spotMark"></div>
+ <div class="finderTop">
+  <div class="cameraMode"><button id="lockFocus" data-control="lock" title="Toggle autofocus (X)" aria-label="Toggle autofocus">AF</button><span id="rollInfo"></span></div>
+  <div id="lensInfo" role="status"></div>
+  <div class="cameraTools"><button data-control="reset" title="Reset camera (0)">Reset <kbd>0</kbd></button><button data-control="grid" title="Cycle display (H)">Display <kbd>H</kbd></button></div>
+ </div>
+ <div id="glassReadout"></div>
+ <nav><button id="focusKey">Focus <kbd>F</kbd></button><button id="shutter">Shutter <kbd>Space</kbd></button><button id="putAway">Close <kbd>C</kbd></button></nav>
+</div>
+<section id="journal" role="dialog" aria-modal="true" aria-label="Case file" hidden></section>
+<div id="pulse"></div>
+<div id="performance" hidden></div>
+<section id="pause" role="dialog" aria-modal="true" aria-label="Game menu" hidden></section>
+<script type="module" src="./src/main.js"></script>
+</body></html>

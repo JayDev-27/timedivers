@@ -1,0 +1,50 @@
+name: Bug report
+description: Report something that is broken or behaves incorrectly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [SUPPORT.md](../../SUPPORT.md) first —
+        the blank-page and lost-save cases there cover most common reports.
+        Security issues must be reported privately — see [SECURITY.md](../../SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: e.g. On case 03, pressing Space in camera mode does not take the photo; the shutter sound plays but nothing is saved.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, including case/frame and any URL parameters (e.g. ?case=01) if used.
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & environment
+      description: Browser name/version, OS, and whether WebGL 2 works (chrome://gpu in Chrome). Note if you served with `npm start`.
+      placeholder: e.g. Chrome 131 on macOS, WebGL2 enabled, npm start on 5173
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Open DevTools (F12 → Console), reproduce, and paste any red errors. Reloading warnings about optional references/ assets in the public build are expected.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or video
+      description: Attach captures if they help explain the issue.
+    validations:
+      required: false

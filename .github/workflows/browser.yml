@@ -1,0 +1,60 @@
+name: Browser smoke test
+
+# Manual only: the full WebGL playback is slow, so run it on demand
+# (and it runs locally via `npm run test:browser`).
+
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: "Case id to play (e.g. 01). Leave empty for all cases."
+        required: false
+        default: "01"
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install bundled Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start game server
+        run: |
+          nohup python3 tools/serve.py > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:5173/ >/dev/null && exit 0
+            sleep 1
+          done
+          echo "Server did not start" >&2; cat server.log; exit 1
+
+      - name: Play case(s) end to end
+        env:
+          BROWSER: bundled
+          CAPTURE: "1"
+        run: npm run test:browser -- ${{ inputs.case }}
+
+      - name: Upload captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-captures
+          path: output/checks
+          if-no-files-found: ignore

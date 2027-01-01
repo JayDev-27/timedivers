@@ -1,0 +1,36 @@
+{
+  "browser": "Chrome / WebGL",
+  "angle": 0,
+  "mode": "guided",
+  "cases": [
+    {
+      "id": "01",
+      "ending": "unchanged"
+    },
+    {
+      "id": "02",
+      "ending": "unchanged"
+    },
+    {
+      "id": "03",
+      "ending": "unchanged"
+    },
+    {
+      "id": "04",
+      "ending": "unchanged"
+    },
+    {
+      "id": "05",
+      "ending": "unchanged"
+    },
+    {
+      "id": "06",
+      "ending": "unchanged"
+    }
+  ],
+  "traces": 54,
+  "actions": 21,
+  "stills": 18,
+  "deductions": 18,
+  "restored": true
+}

@@ -1,0 +1,1006 @@
+[
+  {
+    "asset": "ArmChair_01",
+    "originalTriangles": 5626,
+    "triangles": 5626,
+    "bytes": 708420,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "Camera_01",
+    "originalTriangles": 26987,
+    "triangles": 10311,
+    "bytes": 1791956,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.345",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "CashRegister_01",
+    "originalTriangles": 9927,
+    "triangles": 9301,
+    "bytes": 874696,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.937",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "GreenChair_01",
+    "originalTriangles": 4213,
+    "triangles": 4213,
+    "bytes": 560732,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "SchoolDesk_01",
+    "originalTriangles": 4162,
+    "triangles": 4162,
+    "bytes": 365912,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "Sofa_01",
+    "originalTriangles": 4101,
+    "triangles": 4101,
+    "bytes": 474204,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "bar_chair_round_01",
+    "originalTriangles": 14373,
+    "triangles": 13971,
+    "bytes": 2046060,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.647",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "binder_notebook",
+    "originalTriangles": 18077,
+    "triangles": 9290,
+    "bytes": 1536800,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.514",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "cardboard_box_01",
+    "originalTriangles": 16952,
+    "triangles": 9306,
+    "bytes": 1919964,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.549",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "ceiling_fan",
+    "originalTriangles": 16356,
+    "triangles": 9306,
+    "bytes": 1583940,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.569",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "chinese_cabinet",
+    "originalTriangles": 15668,
+    "triangles": 9306,
+    "bytes": 2027604,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.594",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "chinese_console_table",
+    "originalTriangles": 13648,
+    "triangles": 9294,
+    "bytes": 2488412,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.681",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "chinese_sofa",
+    "originalTriangles": 704,
+    "triangles": 704,
+    "bytes": 1558740,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "chinese_stool",
+    "originalTriangles": 1090,
+    "triangles": 1090,
+    "bytes": 1775732,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "classic_laptop",
+    "originalTriangles": 14450,
+    "triangles": 9303,
+    "bytes": 1876460,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.644",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "clipboard",
+    "originalTriangles": 6176,
+    "triangles": 6176,
+    "bytes": 1712752,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "coast_rocks_03",
+    "originalTriangles": 813464,
+    "triangles": 119386,
+    "bytes": 4313464,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.019",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "coffee_table_round_01",
+    "originalTriangles": 4044,
+    "triangles": 4044,
+    "bytes": 1506852,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "concrete_road_barrier_02",
+    "originalTriangles": 23822,
+    "triangles": 10832,
+    "bytes": 2543520,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.39",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "covered_car",
+    "originalTriangles": 12592,
+    "triangles": 9303,
+    "bytes": 2136548,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.739",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "desk_lamp_arm_01",
+    "originalTriangles": 24102,
+    "triangles": 9301,
+    "bytes": 2321328,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.386",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "exterior_aircon_unit",
+    "originalTriangles": 18986,
+    "triangles": 16504,
+    "bytes": 7317764,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.49",
+      "-se",
+      "0.0015",
+      "-sv",
+      "-kn"
+    ]
+  },
+  {
+    "asset": "fern_02",
+    "originalTriangles": 6232,
+    "triangles": 6232,
+    "bytes": 1069540,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "filmstrip_projector_8mm",
+    "originalTriangles": 32697,
+    "triangles": 14451,
+    "bytes": 2858316,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.284",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "fire_hydrant",
+    "originalTriangles": 86316,
+    "triangles": 43928,
+    "bytes": 4138660,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.11",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "grass_bermuda_01",
+    "originalTriangles": 941,
+    "triangles": 941,
+    "bytes": 1406776,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "hanging_industrial_lamp",
+    "originalTriangles": 9530,
+    "triangles": 9318,
+    "bytes": 3094040,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.976",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "industrial_caged_sconce",
+    "originalTriangles": 26576,
+    "triangles": 12548,
+    "bytes": 2450564,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.35",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "industrial_storage_cart",
+    "originalTriangles": 18902,
+    "triangles": 11892,
+    "bytes": 2211552,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.492",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "korean_public_payphone_01",
+    "originalTriangles": 48132,
+    "triangles": 9745,
+    "bytes": 596872,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.193",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "metal_toolbox",
+    "originalTriangles": 14228,
+    "triangles": 9304,
+    "bytes": 2456356,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.654",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "metal_trash_can",
+    "originalTriangles": 13960,
+    "triangles": 11866,
+    "bytes": 4803860,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.666",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "modern_arm_chair_01",
+    "originalTriangles": 8916,
+    "triangles": 8916,
+    "bytes": 2603224,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "modular_street_seating",
+    "originalTriangles": 25156,
+    "triangles": 11055,
+    "bytes": 6902380,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.37",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "painted_wooden_bench",
+    "originalTriangles": 630,
+    "triangles": 630,
+    "bytes": 1978312,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "painted_wooden_cabinet_02",
+    "originalTriangles": 966,
+    "triangles": 966,
+    "bytes": 1575752,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "painted_wooden_stool",
+    "originalTriangles": 676,
+    "triangles": 676,
+    "bytes": 1864676,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "planter_box_02",
+    "originalTriangles": 10944,
+    "triangles": 9302,
+    "bytes": 2287676,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.85",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "planter_pot_clay",
+    "originalTriangles": 3080,
+    "triangles": 3080,
+    "bytes": 1766864,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "plastic_crate_02",
+    "originalTriangles": 5840,
+    "triangles": 5840,
+    "bytes": 1762116,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "plastic_monobloc_chair_01",
+    "originalTriangles": 3356,
+    "triangles": 3356,
+    "bytes": 1900016,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "potted_plant_01",
+    "originalTriangles": 176226,
+    "triangles": 61584,
+    "bytes": 2002740,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.11",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "potted_plant_02",
+    "originalTriangles": 69806,
+    "triangles": 63324,
+    "bytes": 1804440,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.133",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "potted_plant_04",
+    "originalTriangles": 8929,
+    "triangles": 8929,
+    "bytes": 2018600,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "power_box_01",
+    "originalTriangles": 21272,
+    "triangles": 10239,
+    "bytes": 2187656,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.437",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "security_camera_02",
+    "originalTriangles": 12477,
+    "triangles": 9293,
+    "bytes": 1864908,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.745",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "shrub_02",
+    "originalTriangles": 27254,
+    "triangles": 9293,
+    "bytes": 1377700,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.341",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "sofa_02",
+    "originalTriangles": 2728,
+    "triangles": 2728,
+    "bytes": 395984,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "standing_chalkboard_01",
+    "originalTriangles": 2372,
+    "triangles": 1988,
+    "bytes": 2564632,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "standing_picture_frame_01",
+    "originalTriangles": 1634,
+    "triangles": 1634,
+    "bytes": 661624,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "street_lamp_02",
+    "originalTriangles": 20338,
+    "triangles": 9395,
+    "bytes": 1800192,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.457",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "utility_box_01",
+    "originalTriangles": 4404,
+    "triangles": 4404,
+    "bytes": 1918552,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "utility_box_02",
+    "originalTriangles": 6268,
+    "triangles": 6268,
+    "bytes": 1947704,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "vintage_suitcase",
+    "originalTriangles": 16474,
+    "triangles": 12244,
+    "bytes": 3937740,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.565",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "vintage_telephone_wall_clock",
+    "originalTriangles": 15864,
+    "triangles": 9295,
+    "bytes": 2932548,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.586",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "vintage_video_camera",
+    "originalTriangles": 18682,
+    "triangles": 13080,
+    "bytes": 2302508,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.498",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "wicker_basket_02",
+    "originalTriangles": 17850,
+    "triangles": 11296,
+    "bytes": 2804852,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.521",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "wooden_bookshelf_worn",
+    "originalTriangles": 10106,
+    "triangles": 9296,
+    "bytes": 2661132,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "0.92",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  },
+  {
+    "asset": "wooden_crate_01",
+    "originalTriangles": 6576,
+    "triangles": 6576,
+    "bytes": 2198832,
+    "switches": [
+      "-vp",
+      "16",
+      "-vt",
+      "14",
+      "-si",
+      "1",
+      "-se",
+      "0.0015",
+      "-sv"
+    ]
+  }
+]

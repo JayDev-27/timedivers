@@ -1,0 +1,488 @@
+{
+  "01A": {
+    "title": "Two red lids",
+    "task": "Reconstruct what crossed the hatch in Qin’s hands.",
+    "verb": "Compare the tins",
+    "tracks": [
+      {
+        "label": "Lid profile",
+        "values": [
+          "Smooth fish",
+          "Dented fish",
+          "Plain lid"
+        ],
+        "index": 1,
+        "hint": "Qin mentioned what happened at the gate. Find the damage on the lid."
+      },
+      {
+        "label": "What moved",
+        "values": [
+          "Supper money",
+          "Keys",
+          "Meal vouchers"
+        ],
+        "index": 2,
+        "hint": "Mei expected the money to stay in the kitchen. Listen to what Qin can hear."
+      }
+    ]
+  },
+  "01B": {
+    "title": "Authority to collect",
+    "task": "Set the badge and the collection record for the person waiting behind the cycles.",
+    "verb": "Check the register",
+    "tracks": [
+      {
+        "label": "Badge holder",
+        "values": [
+          "Volunteer",
+          "Qin",
+          "Peng"
+        ],
+        "index": 2,
+        "hint": "Qin saw the man turn a badge over. Look for a name on the cancellation stamp."
+      },
+      {
+        "label": "Authorization",
+        "values": [
+          "Expired at 18:00",
+          "Valid to 18:50",
+          "Active all day"
+        ],
+        "index": 0,
+        "hint": "The next pickup time tells you when to meet, not when the old badge expires."
+      }
+    ]
+  },
+  "01C": {
+    "title": "The blind strip",
+    "task": "Rebuild the missing part of the clip before making a call.",
+    "verb": "Open the sightline",
+    "tracks": [
+      {
+        "label": "Who the pier hides",
+        "values": [
+          "Peng",
+          "Qin",
+          "Mei"
+        ],
+        "index": 0,
+        "hint": "The person behind the repaired pier is reaching for the collection. Check the sightline between the bicycle wheels."
+      },
+      {
+        "label": "Who can verify",
+        "values": [
+          "The rider",
+          "The collector",
+          "The dispatcher"
+        ],
+        "index": 1,
+        "hint": "Whose badge would Mei be able to inspect without leaving the stall?"
+      }
+    ]
+  },
+  "02A": {
+    "title": "The cropped heading",
+    "task": "Put the two surviving marks from Sun’s original sheet back in its margin.",
+    "verb": "Register the copy",
+    "tracks": [
+      {
+        "label": "At the signature",
+        "values": [
+          "A square",
+          "A peg",
+          "A house"
+        ],
+        "index": 2,
+        "hint": "Ying remembers how her father signed. Choose the little drawing he put beside his name."
+      },
+      {
+        "label": "Above the fold",
+        "values": [
+          "A basketball",
+          "A fish",
+          "A key"
+        ],
+        "index": 0,
+        "hint": "The heading contains only part of a ball. The timer on Wei’s phone is a clue to the same place."
+      }
+    ]
+  },
+  "02B": {
+    "title": "Whose list?",
+    "task": "Identify the purpose of the signature and where the borrowed clip goes next.",
+    "verb": "Trace the peg",
+    "tracks": [
+      {
+        "label": "Original record",
+        "values": [
+          "Court fundraiser",
+          "Relocation vote",
+          "Clinic ledger"
+        ],
+        "index": 0,
+        "hint": "The coach remembers a broken backboard. What did the residents sign for last autumn?"
+      },
+      {
+        "label": "Next booking",
+        "values": [
+          "Print shop",
+          "Laundry roof",
+          "Building lobby"
+        ],
+        "index": 1,
+        "hint": "The caretaker issued the orange peg for a specific booking with a plain background."
+      }
+    ]
+  },
+  "02C": {
+    "title": "Loose sheets",
+    "task": "Place the two sheets of the actual petition under one peg, in page order.",
+    "verb": "Fasten the clip",
+    "tracks": [
+      {
+        "label": "Top sheet",
+        "values": [
+          "No number",
+          "Page 1 of 2",
+          "Page 2 of 2"
+        ],
+        "index": 1,
+        "hint": "Mrs Sun read the beginning of the repair request aloud. The loose unmarked copy has a different purpose."
+      },
+      {
+        "label": "Underneath",
+        "values": [
+          "Page 1 of 2",
+          "No number",
+          "Page 2 of 2"
+        ],
+        "index": 2,
+        "hint": "The page number should complete the same repair request. A signature on its own could belong to a different sheet."
+      }
+    ]
+  },
+  "03A": {
+    "title": "Before the bell",
+    "task": "Follow the folded pass to its new holder and the dock gloves to theirs.",
+    "verb": "Rewind the handoff",
+    "tracks": [
+      {
+        "label": "Two boat passes",
+        "values": [
+          "Bao",
+          "Cook Wen",
+          "Zeng"
+        ],
+        "index": 1,
+        "hint": "The person minding the two folded tickets thought the other passenger was just behind."
+      },
+      {
+        "label": "Striped gloves",
+        "values": [
+          "Keeper Wu",
+          "Cook Wen",
+          "Zeng"
+        ],
+        "index": 2,
+        "hint": "The man who gave away his ticket still has a distinctive pair of gloves."
+      }
+    ]
+  },
+  "03B": {
+    "title": "Two counts",
+    "task": "Compare what the gate retained with the number of people who crossed.",
+    "verb": "Count the shadows",
+    "tracks": [
+      {
+        "label": "Retained passes",
+        "values": [
+          "One pass",
+          "No passes",
+          "Two passes"
+        ],
+        "index": 2,
+        "hint": "Nan remembers both pieces of paper going through the same gate."
+      },
+      {
+        "label": "Crossing shadows",
+        "values": [
+          "One person",
+          "Two people",
+          "Nobody"
+        ],
+        "index": 0,
+        "hint": "Use the painted line in the mirror. The striped gloves turn back toward land."
+      }
+    ]
+  },
+  "03C": {
+    "title": "Closing the loft",
+    "task": "The register has six names. Match the personal item outside to the worker still inside.",
+    "verb": "Check the doorway",
+    "tracks": [
+      {
+        "label": "Marker",
+        "values": [
+          "One seaboot",
+          "Two passes",
+          "Striped gloves"
+        ],
+        "index": 0,
+        "hint": "The marker is something left behind at the start of work."
+      },
+      {
+        "label": "Inside the net loft",
+        "values": [
+          "Wen",
+          "Bao",
+          "Zeng"
+        ],
+        "index": 1,
+        "hint": "Nan knows who changes shoes to work on the net. His name must be counted before lockup."
+      }
+    ]
+  },
+  "04A": {
+    "title": "The last splice",
+    "task": "Reconstruct the original leader, then identify the carrier’s collection ticket.",
+    "verb": "Read the light table",
+    "tracks": [
+      {
+        "label": "Mark on the original",
+        "values": [
+          "No punch",
+          "One punch",
+          "Two punches"
+        ],
+        "index": 2,
+        "hint": "Yun made the original recognizable by touch. Count the circular holes."
+      },
+      {
+        "label": "Order to follow",
+        "values": [
+          "Order 83",
+          "Order 38",
+          "Order 88"
+        ],
+        "index": 1,
+        "hint": "Read the courier’s paper ticket from the printed side, before looking into a mirror."
+      }
+    ]
+  },
+  "04B": {
+    "title": "A crescent of tea",
+    "task": "The lids changed places. Track the base that never moved, then fit its new lid.",
+    "verb": "Close the can",
+    "tracks": [
+      {
+        "label": "Mark on the base",
+        "values": [
+          "Wet crescent",
+          "Clean metal",
+          "Square stamp"
+        ],
+        "index": 0,
+        "hint": "Find what the wet counter left on the double-punched can."
+      },
+      {
+        "label": "New lid",
+        "values": [
+          "Striped lid",
+          "Blue patch",
+          "White scrap lid"
+        ],
+        "index": 2,
+        "hint": "Reed saw the white lid move in the opposite direction to the blue patch."
+      }
+    ]
+  },
+  "04C": {
+    "title": "Through the glass",
+    "task": "Route the stock with the double punch away from the press. What is the safe substitute for the screening?",
+    "verb": "Set the viewer",
+    "tracks": [
+      {
+        "label": "Hold for inspection",
+        "values": [
+          "Blue-patch can",
+          "White-lid can",
+          "Empty core"
+        ],
+        "index": 1,
+        "hint": "The crescent and the double punch identify one base. Remember its current lid."
+      },
+      {
+        "label": "Screen instead",
+        "values": [
+          "The duplicate",
+          "The original",
+          "The leader only"
+        ],
+        "index": 0,
+        "hint": "There are two prints of this film. One of them can run safely while both bases are logged."
+      }
+    ]
+  },
+  "05A": {
+    "title": "Which key came back?",
+    "task": "Match Bo’s key return to the correct van and livery.",
+    "verb": "Fit the key tag",
+    "tracks": [
+      {
+        "label": "Vehicle",
+        "values": [
+          "Spare van",
+          "Market truck",
+          "Primary van"
+        ],
+        "index": 2,
+        "hint": "Bo returned the key before he went to buy buns. Which van was still charging?"
+      },
+      {
+        "label": "Stripe on key tag",
+        "values": [
+          "No stripe",
+          "Split stripe",
+          "Solid stripe"
+        ],
+        "index": 1,
+        "hint": "The tag on the returned key is interrupted by a cut. Both vehicles carry the same fleet number."
+      }
+    ]
+  },
+  "05B": {
+    "title": "The first release",
+    "task": "Identify the vehicle taken after midnight and the last signal that still allows a change.",
+    "verb": "Test the signal",
+    "tracks": [
+      {
+        "label": "Van released",
+        "values": [
+          "Spare van",
+          "Primary van",
+          "Neither van"
+        ],
+        "index": 0,
+        "hint": "One van never disconnected from the charging terminal. Liao took the other."
+      },
+      {
+        "label": "Request state",
+        "values": [
+          "Steady lamp",
+          "Fault",
+          "Double pulse"
+        ],
+        "index": 2,
+        "hint": "A steady lamp confirms a finished choice. Choose the pattern still waiting on the marshal."
+      }
+    ]
+  },
+  "05C": {
+    "title": "Protect the platform",
+    "task": "The safest route has to avoid the volunteer painters and preserve a record.",
+    "verb": "Check the route",
+    "tracks": [
+      {
+        "label": "Occupied area",
+        "values": [
+          "Service spur",
+          "Park platform",
+          "Street bay"
+        ],
+        "index": 1,
+        "hint": "Hu is at the old platform with volunteers repainting a sign."
+      },
+      {
+        "label": "Where to check in",
+        "values": [
+          "Street bay",
+          "Park platform",
+          "Service spur"
+        ],
+        "index": 0,
+        "hint": "The shortest empty spur bypasses the log desk. Use the place that has a person on duty."
+      }
+    ]
+  },
+  "06A": {
+    "title": "Through the blinds",
+    "task": "Protect the neighbor while preserving usable evidence. Choose what to cover and the tab for the safe print.",
+    "verb": "Fit the paper mask",
+    "tracks": [
+      {
+        "label": "Mask this detail",
+        "values": [
+          "Reflected face",
+          "Flood bands",
+          "West notch"
+        ],
+        "index": 0,
+        "hint": "The gauge needs to remain legible. The witness appears only in the reflection."
+      },
+      {
+        "label": "File tab",
+        "values": [
+          "Open index",
+          "Square file",
+          "Triangle file"
+        ],
+        "index": 2,
+        "hint": "Li hid the protected print in the after-hours file with three sides."
+      }
+    ]
+  },
+  "06B": {
+    "title": "Tool and impression",
+    "task": "The photo on Du’s phone shows a tool. Reconstruct the mark on the genuine receipt and its meeting place.",
+    "verb": "Turn the seal over",
+    "tracks": [
+      {
+        "label": "Paper impression",
+        "values": [
+          "Right notch",
+          "Solid triangle",
+          "Left notch"
+        ],
+        "index": 2,
+        "hint": "A stamp reverses the break when it presses down. Compare the text on the receipt."
+      },
+      {
+        "label": "Meeting point",
+        "values": [
+          "Far brace",
+          "North booth",
+          "South stairs"
+        ],
+        "index": 1,
+        "hint": "Read the tab attached to the sealed envelope. The meeting is beside a member of staff."
+      }
+    ]
+  },
+  "06C": {
+    "title": "Signal on the water",
+    "task": "Align the launch movement and gauge in Li’s handoff window.",
+    "verb": "Match the waterline",
+    "tracks": [
+      {
+        "label": "Visible bands",
+        "values": [
+          "Three bands",
+          "Two bands",
+          "One band"
+        ],
+        "index": 1,
+        "hint": "Read only the stripes above the tide. Check the staff beside the booth."
+      },
+      {
+        "label": "Launch direction",
+        "values": [
+          "Outbound",
+          "At berth",
+          "Inbound"
+        ],
+        "index": 0,
+        "hint": "A return would reverse the wake. The note specifies a launch leaving the basin."
+      }
+    ]
+  }
+}

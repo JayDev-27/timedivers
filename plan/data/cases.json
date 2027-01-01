@@ -1,0 +1,1410 @@
+[
+  {
+    "id": "01",
+    "name": "Keep It Warm",
+    "cn": "留一碗",
+    "subtitle": "A tin goes missing at dinner.",
+    "theme": "Trust before proof",
+    "art": "K04",
+    "present": "19:12",
+    "crime": "18:50",
+    "client": "Cook Luo Mei has reported the theft of a month of prepaid suppers. Her daughter Qin, a delivery rider, has handed in her helmet after a clip of her leaving with a red tin spread through the market.",
+    "truth": "Qin carried a dented tin of food vouchers to the market. Peng, the collection contractor, watched her leave, then used his expiring badge to take the undented cash tin at the arcade. He wants to cover a shortfall before tonight’s count. Mei has been saving the last bowl for Qin every day that they have not spoken.",
+    "question": "Which tin crossed the street, and who had the right to take it?",
+    "line": "“I didn’t call the police about my girl. I called because she won’t come in to eat.”",
+    "arc": "Rain violet at the report, warm steam in the first dive, street lamps coming on for the exchange. Resolve on the same bowl, finally stirred.",
+    "route": [
+      "L03",
+      "L04",
+      "L02"
+    ],
+    "stages": [
+      2,
+      5,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "minutes": 20,
+    "transport": "Walk the 263 m loop. The arcade faces the shop, so the last 30 m teach the return path to the green door.",
+    "brief": "Mei sets down a second spoon, notices it, and nearly takes it back. Accept the customer’s short silent video and a copy of the supper fund rule. Lu Guang circles the empty signature box without explaining it.",
+    "search": "Turn the spare tin until the fish emblem catches the light. Ask the market dispatcher to show the uncut queue sheet. Sight from the third arcade pier back to the hatch. Compare the pier in the video with the one actually hiding the exchange.",
+    "frames": [
+      {
+        "id": "01A",
+        "label": "Origin",
+        "at": "L03",
+        "caption": "The second bowl",
+        "views": [
+          {
+            "subject": "Window clock",
+            "compose": "Hold the clock and a corner of the serving hatch in one plane.",
+            "id": "01A1",
+            "grants": [
+              "01A.observation",
+              "01A.link"
+            ],
+            "region": "L03",
+            "arrival": "Start behind the cook. Tilt past the swinging ladle to catch the reflection."
+          },
+          {
+            "subject": "Chipped bowl",
+            "compose": "Frame the blue chip against the circular lid on the shelf.",
+            "id": "01A2",
+            "grants": [
+              "01A.observation",
+              "01A.link"
+            ],
+            "region": "L03",
+            "arrival": "Start near the customer stool. Stand to see over the rim."
+          }
+        ],
+        "times": [
+          "18:09",
+          "18:15",
+          "18:21"
+        ],
+        "answer": "18:21",
+        "file": "The clip freezes as the kitchen dial reads 18:15. At 19:12 on the dispatch clock, that same dial reads 19:06.",
+        "proof": "Both readings are on the case cover. Mei says the dial has run at this offset all week.",
+        "explanation": "The kitchen runs six minutes slow. Add six to the clip reading.",
+        "reject": "18:09 applies the offset backwards. 18:15 trusts the wrong clock.",
+        "scene": "The evening rush swallows Mei’s voice. Qin takes a red tin, holds its dent to her ear and rattles it like a toy.",
+        "action": "Lean to separate two fish emblems in the hatch reflection. Match the dented lid to the sound of paper slips. Inspect the other tin when the ladle swings back.",
+        "learn": "Two nearly identical tins. Only the smooth lid stays with the cash. Qin leaves with dispatch slip 47.",
+        "sound": "Paper, then the heavier rattle of coins. Animated slip edges and closed captions duplicate the cue.",
+        "hint": "Compare the two clocks before doing arithmetic.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "18:15",
+          6,
+          "Kitchen dial plus observed lag"
+        ]
+      },
+      {
+        "id": "01B",
+        "label": "Movement",
+        "at": "L04",
+        "caption": "The rider’s stop",
+        "views": [
+          {
+            "subject": "Basket clip",
+            "compose": "Place the wire basket between the rack numeral and the dispatch lamp.",
+            "id": "01B1",
+            "grants": [
+              "01B.observation",
+              "01B.link"
+            ],
+            "region": "L04",
+            "arrival": "Enter beside the wheel. Crouch to see through the mesh."
+          },
+          {
+            "subject": "Dispatch board",
+            "compose": "Keep 44 and the empty peg for 47 inside the gate.",
+            "id": "01B2",
+            "grants": [
+              "01B.observation",
+              "01B.link"
+            ],
+            "region": "L04",
+            "arrival": "Enter at the desk. Look through the open back of the board."
+          }
+        ],
+        "times": [
+          "18:31",
+          "18:35",
+          "18:39"
+        ],
+        "answer": "18:35",
+        "file": "The uninterrupted run starts with departure 44 at 18:23. One leaves every four minutes. The sheet confirms no cancellations.",
+        "proof": "Qin’s slip was 47. Find the departure of 47, not its return.",
+        "explanation": "Three gaps separate 44 and 47. 18:23 + 12 minutes = 18:35.",
+        "reject": "The neighboring departures belong to 46 and 48.",
+        "scene": "Qin hands vouchers to a canteen volunteer. In the edge of the scene Peng pockets his canceled collector’s badge.",
+        "action": "Follow a reflection in the fishmonger’s steel tray to the person waiting behind the cycle queue. Read the cancellation stamp and the next official pickup on the board.",
+        "learn": "Peng’s authority ended at 18:00. Official pickup is 18:50 and needs both the cook and an active collector to sign at the arcade.",
+        "sound": "Three numbered pegs clack. Their number plates turn over in rhythm.",
+        "hint": "Count intervals, starting on 44.",
+        "dayOffset": 0,
+        "test": [
+          "steps",
+          "18:23",
+          44,
+          47,
+          4,
+          "Dispatch intervals"
+        ]
+      },
+      {
+        "id": "01C",
+        "label": "Intervention",
+        "at": "L02",
+        "caption": "The blind pier",
+        "views": [
+          {
+            "subject": "Third pier",
+            "compose": "Line up the stone repair with the shop hatch behind it.",
+            "id": "01C1",
+            "grants": [
+              "01C.observation",
+              "01C.link"
+            ],
+            "region": "L02",
+            "arrival": "Appear behind the pillar and move into the service lane."
+          },
+          {
+            "subject": "Enamel lamp",
+            "compose": "Hold the lamp and the queue shutter in one vertical frame.",
+            "id": "01C2",
+            "grants": [
+              "01C.observation",
+              "01C.link"
+            ],
+            "region": "L02",
+            "arrival": "Appear near the shutter and turn back toward Mei."
+          }
+        ],
+        "times": [
+          "18:48",
+          "18:50",
+          "18:46"
+        ],
+        "answer": "18:48",
+        "file": "The voucher policy says the two signers must be called when the shade drops, exactly two minutes before pickup. Changing this call is the last way to keep custody intact.",
+        "proof": "The marked pickup is 18:50. The lamp circuit lowers the shade once.",
+        "explanation": "The needed entry is 18:48. The call brings the current collector out of the arcade before the handover.",
+        "reject": "18:46 is before the calling window. At 18:50 the tin is already changing hands.",
+        "scene": "The shade rattles down. The blue cycle hides Peng’s hand. Qin turns back to the smell of supper.",
+        "action": "Walk into the bright strip between counter and pier. Choose whom to call before the sealed tin crosses that strip.",
+        "learn": "The active collector is working just behind the shutter and can check the badge in public.",
+        "sound": "Lamp buzz falls quiet when the shade settles. Its striped edge meets a painted line.",
+        "hint": "The right time is the call, two minutes before the exchange.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "18:50",
+          -2,
+          "Shade call before custody"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "line": "Ask Mei to take the cash home alone.",
+        "rank": "partial",
+        "reason": "The tin stays safe. The public video still makes Qin look guilty."
+      },
+      {
+        "line": "Call the current collector and Mei to countersign together.",
+        "rank": "saved",
+        "reason": "The two compare the live roster to Peng’s badge, refuse custody and see Qin returning with the voucher sheet."
+      },
+      {
+        "line": "Follow Qin to see where the vouchers go.",
+        "rank": "unchanged",
+        "reason": "The original transfer happens behind the pier."
+      }
+    ],
+    "outcomes": {
+      "saved": "Two spoons tap one table. Mei listens as Qin explains how many people asked to pay for a stranger’s meal. The till includes both names.",
+      "partial": "A locked cash drawer replaces the tin. The second bowl has gone cold outside the shutter.",
+      "unchanged": "The clip still loops above the market desk. A notice asks for the missing money."
+    },
+    "payoff": "Return to the hatch camera. A blue helmet hangs beside an apron under the same warm lamp. Mei pushes the chipped bowl into the light. “You used to hate coriander.” Qin takes a bite. “I still do.”",
+    "extra": "In free roam, deliver a supper token to the night porter. He leaves his stool by the arcade for his replacement.",
+    "hidden": "At the ridge the porter keeps a second-stack receipt. It explains the meal scheme and never supplies an extra photograph."
+  },
+  {
+    "id": "02",
+    "name": "A Square of Sky",
+    "cn": "一方天",
+    "subtitle": "A cleaner is accused of signing away a home.",
+    "theme": "Consent",
+    "art": "K05",
+    "present": "20:55",
+    "crime": "18:44",
+    "client": "Cleaner Sun Ying finds the residents of Block Nine pinned to a notice as volunteers for relocation. The signature under flat 502 belongs to her father. He died in winter.",
+    "truth": "The building agent, Wei, has attached a sign-in sheet from last autumn’s court fundraiser to a relocation form. He uses the laundry roof to photograph the separated sheets of a genuine repair petition and an old attendance page as one packet. Its upload earns him a relocation bonus. Ying’s father kept the court open after school.",
+    "question": "Who moved the clip, and what was her father actually signing?",
+    "line": "“He could barely write his name at the end. See the little house he drew after it?”",
+    "arc": "Convenience store whites, cool fence diamonds, then one bright sheet against the harbor. The roof should feel exposed even when empty.",
+    "route": [
+      "L05",
+      "L06",
+      "L07"
+    ],
+    "stages": [
+      2,
+      6,
+      2,
+      3,
+      3,
+      4,
+      2
+    ],
+    "minutes": 22,
+    "transport": "Walk 280 m to the third anchor through the court. Use the optional direct return from the lobby. Include a lift beside the stair and an alternate street on the rise.",
+    "brief": "Ying presents a notice with her father’s small drawing. The agent says her neighbors authorized him to copy it. A repair petition was also due today. Get permission to inspect both.",
+    "search": "Lay the receipt against the copier margin. At the court, lean around the fixture case to match a nick. In 502 examine a framed fundraiser photograph. On the roof feel the direction of the wind from the clothesline.",
+    "frames": [
+      {
+        "id": "02A",
+        "label": "Origin",
+        "at": "L05",
+        "caption": "A cropped margin",
+        "views": [
+          {
+            "subject": "Copier hinge",
+            "compose": "Catch the nick in the lid with the lower glass ruler.",
+            "id": "02A1",
+            "grants": [
+              "02A.observation",
+              "02A.link"
+            ],
+            "region": "L05",
+            "arrival": "Enter facing the return tray. Lift a corner visually by lining it up in the glass."
+          },
+          {
+            "subject": "Receipt spindle",
+            "compose": "Frame the pale carbon copy above a dark backing.",
+            "id": "02A2",
+            "grants": [
+              "02A.observation",
+              "02A.link"
+            ],
+            "region": "L05",
+            "arrival": "Enter by the clerk. Wait for the moving printhead to clear the counter."
+          }
+        ],
+        "times": [
+          "17:56",
+          "18:04",
+          "18:00"
+        ],
+        "answer": "18:00",
+        "file": "The stored ticket shows completion at 18:04 on a network clock. The continuous copy job took exactly four minutes. Enter when its first page was placed.",
+        "proof": "The job history names one uninterrupted run ending at 18:04.",
+        "explanation": "Subtract one four-minute run. It starts at 18:00.",
+        "reject": "17:56 assumes two runs. 18:04 is when the tray was emptied.",
+        "scene": "The clerk steps away. Wei copies a sheet of names with the heading folded under. Sun’s little house falls below the edge.",
+        "action": "Align the margin ticks with the folded heading in the glass. Inspect the orange clip holding today’s separate repair petition.",
+        "learn": "One photocopy carries a clipped basketball logo. The next stop is a practice session whose timer is visible on the agent’s phone.",
+        "sound": "Roller squeak and four job bars. The job counter is readable without sound.",
+        "hint": "Count backward from the end, not the beginning.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "18:04",
+          -4,
+          "Start continuous job"
+        ]
+      },
+      {
+        "id": "02B",
+        "label": "Movement",
+        "at": "L06",
+        "caption": "A stopped quarter",
+        "views": [
+          {
+            "subject": "Scoreboard",
+            "compose": "Bracket the countdown with both team posts.",
+            "id": "02B1",
+            "grants": [
+              "02B.observation",
+              "02B.link"
+            ],
+            "region": "L06",
+            "arrival": "Enter near the west hoop. Read the small pause lamp."
+          },
+          {
+            "subject": "Fixture cabinet",
+            "compose": "Frame the nick, the pennant and a reflected number panel.",
+            "id": "02B2",
+            "grants": [
+              "02B.observation",
+              "02B.link"
+            ],
+            "region": "L06",
+            "arrival": "Enter at the coaches’ bench and align the reflection."
+          }
+        ],
+        "times": [
+          "18:14",
+          "18:23",
+          "18:17"
+        ],
+        "answer": "18:17",
+        "file": "The practice clock began at 10:00 remaining at 18:08. It is down to 04:00 in Wei’s image. One three-minute stoppage happened before the image.",
+        "proof": "The scorer’s two flags show a completed timeout with three minutes of elapsed wall time.",
+        "explanation": "Six minutes of play plus three off the clock places Wei at 18:17.",
+        "reject": "18:14 skips the timeout. 18:23 adds the six minutes twice.",
+        "scene": "A coach turns the cabinet page to last autumn’s donor board. The same little house follows Sun’s signature. Wei borrows an orange peg.",
+        "action": "Compare the shape against the old board, then track the peg past the gate to the roof booking card held by the caretaker.",
+        "learn": "The sheet records a fundraiser. Wei reserved the roof for the petition scan and knows a laundry gust will separate the pages.",
+        "sound": "Ball bounces stop during the timeout. A white bar freezes as well.",
+        "hint": "Add real time spent with the timer stopped.",
+        "dayOffset": 0,
+        "test": [
+          "sport",
+          "18:08",
+          10,
+          4,
+          3,
+          "Play plus timeout"
+        ]
+      },
+      {
+        "id": "02C",
+        "label": "Intervention",
+        "at": "L07",
+        "caption": "Under the wash",
+        "views": [
+          {
+            "subject": "Orange peg",
+            "compose": "Fit peg, wind-bowed sheet and the wire gate in the same image.",
+            "id": "02C1",
+            "grants": [
+              "02C.observation",
+              "02C.link"
+            ],
+            "region": "L07",
+            "arrival": "Enter alongside Ying. Slide left to see both sheets."
+          },
+          {
+            "subject": "Tank reflection",
+            "compose": "Align the round tank seam with a white rectangle on the folio.",
+            "id": "02C2",
+            "grants": [
+              "02C.observation",
+              "02C.link"
+            ],
+            "region": "L07",
+            "arrival": "Enter behind Wei. Circle through the service aisle."
+          }
+        ],
+        "times": [
+          "18:40",
+          "18:42",
+          "18:44"
+        ],
+        "answer": "18:42",
+        "file": "The filing device sent the photo at 18:44. On the booking card, a single two-minute unattended scan cycle starts with a warning chime. Prevent the substitution at the chime.",
+        "proof": "The court caretaker made the booking. The completed-device receipt confirms one cycle.",
+        "explanation": "18:44 less two minutes places the warning at 18:42.",
+        "reject": "18:40 assumes a second cycle. Waiting until 18:44 preserves the fraudulent submission.",
+        "scene": "Sun’s wife has laid two pages beneath a peg. A gust takes one corner. Ying catches the sheet that would otherwise hide the papers from the residents.",
+        "action": "Pick a place for the papers as the chime sounds. Two residents stand beside the gate, in sight of the numbered originals.",
+        "learn": "The combined clip can be sealed in public before Wei gets a moment alone.",
+        "sound": "Two pins ring on a steel line. A timer bar and the direction of the sheet show the same instant.",
+        "hint": "Work from the single upload, not the first gust.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "18:44",
+          -2,
+          "Warning before submission"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "line": "Send Ying inside to fetch the original photograph.",
+        "rank": "unchanged",
+        "reason": "Only the witness leaves. Wei submits the substituted packet."
+      },
+      {
+        "line": "Ask Ying to pocket her father’s loose page.",
+        "rank": "partial",
+        "reason": "His name disappears but the other copied signatures are submitted."
+      },
+      {
+        "line": "Bring both numbered pages to the residents at the gate for a joint seal.",
+        "rank": "saved",
+        "reason": "The residents fasten the correct pair before the gust and oversee a single scan. Wei cannot substitute the attendance page."
+      }
+    ],
+    "outcomes": {
+      "saved": "The notice is for a roof repair meeting. The donor list returns to the court case.",
+      "partial": "Sun is cleared and the other residents still face the false notice.",
+      "unchanged": "The notice remains pinned. The family puts a hand-drawn correction beneath it."
+    },
+    "payoff": "Hold on the orange clip. In the clean timeline it pins a print of the whole team, including the bench. Ying adds the little house in the blank border.",
+    "extra": "Take the long way down Ridge Steps and return a ball through the service gate. The coach opens a practice rally with no points tally.",
+    "hidden": "A white sheet carried by the same wind casts a patch of shade on the 502 table. Its absence in the filed photo initially looks like evidence of another day."
+  },
+  {
+    "id": "03",
+    "name": "One Boot on the Quay",
+    "cn": "留在岸上",
+    "subtitle": "Someone locked the repair loft from outside.",
+    "theme": "Being counted",
+    "art": "K06",
+    "present": "07:08",
+    "crime": "05:41",
+    "client": "Net mender Bao was freed from the loft after the first crossing. He lost the chance to speak at a wage hearing. His older sister Nan was on duty at the ferry and blames herself for letting him sail without her.",
+    "truth": "Foreman Zeng sent his boarding pass across with a crew mate and stayed ashore. He confined Bao until the workers’ boat had left. Bao had marked unpaid night shifts on the net tags. He meant to present all six workers’ records, including Nan’s.",
+    "question": "How could someone on the passenger list have locked the loft?",
+    "line": "“That’s my brother’s yellow boot. He always put it out when my ferry came in.”",
+    "arc": "Fog flattens the far bank, polished metal separates near shapes, a white ferry slowly burns out of the mist. Hold the reveal in full morning sun.",
+    "route": [
+      "L09",
+      "L10",
+      "L11"
+    ],
+    "stages": [
+      2,
+      6,
+      2,
+      3,
+      4,
+      4,
+      2
+    ],
+    "minutes": 23,
+    "transport": "Take the illustrated pier bus cut to Bell Square, then walk 274 m via the ticket room and shed. A bench at the quay offers a direct cut home. Neither cut advances the case clock.",
+    "brief": "Nan offers both the passenger list and an audio message with the station chime. On playback she flinches at the end of the bell, where a second sound begins. Bao is already safe in the present.",
+    "search": "Find the chime service chart. At the ferry separate the pass count from the body count by using the overhead mirror. At the loft trace the yellow marker boot to a spare pair and compare six different bindings on the nets.",
+    "frames": [
+      {
+        "id": "03A",
+        "label": "Origin",
+        "at": "L09",
+        "caption": "The tower test",
+        "views": [
+          {
+            "subject": "Service grille",
+            "compose": "Include the start lever and bell aperture.",
+            "id": "03A1",
+            "grants": [
+              "03A.observation",
+              "03A.link"
+            ],
+            "region": "L09",
+            "arrival": "Stand on the clock side. Pan to see the light test."
+          },
+          {
+            "subject": "Tea cart mirror",
+            "compose": "Frame the tower lamp within the edge of the cart mirror.",
+            "id": "03A2",
+            "grants": [
+              "03A.observation",
+              "03A.link"
+            ],
+            "region": "L09",
+            "arrival": "Stand at the cart. Match the reflected lamp with a raised arm."
+          }
+        ],
+        "times": [
+          "05:15",
+          "05:12",
+          "05:09"
+        ],
+        "answer": "05:12",
+        "file": "Bao recorded a three-minute test that ends at the 05:15 quarter bell. The slate says the tone starts when the lamp first turns white.",
+        "proof": "The keeper signs off the entire test at the bell. Enter the start of the recorded test.",
+        "explanation": "05:15 minus three minutes. Bao started at 05:12.",
+        "reject": "05:15 is the final strike. 05:09 includes an earlier silent check.",
+        "scene": "Bao passes a cart with six payroll tags threaded onto a ring. In the mirror a dark coat hands a folded pass to the cook.",
+        "action": "Use the clock lamp as a common reference to sync two angles of the meeting. Read the little punched notch on the pass as the cook unfolds it.",
+        "learn": "The dock cook carries two passes. The notched one is for the 05:30 boat. Zeng keeps the striped gloves.",
+        "sound": "Three visual test pulses followed by a bell and two paper folds.",
+        "hint": "The message ends exactly at the quarter.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "05:15",
+          -3,
+          "Lamp test starts"
+        ]
+      },
+      {
+        "id": "03B",
+        "label": "Movement",
+        "at": "L10",
+        "caption": "The passenger who stayed",
+        "views": [
+          {
+            "subject": "Gate mirror",
+            "compose": "Align the turnstile with its reflected lamp.",
+            "id": "03B1",
+            "grants": [
+              "03B.observation",
+              "03B.link"
+            ],
+            "region": "L10",
+            "arrival": "Start facing the mirror. Step laterally to isolate the person who turned away."
+          },
+          {
+            "subject": "Retained stub",
+            "compose": "Find the notch and the gate seal under one glass pane.",
+            "id": "03B2",
+            "grants": [
+              "03B.observation",
+              "03B.link"
+            ],
+            "region": "L10",
+            "arrival": "Start on the far side of the wicket. Compare sleeves through the hatch."
+          }
+        ],
+        "times": [
+          "05:24",
+          "05:28",
+          "05:26"
+        ],
+        "answer": "05:26",
+        "file": "The final pass goes through when the gangway closes. The dock board gives a four-minute gap from gangway closure to the 05:30 departure.",
+        "proof": "The notched stub was the last one collected. The gate lamp is on port time.",
+        "explanation": "The gate sealed at 05:26. One cook presents two passes and walks through alone.",
+        "reject": "The earlier mark applies to freight. The later one is the horn test.",
+        "scene": "Two punches, one shadow. Zeng pulls on striped gloves and heads away from the boat toward North Quay.",
+        "action": "Match the moving person to the mirrored shadow, turn back to Zeng and identify the six-check safety board going with him.",
+        "learn": "The foreman remained ashore. The last two minutes before 05:41 are the sole opportunity to name the worker who will verify the occupancy list.",
+        "sound": "Two punch sounds and one footfall pair. The mirror and counter show matching information.",
+        "hint": "Use the gangway interval beside the passenger symbol.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "05:30",
+          -4,
+          "Gate closes"
+        ]
+      },
+      {
+        "id": "03C",
+        "label": "Intervention",
+        "at": "L11",
+        "caption": "The missing name",
+        "views": [
+          {
+            "subject": "Door hasp",
+            "compose": "Keep the tag hole and the boot under it in view.",
+            "id": "03C1",
+            "grants": [
+              "03C.observation",
+              "03C.link"
+            ],
+            "region": "L11",
+            "arrival": "Enter at the threshold. Look through the slit between hanging nets."
+          },
+          {
+            "subject": "Yellow boot",
+            "compose": "Let the toe overlap the lower door track.",
+            "id": "03C2",
+            "grants": [
+              "03C.observation",
+              "03C.link"
+            ],
+            "region": "L11",
+            "arrival": "Enter on the quay. Step around the winch toward the attendance hook."
+          }
+        ],
+        "times": [
+          "05:39",
+          "05:41",
+          "05:37"
+        ],
+        "answer": "05:39",
+        "file": "The owner’s register records the shed as secured at 05:41. Exactly two minutes earlier its outgoing watch puts a name on the check card.",
+        "proof": "The check card has space for a second person. The next appointment would be after the workers’ boat.",
+        "explanation": "The handoff starts at 05:39. Zeng plans to volunteer himself.",
+        "reject": "05:37 is a repair deadline. 05:41 is after the foreman has shut the door.",
+        "scene": "Bao lifts the net into an invisible wall of light. Nan is about to head past with the relief crew. There is only one spare check tab.",
+        "action": "Look through the warp to confirm Bao is still inside. Choose who takes the second tab while Zeng reaches for it.",
+        "learn": "An independent counter can see all six tags, keep the door open and escort everyone out.",
+        "sound": "The ferry hum ducks beneath one bright clink. A yellow tab swings across the list.",
+        "hint": "Look for the last handoff before the door closes.",
+        "dayOffset": 0,
+        "test": [
+          "delta",
+          "05:41",
+          -2,
+          "Counter takes tab"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "line": "Hand Nan the second tab and request a joint headcount.",
+        "rank": "saved",
+        "reason": "Nan counts Bao in person, catches the false sign-off and carries the six tags with him to the hearing."
+      },
+      {
+        "line": "Ask the foreman to include Bao in his report.",
+        "rank": "unchanged",
+        "reason": "Zeng certifies his own count and shuts Bao inside."
+      },
+      {
+        "line": "Call Bao out to walk you to the ferry immediately.",
+        "rank": "partial",
+        "reason": "He leaves safely but the wage tags go into Zeng’s custody. The claim has to wait."
+      }
+    ],
+    "outcomes": {
+      "saved": "Both siblings step ashore together after the hearing. Six disputed shifts are on the docket.",
+      "partial": "Two yellow boots dry outside an open shed. The hearing sheet has a blank evidence column.",
+      "unchanged": "A bent hasp lies in a tray beside the missed appointment."
+    },
+    "payoff": "Hold the low shot of the boot. A foot slides into it. Nan ties it for her brother and he silently offers her the other one.",
+    "extra": "Cross Needle Bridge at change of tide. A retired deckhand teaches the player to tell a returning boat by its wake.",
+    "hidden": "The dock cook had thought the second pass was a simple record correction. A short exchange at the tea cart resolves his part without a second accusation."
+  },
+  {
+    "id": "04",
+    "name": "One More Showing",
+    "cn": "再放一场",
+    "subtitle": "The only original reel leaves in a scrap bin.",
+    "theme": "Whose work survives",
+    "art": "K07",
+    "present": "22:15",
+    "crime": "21:06",
+    "client": "Yun, the retiring projectionist, finds a strip of her late wife’s film in the teeth of the cancellation press. The reel was meant to be the cinema’s last screening. The director’s son says it was a spare.",
+    "truth": "The son, He Jun, switched the lids of a duplicate and the unique camera original. He saw an uncredited shot of his mother directing the harbor scene and wanted his father’s official account to survive. Both women worked on it. Yun wants the whole crew named, including his father.",
+    "question": "Which can holds the work, and who gets the last word over it?",
+    "line": "“She was always standing just outside the picture. This once, someone turned the camera.”",
+    "arc": "Green archive worklights, a pink glass counter, then amber booth metal against the icy harbor on the screen. Resolve in near silence as the house lights stay down.",
+    "route": [
+      "L13",
+      "L15",
+      "L14"
+    ],
+    "stages": [
+      2,
+      6,
+      3,
+      3,
+      3,
+      4,
+      2
+    ],
+    "minutes": 23,
+    "transport": "Use the cinema shuttle to the archive. Walk from the old machinery bay to the tea window, then double back along the harbor rail. The ticket bench returns to the studio.",
+    "brief": "Yun lays down two scratched aluminum lids, one in white tape and one with a rectangular patch. Her fingers turn them over, as if a third answer might be on the back. Collect a lamp chart, a punch pattern and the projection cue sheet.",
+    "search": "At the archive trace two perforation patterns on a light table. At the tea stand compare a backlit stamp to a reflection. In the booth use the inspection glass to look at the leader still caught on a spindle. Do not make the player identify a color by name.",
+    "frames": [
+      {
+        "id": "04A",
+        "label": "Origin",
+        "at": "L13",
+        "caption": "Two reels on the bench",
+        "views": [
+          {
+            "subject": "Light table",
+            "compose": "Include an edge notch and the row of illuminated switches.",
+            "id": "04A1",
+            "grants": [
+              "04A.observation",
+              "04A.link"
+            ],
+            "region": "L13",
+            "arrival": "Enter by the bench. Rock the paper mask to isolate the two-hole leader."
+          },
+          {
+            "subject": "Perforator",
+            "compose": "Fit the punched leader against the task lamp.",
+            "id": "04A2",
+            "grants": [
+              "04A.observation",
+              "04A.link"
+            ],
+            "region": "L13",
+            "arrival": "Enter by the pegboard. Look down the slot toward the cans."
+          }
+        ],
+        "times": [
+          "19:10",
+          "19:24",
+          "19:38"
+        ],
+        "answer": "19:24",
+        "file": "The check photo shows exactly the left and right work lamps on. The posted cycle is 19:10 left only, 19:24 both, 19:38 right only.",
+        "proof": "The double reflection on the dark inspection glass verifies both lamps. Use this lighting state as an address.",
+        "explanation": "Only the middle bench session has two live lamps.",
+        "reject": "One edge light would be missing at either outer time.",
+        "scene": "Yun makes a tactile pair of punches in the original leader and one in the duplicate. Jun sees the brief shot at the tail.",
+        "action": "Move the viewing mask along the light table. Align a pair of real holes against the paper index. Look up to see which carrier takes both reels.",
+        "learn": "The original has two punches. Ignore the removable lids. The carrier collects tea order 38 on the way to the cinema.",
+        "sound": "Two taps of the punch. Embossed marks and a spoken count make the distinction tactile and audible.",
+        "hint": "Count reflections in the glass.",
+        "dayOffset": 0,
+        "test": [
+          "match",
+          {
+            "19:10": [
+              "left"
+            ],
+            "19:24": [
+              "left",
+              "right"
+            ],
+            "19:38": [
+              "right"
+            ]
+          },
+          [
+            "left",
+            "right"
+          ],
+          "Lit lamp pair"
+        ]
+      },
+      {
+        "id": "04B",
+        "label": "Movement",
+        "at": "L15",
+        "caption": "An order in reverse",
+        "views": [
+          {
+            "subject": "Tea window",
+            "compose": "Overlap the strip of mirrored order numbers with the counter edge.",
+            "id": "04B1",
+            "grants": [
+              "04B.observation",
+              "04B.link"
+            ],
+            "region": "L15",
+            "arrival": "Begin outside. Move until the etched arrow and the ticket point the same way."
+          },
+          {
+            "subject": "Cup sleeve",
+            "compose": "Place a crescent stain beside the reversed order slip.",
+            "id": "04B2",
+            "grants": [
+              "04B.observation",
+              "04B.link"
+            ],
+            "region": "L15",
+            "arrival": "Begin at the return shelf. Turn toward the mirrored queue."
+          }
+        ],
+        "times": [
+          "20:03",
+          "20:08",
+          "20:13"
+        ],
+        "answer": "20:08",
+        "file": "Three pickup windows stamp 83 at 20:03, 38 at 20:08 and 88 at 20:13. A customer’s photograph was taken in a mirror. Its arrow points left.",
+        "proof": "Find the actual pickup of 38. Both the orientation of the arrow and the physical stub can be inspected.",
+        "explanation": "Correcting the reflected order gives 38. The matching pickup is 20:08.",
+        "reject": "83 is reversed. 88 is the next unscheduled order.",
+        "scene": "Jun offers to carry the cans while the courier holds the drinks. In the tea window their lids move in opposite directions.",
+        "action": "Trace the two circular reflections with the etched seam as a reference. Follow the double-punched leader to the base with a crescent stain.",
+        "learn": "The original is now under the white scrap lid. The booth collects condemned stock at the only changeover featuring the harbor pan.",
+        "sound": "Cup set down, aluminum scrape, cup lifted. The crescent remains on the can base.",
+        "hint": "Match the physical stub first and the mirror second.",
+        "dayOffset": 0,
+        "test": [
+          "reverse",
+          {
+            "20:03": "83",
+            "20:08": "38",
+            "20:13": "88"
+          },
+          "83",
+          "Read the digit positions in the mirror"
+        ]
+      },
+      {
+        "id": "04C",
+        "label": "Intervention",
+        "at": "L14",
+        "caption": "A frame at the tail",
+        "views": [
+          {
+            "subject": "Inspection glass",
+            "compose": "Show the twin holes and the gate between two reflections.",
+            "id": "04C1",
+            "grants": [
+              "04C.observation",
+              "04C.link"
+            ],
+            "region": "L14",
+            "arrival": "Start at the rewinder and face the handoff trolley."
+          },
+          {
+            "subject": "Scrap trolley",
+            "compose": "Hold both lid outlines and the lower can seam.",
+            "id": "04C2",
+            "grants": [
+              "04C.observation",
+              "04C.link"
+            ],
+            "region": "L14",
+            "arrival": "Start behind Yun. Step left for the light table sightline."
+          }
+        ],
+        "times": [
+          "20:54",
+          "21:02",
+          "21:10"
+        ],
+        "answer": "21:02",
+        "file": "Booth cues pair a lighthouse with 20:54, a moving harbor panorama with 21:02 and white credits with 21:10. Only one starts the stock handoff before the press runs at 21:06.",
+        "proof": "The tea-window exchange named the harbor pan. The last frame parked in the inspection viewer shows two boats crossing.",
+        "explanation": "The harbor changeover is at 21:02. The earlier cue leaves the trolley out of reach.",
+        "reject": "20:54 is a static beacon. By the credits the original is gone.",
+        "scene": "A white square patch of screen light travels across Yun’s hands. Jun pushes the trolley toward the return slot.",
+        "action": "Identify the leader by touch or backlight. Turn the routing lever for the correct can, then confirm one action.",
+        "learn": "Both can bases can be retained with a formal discrepancy check. The theater can still show the duplicate.",
+        "sound": "The take-up reel slows and two passing hulls align on screen. Subtitle the changeover.",
+        "hint": "Use what moves across the screen, not the illumination color.",
+        "dayOffset": 0,
+        "test": [
+          "match",
+          {
+            "20:54": [
+              "beacon"
+            ],
+            "21:02": [
+              "pan",
+              "hulls"
+            ],
+            "21:10": [
+              "credits"
+            ]
+          },
+          [
+            "pan",
+            "hulls"
+          ],
+          "Screen cue"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "line": "Archive the blue-patch lid and release the white one.",
+        "rank": "unchanged",
+        "reason": "The deceptive lid still sends the original into the press."
+      },
+      {
+        "line": "Place a two-hole mismatch hold on the white-lid can and log both bases.",
+        "rank": "saved",
+        "reason": "The original moves to inspection, the other becomes the screening copy, and a witnessed comparison preserves the attribution evidence."
+      },
+      {
+        "line": "Carry the white-lid can out of the booth without logging it.",
+        "rank": "partial",
+        "reason": "The original survives. Its chain of custody breaks and the screening is canceled."
+      }
+    ],
+    "outcomes": {
+      "saved": "A duplicate plays with a new paper acknowledgment of both women and the director on the lobby board.",
+      "partial": "The projector stands quiet. A sealed can waits for the archive to settle a dispute.",
+      "unchanged": "A hard line of white light hits the empty seat where Yun put the crew list."
+    },
+    "payoff": "From the back row, watch Yun’s shadow pull the seat beside her down. It slowly springs upright when she lets go. An usher sits there during the final shot.",
+    "extra": "Read the captions on the archive listening bench and leave a handwritten credit for a crew role the player noticed.",
+    "hidden": "The sea-wall telescope frames precisely the two boats from the pan. It adds a memory card to the chapter scrapbook, never a fourth dive."
+  },
+  {
+    "id": "05",
+    "name": "After the Last Train",
+    "cn": "末班以后",
+    "subtitle": "A delivery van hits a volunteer in a rail park and leaves.",
+    "theme": "The cost of a shortcut",
+    "art": "K08",
+    "present": "01:26",
+    "crime": "00:08",
+    "client": "Retired sign painter Hu has a broken wrist. A volunteer has brought in the crooked directional board he was repainting. Witnesses remember the depot’s night van, but the driver is Hu’s son and he was recorded at the metro.",
+    "truth": "Dispatch chief Liao took the spare van after the shift ended and drove through the pedestrian park to make his quota. He fled after striking Hu. A shared fleet number put blame on Hu’s son Bo, who was walking back from the train with a bag of hot buns.",
+    "question": "Which of two identical vans entered the park, and which message put it there?",
+    "line": "“Don’t spend your roll proving he loves me. Tell me why he kept driving.”",
+    "arc": "Cool white metro panels, steel lockers and a tiny warm bag of buns. A vanished amber pool under the old railway canopy returns at the end.",
+    "route": [
+      "L19",
+      "L18",
+      "L17"
+    ],
+    "stages": [
+      2,
+      7,
+      2,
+      3,
+      4,
+      4,
+      2
+    ],
+    "minutes": 24,
+    "transport": "Take the eastbound bus cut to the metro and the bench cut back. The two legs between anchors total 352 m. Walking both outer legs adds about six minutes at normal walking speed.",
+    "brief": "Set a day flag on the desk. Midnight divides two dates. Read the passenger exit strip, the parcel manifest and the intact piece of the park’s direction sign. Listen for the difference between an order being issued and acknowledged.",
+    "search": "Move above the platform by lift or stair and compare its window stripe to the exit photo. At the locker turn a magnetic fleet plaque over. At the park crouch beside a print of flaking paint on the orange gate.",
+    "frames": [
+      {
+        "id": "05A",
+        "label": "Origin",
+        "at": "L19",
+        "caption": "Two stripes on the glass",
+        "views": [
+          {
+            "subject": "Exit B glass",
+            "compose": "Catch both frosted stripes and the side of the last train.",
+            "id": "05A1",
+            "grants": [
+              "05A.observation",
+              "05A.link"
+            ],
+            "region": "L19",
+            "arrival": "Enter at the lift and follow the double stripe toward the exit."
+          },
+          {
+            "subject": "Ticket reader",
+            "compose": "Hold the lane number and torn ticket corner inside the frame.",
+            "id": "05A2",
+            "grants": [
+              "05A.observation",
+              "05A.link"
+            ],
+            "region": "L19",
+            "arrival": "Enter at the row end. Match a bent corner to a coat pocket."
+          }
+        ],
+        "times": [
+          "23:41",
+          "23:49",
+          "23:53"
+        ],
+        "answer": "23:49",
+        "file": "Find Bo’s exit on the night before the report. Exit A logged 23:41 and 23:53. Exit B logged 23:49. The ticket carries two parallel bars.",
+        "proof": "The wall directory marks A with a circle and B with two parallel bars. The lift and stair both lead to B.",
+        "explanation": "Only the double-bar gate has a passage at 23:49.",
+        "reject": "The other records mark the circle gate. All three belong to the previous date.",
+        "scene": "Bo exits empty-handed except for hot buns. His key tag still hangs in the depot return box in a live staff display.",
+        "action": "Follow Bo to the directory. Match the van outline on his key receipt to the split stripe of the primary vehicle. Listen to his voicemail from dispatch.",
+        "learn": "The main van has a split stripe and stayed parked. The driver of the solid-stripe spare signed out at the first locker opening after the night rota changed.",
+        "sound": "Gate beeps and two bars of white light. A printed receipt repeats the lane code.",
+        "hint": "Match the stripe to the sign by the lift.",
+        "dayOffset": -1,
+        "test": [
+          "match",
+          {
+            "23:41": [
+              "circle"
+            ],
+            "23:49": [
+              "two bars"
+            ],
+            "23:53": [
+              "circle"
+            ]
+          },
+          [
+            "two bars"
+          ],
+          "Exit marker"
+        ]
+      },
+      {
+        "id": "05B",
+        "label": "Movement",
+        "at": "L18",
+        "caption": "The spare set",
+        "views": [
+          {
+            "subject": "Return locker",
+            "compose": "Align the empty hook with the solid-stripe plaque below.",
+            "id": "05B1",
+            "grants": [
+              "05B.observation",
+              "05B.link"
+            ],
+            "region": "L18",
+            "arrival": "Enter beside the label printer. Look along the row to the reflection in the steel."
+          },
+          {
+            "subject": "Charging manifest",
+            "compose": "Use the long edge to fit the rota seal and a battery symbol.",
+            "id": "05B2",
+            "grants": [
+              "05B.observation",
+              "05B.link"
+            ],
+            "region": "L18",
+            "arrival": "Enter beside the desk. Look back through the door to see the spare."
+          }
+        ],
+        "times": [
+          "00:04",
+          "23:56",
+          "00:01"
+        ],
+        "answer": "00:01",
+        "file": "The night rota turns at 00:00. Locker openings in chronological order are 23:56, 00:01 and 00:04. Find the first one under the new rota.",
+        "proof": "The ticket exit and first locker entry belong to yesterday. Two openings occur today.",
+        "explanation": "00:01 is the first entry on the new sheet.",
+        "reject": "23:56 is before the handover. 00:04 is a second opening for a different key.",
+        "scene": "Liao signs, slips the new deadline under his clipboard and takes the spare. An electronic notice offers two competing delivery entrances.",
+        "action": "Turn the tagged board, follow the uninterrupted stripe through the glass, and compare the light pattern in the dispatch instructions with the shelter plan.",
+        "learn": "The driver follows a one-time release from the park marshal. A rapid double pulse opens the route choice, a steady lamp acknowledges it.",
+        "sound": "A locker click, a door seal and the van starting. The system log also records all three.",
+        "hint": "Put the entries on opposite sides of midnight.",
+        "dayOffset": 0,
+        "test": [
+          "first_after",
+          "00:00",
+          [
+            "23:56",
+            "00:01",
+            "00:04"
+          ],
+          "First new shift opening"
+        ]
+      },
+      {
+        "id": "05C",
+        "label": "Intervention",
+        "at": "L17",
+        "caption": "Light beneath the canopy",
+        "views": [
+          {
+            "subject": "Bent gate",
+            "compose": "Hold the broken bracket and road arrow together.",
+            "id": "05C1",
+            "grants": [
+              "05C.observation",
+              "05C.link"
+            ],
+            "region": "L17",
+            "arrival": "Start at the gate. Step onto the platform to see the marshal’s panel."
+          },
+          {
+            "subject": "Arrow board",
+            "compose": "Match the flaked corner to the amber canopy pool.",
+            "id": "05C2",
+            "grants": [
+              "05C.observation",
+              "05C.link"
+            ],
+            "region": "L17",
+            "arrival": "Start beside the bench. Walk to the lit information hatch."
+          }
+        ],
+        "times": [
+          "00:02",
+          "00:05",
+          "00:08"
+        ],
+        "answer": "00:05",
+        "file": "The park event log reads steady at 00:02, double pulse at 00:05, impact fault at 00:08. Change the routing request at its release.",
+        "proof": "The dispatch sheet pairs the double pulse with a request that has not yet been accepted.",
+        "explanation": "The marshal can amend the destination once, at 00:05.",
+        "reject": "The first steady light belongs to another vehicle. The impact fault is too late.",
+        "scene": "Hu is repainting an arrow while Bo calls from the corner. The route display offers the public park, an unlit service spur or the staffed street bay.",
+        "action": "Read both signs from the marshal’s window. Use the visitor call point to request one destination. The action waits for confirmation.",
+        "learn": "The staffed bay records who is driving. The spur avoids this crowd but hides the unauthorized trip.",
+        "sound": "The double pulse has a static two-diamond symbol in low-flash mode.",
+        "hint": "Look for the symbol on the open request.",
+        "dayOffset": 0,
+        "test": [
+          "match",
+          {
+            "00:02": [
+              "steady"
+            ],
+            "00:05": [
+              "double"
+            ],
+            "00:08": [
+              "fault"
+            ]
+          },
+          [
+            "double"
+          ],
+          "Unaccepted dispatch"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "line": "Request the service spur.",
+        "rank": "partial",
+        "reason": "The park stays clear. The driver makes the anonymous trip and Bo is blamed for taking the spare."
+      },
+      {
+        "line": "Accept the suggested park entrance and get Hu’s attention.",
+        "rank": "unchanged",
+        "reason": "The driver reaches the blind corner while Hu is still looking for the voice."
+      },
+      {
+        "line": "Request the staffed street bay with a driver check.",
+        "rank": "saved",
+        "reason": "The marshal diverts the van before it turns. The signed bay record clears Bo and documents the dispatch pressure."
+      }
+    ],
+    "outcomes": {
+      "saved": "Hu paints with both hands. The new sign directs deliveries to the staffed bay.",
+      "partial": "Hu is safe. Bo is asked to explain a vehicle log he never signed.",
+      "unchanged": "A sling hangs over Hu’s empty folding chair. The sons of the neighborhood finish the sign without him."
+    },
+    "payoff": "Use the same tracking shot under the canopy. The father takes the bag with his paint-stained hand. Bo says, “Those were hot when I bought them.”",
+    "extra": "Repaint an old distance marker with Hu in the afternoon. A small ruler in the studio gains a dot at the length of his hand.",
+    "hidden": "At the sea wall a duplicate fleet plate is visible in a parking photograph. It explains the mistaken identification even if the player never visits the optional spot."
+  },
+  {
+    "id": "06",
+    "name": "The Waterline",
+    "cn": "水线",
+    "subtitle": "A surveyor is assaulted for a roll of photographs.",
+    "theme": "Witness without exposure",
+    "art": "K09",
+    "present": "23:18",
+    "crime": "21:31",
+    "client": "Surveyor Chen Li wakes in a clinic without the negatives she carried across Needle Bridge. Her brother wants to publish a backup contact sheet. The last unmasked frame would identify the neighbor who let her photograph the flood marks.",
+    "truth": "The contractor’s liaison Du, worried a failed inspection would expose his false completion claim, substituted a bridge meeting for the public handoff. He assaulted Li at the first blind brace and stole the film. His message bears a reversed seal. The real examiner waited at the manned north booth. Li had already made a masked proof.",
+    "question": "How can the meeting be restored without trading the witness’s privacy for proof?",
+    "line": "“Everyone keeps asking what’s in the picture. Has anybody asked her who had to stand behind it?”",
+    "arc": "Office dusk doubles in glass. A paper margin goes briefly orange. Rain lifts on the bridge as the passenger launch moves between lamps. Do not erase the rain to signal success.",
+    "route": [
+      "L20",
+      "L21",
+      "L12"
+    ],
+    "stages": [
+      2,
+      7,
+      3,
+      3,
+      4,
+      4,
+      2
+    ],
+    "minutes": 25,
+    "transport": "Cut to the tower lobby by bus. The public reading room is one block east. Follow the waterfront to the bridge and offer a return from its south bench. A visit to Basin Steps can replace a written tide reading with a direct observation.",
+    "brief": "Li authorizes a look at the sealed survey and insists the visitor register stay closed. Take her marked tracing instead. The brother’s proposed broadcast is tempting because the contact sheet is clear.",
+    "search": "At the tower compare a repeating blind pattern against Li’s print. In the records room inspect the seal on both sides of a leaf. At the bridge sight through one truss diamond toward the tide staff, then check the launch direction on the quay log.",
+    "frames": [
+      {
+        "id": "06A",
+        "label": "Origin",
+        "at": "L20",
+        "caption": "The office without a clock",
+        "views": [
+          {
+            "subject": "Blind seam",
+            "compose": "Match three slats to the model tower on the desk.",
+            "id": "06A1",
+            "grants": [
+              "06A.observation",
+              "06A.link"
+            ],
+            "region": "L20",
+            "arrival": "Enter behind the model. Move until all slats align with the proof."
+          },
+          {
+            "subject": "Window return",
+            "compose": "Frame a reflection of both the perforated model and the sun shield.",
+            "id": "06A2",
+            "grants": [
+              "06A.observation",
+              "06A.link"
+            ],
+            "region": "L20",
+            "arrival": "Enter near the glass. Step away to read the two layers."
+          }
+        ],
+        "times": [
+          "17:40",
+          "17:55",
+          "18:10"
+        ],
+        "answer": "17:55",
+        "file": "The building log lists the west blinds as open at 17:40, alternating at 17:55 and closed at 18:10. Li’s contact frame shows alternating stripes with the west tower in front.",
+        "proof": "The miniature has a notch on its western side. That notch lets you separate the real west array from the reflected east one.",
+        "explanation": "Only the west array at 17:55 matches both the notch and alternating bars.",
+        "reject": "Open and closed would give a continuous bright or dark patch on the model.",
+        "scene": "Li slides a small paper mask over the witness and makes another print. Du sees the copy go into a white envelope.",
+        "action": "Fit the mask to the neighboring window. Follow the reflection to read the triangular filing tab without viewing the witness’s face.",
+        "learn": "There is a safe print. It went into the triangular after-hours file, not the open registry.",
+        "sound": "Motor whir interrupted by a pause. Alternating blind icons duplicate the rhythm.",
+        "hint": "Fix the west side using the notch before matching the stripes.",
+        "dayOffset": 0,
+        "test": [
+          "match",
+          {
+            "17:40": [
+              "west",
+              "open"
+            ],
+            "17:55": [
+              "west",
+              "alternating"
+            ],
+            "18:10": [
+              "west",
+              "closed"
+            ]
+          },
+          [
+            "west",
+            "alternating"
+          ],
+          "West notch and stripes"
+        ]
+      },
+      {
+        "id": "06B",
+        "label": "Movement",
+        "at": "L21",
+        "caption": "The reversed seal",
+        "views": [
+          {
+            "subject": "Stamp cradle",
+            "compose": "Include the missing tooth and the public counter edge.",
+            "id": "06B1",
+            "grants": [
+              "06B.observation",
+              "06B.link"
+            ],
+            "region": "L21",
+            "arrival": "Begin at the writing shelf. Compare a clean impression with the one in the glass."
+          },
+          {
+            "subject": "Envelope slot",
+            "compose": "Keep all three slot profiles and the triangular filing mark visible.",
+            "id": "06B2",
+            "grants": [
+              "06B.observation",
+              "06B.link"
+            ],
+            "region": "L21",
+            "arrival": "Begin in the vestibule. Look back through the side pane at the seal."
+          }
+        ],
+        "times": [
+          "19:05",
+          "19:20",
+          "19:35"
+        ],
+        "answer": "19:35",
+        "file": "The public index has a square at 19:05, a triangle with a right notch at 19:20, and a triangle with a left notch at 19:35. A genuine seal leaves the break on the left on paper.",
+        "proof": "The stamp itself has the broken tooth on its right. Li’s protected copy was filed with the genuine triangular seal.",
+        "explanation": "The stamp’s right becomes the impression’s left. Match the triangular, left-notched entry at 19:35.",
+        "reject": "The square is a public copy. The right-notched triangle is a copied image of the tool.",
+        "scene": "The examiner writes “north booth” on a tab and seals the privacy mask separately. Du sends Li a photograph of the tool as proof of a new exchange on the bridge.",
+        "action": "Turn the tab over. Overlay the two impressions. Find the true meeting signal on the launch card attached to the sealed envelope.",
+        "learn": "The original handoff begins when an outbound launch passes the two-stripe tide level. Li will accept a correction only from the stamped receipt.",
+        "sound": "The genuine stamp lands with a double knock, also marked by two indentations.",
+        "hint": "An impression reverses the stamp face.",
+        "dayOffset": 0,
+        "test": [
+          "stamp",
+          {
+            "19:05": [
+              "square",
+              "left"
+            ],
+            "19:20": [
+              "triangle",
+              "right"
+            ],
+            "19:35": [
+              "triangle",
+              "left"
+            ]
+          },
+          [
+            "triangle",
+            "right"
+          ],
+          "Tool to paper"
+        ]
+      },
+      {
+        "id": "06C",
+        "label": "Intervention",
+        "at": "L12",
+        "caption": "Two silver bars",
+        "views": [
+          {
+            "subject": "Tide staff",
+            "compose": "Fill one truss diamond with the staff and the outbound arrow sign.",
+            "id": "06C1",
+            "grants": [
+              "06C.observation",
+              "06C.link"
+            ],
+            "region": "L12",
+            "arrival": "Enter near the north ramp. Hold the rail as the launch clears the mark."
+          },
+          {
+            "subject": "Inspection lamp",
+            "compose": "Frame the two white bands reflected in its polished collar.",
+            "id": "06C2",
+            "grants": [
+              "06C.observation",
+              "06C.link"
+            ],
+            "region": "L12",
+            "arrival": "Enter at the booth. Stand on the upstream side to confirm direction directly."
+          }
+        ],
+        "times": [
+          "21:14",
+          "21:26",
+          "21:38"
+        ],
+        "answer": "21:26",
+        "file": "Port log on this date only. At 21:14 two bands were visible, inbound. At 21:26 two bands, outbound. At 21:38 three bands, outbound. Li reached the blind brace at 21:31.",
+        "proof": "The genuine note requires both the outbound arrow and exactly two visible bands. The port log is available on paper regardless of graphics settings.",
+        "explanation": "21:26 is the sole joint match and precedes the attack by five minutes.",
+        "reject": "21:14 has the wrong direction. 21:38 has the wrong level and comes after the attack.",
+        "scene": "The first railing bay hides the examiner from Li. Du waits beyond the second brace. The booth glass briefly reflects the matching tab in Li’s hand.",
+        "action": "Walk upstream and choose which item to present on the public display ledge. Check the masking preview before the decision.",
+        "learn": "Li can recognize the examiner if she sees the right impression. She can remain with a witness without publishing the unmasked frame.",
+        "sound": "Two steady short reflections and a moving bow. The port ledger supplies text, shape and direction.",
+        "hint": "Apply the launch direction and band count together.",
+        "dayOffset": 0,
+        "test": [
+          "match",
+          {
+            "21:14": [
+              2,
+              "in"
+            ],
+            "21:26": [
+              2,
+              "out"
+            ],
+            "21:38": [
+              3,
+              "out"
+            ]
+          },
+          [
+            2,
+            "out"
+          ],
+          "Water level and direction"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "line": "Show only the stamped receipt and masked proof at the staffed booth.",
+        "rank": "saved",
+        "reason": "Li recognizes the real examiner, stays in public, and hands over the sealed film with the neighbor protected. Du never gets her alone."
+      },
+      {
+        "line": "Put the unmasked contact sheet on the public notice screen.",
+        "rank": "partial",
+        "reason": "A crowd stops the assault and the evidence survives, but the neighbor is exposed."
+      },
+      {
+        "line": "Display the photograph of Du’s stamp and continue over the bridge.",
+        "rank": "unchanged",
+        "reason": "The false meeting still draws Li past the blind brace."
+      }
+    ],
+    "outcomes": {
+      "saved": "Li walks back to the booth with the sealed roll. The inspection reopens on masked evidence.",
+      "partial": "A crowd blocks the approach. A lit upstairs window goes dark as the neighbor draws a curtain.",
+      "unchanged": "Li’s contact sheet is the only surviving evidence. Her brother leaves the envelope unopened."
+    },
+    "payoff": "Run the original approach in the opposite direction. Li opens her umbrella over the examiner’s bundle. Cut to two droplets landing on the outside of a frame at Yuguang. The player may leave the gallery slot empty.",
+    "extra": "Read the same water at Basin Steps, where a child’s chalk line has washed away. A non-case portrait can be saved without a face.",
+    "hidden": "Lu Guang keeps his thumb over a stranger in the last print while he waits for the player’s masking choice. The gesture makes the point without a closing speech."
+  }
+]

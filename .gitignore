@@ -1,0 +1,22 @@
+# Optional local studies — not cleared for redistribution, never commit
+references/
+
+# Source model dumps — the game ships the optimized builds in assets/runtime/
+assets/models/
+
+# Generated output (screenshots/checks from the browser test, PDFs)
+output/
+
+# Dependencies and tooling
+node_modules/
+.playwright/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editor noise
+.DS_Store
+*.swp
+.idea/
+.vscode/

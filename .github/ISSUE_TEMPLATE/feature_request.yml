@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an improvement or new content for Egret Ward.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas that fit existing systems (camera/mechanics, district life, cases)
+        work best. Please check existing issues/discussions first so we do not
+        duplicate requests.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What are you trying to do that Timedivers does not support well today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change you imagine, in player-facing terms.
+      placeholder: As a player, I would like to …
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways to solve the same problem, and why you prefer your proposal.
+    validations:
+      required: false
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Scope & trade-offs
+      description: Does this touch saves, case data, performance, or asset licensing? New art/assets can only ship with redistribution-friendly licenses registered in CREDITS.md — see CONTRIBUTING.md.
+    validations:
+      required: false

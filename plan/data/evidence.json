@@ -1,0 +1,1307 @@
+{
+  "01A": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -43.18,
+          2.159,
+          0.17
+        ],
+        "stand": [
+          -42.29,
+          2.386
+        ]
+      },
+      {
+        "target": [
+          -41.69,
+          1.31,
+          0.185
+        ],
+        "stand": [
+          -41.92,
+          1.613
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -40.62,
+          1.43,
+          0.151
+        ],
+        "stand": [
+          -40.181,
+          1.571
+        ],
+        "name": "Rattling lid",
+        "speaker": "Qin",
+        "text": "Hear that? I could wallpaper the kitchen with all these little red vouchers. The lid got bent when I dropped it at the gate."
+      },
+      {
+        "target": [
+          -42.445,
+          1.36,
+          0.016
+        ],
+        "stand": [
+          -42.759,
+          1.676
+        ],
+        "name": "Untouched supper",
+        "speaker": "Mei",
+        "text": "She’s taken the dented one. Good. The other holds enough coins to keep a hundred people fed. Did she leave her slip?"
+      },
+      {
+        "target": [
+          -40.112,
+          1.4,
+          0.146
+        ],
+        "stand": [
+          -40.77,
+          1.482
+        ],
+        "name": "Carbon copy",
+        "speaker": "Lu Guang",
+        "text": "Folded under the smooth tin. Rider 47, meal exchange. The smudge at the edge is a fish, just like the one on the other lid."
+      }
+    ]
+  },
+  "01B": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -103.205,
+          0.408,
+          -0.831
+        ],
+        "stand": [
+          -103.064,
+          1.046
+        ]
+      },
+      {
+        "target": [
+          -109.064,
+          1.271,
+          -1.48
+        ],
+        "stand": [
+          -108.791,
+          1.041
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -108.71,
+          0.467,
+          -0.803
+        ],
+        "stand": [
+          -108.684,
+          0.761
+        ],
+        "name": "Dispatch queue",
+        "speaker": "Lin · dispatcher",
+        "text": "Forty-seven is your girl. She asked for the unsigned meals to be counted first. The volunteer took every voucher."
+      },
+      {
+        "target": [
+          -103.428,
+          0.908,
+          -1.77
+        ],
+        "stand": [
+          -104.011,
+          0.154
+        ],
+        "name": "Discarded badge",
+        "speaker": "Qin",
+        "text": "That man in the green coat? I watched him turn the badge around. You can still see the red line across the back."
+      },
+      {
+        "target": [
+          -109.511,
+          1.479,
+          -1.549
+        ],
+        "stand": [
+          -109.329,
+          0.545
+        ],
+        "name": "Roster stamp",
+        "speaker": "Lu Guang",
+        "text": "PENG · EXPIRED 18:00. The next collection line requires a current collector and the cook together. Salt Arcade, 18:50."
+      }
+    ]
+  },
+  "01C": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -22.247,
+          1.777,
+          12.171
+        ],
+        "stand": [
+          -24.116,
+          10.032
+        ]
+      },
+      {
+        "target": [
+          -21.42,
+          2.437,
+          13.012
+        ],
+        "stand": [
+          -20.367,
+          10.271
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -20.109,
+          0.738,
+          17.356
+        ],
+        "stand": [
+          -20.276,
+          15.453
+        ],
+        "name": "Unsigned register",
+        "speaker": "Mei",
+        "text": "He says he can save me a trip. I’ve got six tables waiting and the shade’s coming down."
+      },
+      {
+        "target": [
+          -21.018,
+          0.631,
+          13.733
+        ],
+        "stand": [
+          -20.843,
+          15.107
+        ],
+        "name": "Between the wheels",
+        "speaker": "Lu Guang",
+        "text": "The repaired pier cuts the clip in half. Peng is standing in the missing half. The registered collector is still at the shutter."
+      },
+      {
+        "target": [
+          -20.342,
+          1.482,
+          18.201
+        ],
+        "stand": [
+          -20.172,
+          16.314
+        ],
+        "name": "Call switch",
+        "speaker": "Current collector",
+        "text": "If I hear my number I have to come out and sign. Don’t hand over a thing until you can see my badge."
+      }
+    ]
+  },
+  "02A": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          44.369,
+          1.257,
+          -1.378
+        ],
+        "stand": [
+          45.823,
+          -1.05
+        ]
+      },
+      {
+        "target": [
+          45.653,
+          1.298,
+          -2.452
+        ],
+        "stand": [
+          46.018,
+          -1.104
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          44.362,
+          1.183,
+          -1.212
+        ],
+        "stand": [
+          45.611,
+          -1.377
+        ],
+        "name": "Folded margin",
+        "speaker": "Jie · clerk",
+        "text": "He wanted the title off the copy. He said a crease was jamming my machine. See where that tiny roof ends?"
+      },
+      {
+        "target": [
+          45.651,
+          1.218,
+          -2.49
+        ],
+        "stand": [
+          45.769,
+          -1.453
+        ],
+        "name": "Receipt corner",
+        "speaker": "Ying",
+        "text": "Dad drew a little house after his name. He never learned to write our new street number."
+      },
+      {
+        "target": [
+          46.417,
+          1.532,
+          -2.521
+        ],
+        "stand": [
+          46.642,
+          -1.186
+        ],
+        "name": "Uncropped corner",
+        "speaker": "Lu Guang",
+        "text": "A corner of a painted basketball survived the crop. Wei’s reflection has the court timer on his phone."
+      }
+    ]
+  },
+  "02B": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          95.06,
+          6.223,
+          -102.015
+        ],
+        "stand": [
+          95.667,
+          -98.763
+        ]
+      },
+      {
+        "target": [
+          103.71,
+          5.246,
+          -101.805
+        ],
+        "stand": [
+          103.64,
+          -99.934
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          103.335,
+          4.995,
+          -101.823
+        ],
+        "stand": [
+          103.348,
+          -100.475
+        ],
+        "name": "Donor list",
+        "speaker": "Coach Ji",
+        "text": "Last autumn we had a broken backboard. Sun went door to door until we could replace it. He was first on this list."
+      },
+      {
+        "target": [
+          95.059,
+          6.227,
+          -102.071
+        ],
+        "stand": [
+          96.023,
+          -99.979
+        ],
+        "name": "Stopped clock",
+        "speaker": "Scorekeeper",
+        "text": "Three minutes for the loose rim. The practice clock stopped. My watch didn’t."
+      },
+      {
+        "target": [
+          104.376,
+          5.072,
+          -101.844
+        ],
+        "stand": [
+          104.615,
+          -100.325
+        ],
+        "name": "Orange peg",
+        "speaker": "Caretaker Shen",
+        "text": "Wei borrowed the clip from the cabinet. He signed for the laundry roof tonight. Something about a clear background."
+      }
+    ]
+  },
+  "02C": {
+    "level": "Roof",
+    "lift": [
+      143,
+      -111.66
+    ],
+    "views": [
+      {
+        "target": [
+          147.394,
+          24.336,
+          -109.685
+        ],
+        "stand": [
+          147.661,
+          -107.739
+        ]
+      },
+      {
+        "target": [
+          150.582,
+          25.633,
+          -116.771
+        ],
+        "stand": [
+          149.012,
+          -113.892
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          146.724,
+          24.311,
+          -109.59
+        ],
+        "stand": [
+          145.855,
+          -108.082
+        ],
+        "name": "Page one",
+        "speaker": "Mrs Sun",
+        "text": "The repair request is page one of two. We all came up to watch them scan it. I could have sworn both corners were clipped."
+      },
+      {
+        "target": [
+          137.424,
+          25.68,
+          -108.118
+        ],
+        "stand": [
+          138.662,
+          -106.562
+        ],
+        "name": "Clothesline",
+        "speaker": "Ying",
+        "text": "That white sheet keeps buckling into the camera. If I hold it here, everyone by the door can see the table."
+      },
+      {
+        "target": [
+          147.367,
+          24.325,
+          -109.591
+        ],
+        "stand": [
+          147.91,
+          -108.053
+        ],
+        "name": "Page two",
+        "speaker": "Lu Guang",
+        "text": "Two loose pages, one peg. The false sheet has no page number. Keep both numbered sheets in sight of the residents."
+      }
+    ]
+  },
+  "03A": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -170.42,
+          1.459,
+          -101.802
+        ],
+        "stand": [
+          -169.82,
+          -99.092
+        ]
+      },
+      {
+        "target": [
+          -159.963,
+          1.654,
+          -99.301
+        ],
+        "stand": [
+          -160.114,
+          -97.657
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -169.031,
+          2.421,
+          -101.739
+        ],
+        "stand": [
+          -168.551,
+          -99.854
+        ],
+        "name": "First white light",
+        "speaker": "Keeper Wu",
+        "text": "The bell’s three minutes away. I test the lamp first, or somebody down at the pier will miss the morning crossing."
+      },
+      {
+        "target": [
+          -159.956,
+          1.67,
+          -99.321
+        ],
+        "stand": [
+          -159.991,
+          -97.966
+        ],
+        "name": "Cart mirror",
+        "speaker": "Bao",
+        "text": "A man in a dark coat just gave the cook a ticket. Look at his fingers. Those striped gloves are ours."
+      },
+      {
+        "target": [
+          -159.94,
+          1.009,
+          -99.011
+        ],
+        "stand": [
+          -159.397,
+          -97.736
+        ],
+        "name": "Notched pass",
+        "speaker": "Cook Wen",
+        "text": "Two tickets for the first boat. He asked me to hold one while he checked the shed. I thought he was right behind me."
+      }
+    ]
+  },
+  "03B": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -227.075,
+          0.404,
+          -108.446
+        ],
+        "stand": [
+          -226.233,
+          -105.816
+        ]
+      },
+      {
+        "target": [
+          -225.105,
+          -1.12,
+          -108.041
+        ],
+        "stand": [
+          -224.391,
+          -106.035
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -225.084,
+          -1.133,
+          -108.052
+        ],
+        "stand": [
+          -225.644,
+          -106.763
+        ],
+        "name": "Retained ticket",
+        "speaker": "Nan",
+        "text": "The cook slid both passes in together. I was watching the light on the gate. If it turned green I let them through."
+      },
+      {
+        "target": [
+          -227.074,
+          0.408,
+          -108.444
+        ],
+        "stand": [
+          -226.309,
+          -106.449
+        ],
+        "name": "Single shadow",
+        "speaker": "Lu Guang",
+        "text": "Only one person crosses the painted line. In the glass, the striped gloves move back toward the quay."
+      },
+      {
+        "target": [
+          -223.037,
+          1.783,
+          -108.326
+        ],
+        "stand": [
+          -223.864,
+          -106.999
+        ],
+        "name": "Watch board",
+        "speaker": "Deck hand",
+        "text": "There are six tags on the check board. We name a second counter two minutes before the shed is signed off."
+      }
+    ]
+  },
+  "03C": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -214.927,
+          -1.337,
+          42.651
+        ],
+        "stand": [
+          -215.623,
+          44.063
+        ]
+      },
+      {
+        "target": [
+          -208.648,
+          -2.299,
+          42.94
+        ],
+        "stand": [
+          -209.295,
+          44.321
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -208.65,
+          -2.24,
+          42.936
+        ],
+        "stand": [
+          -209.198,
+          44.032
+        ],
+        "name": "Seaboot",
+        "speaker": "Nan",
+        "text": "That’s Bao’s. He swaps into his old slippers at the mending bench. If the boot’s still here, so is he."
+      },
+      {
+        "target": [
+          -211.307,
+          -0.896,
+          39.235
+        ],
+        "stand": [
+          -211.992,
+          40.963
+        ],
+        "name": "Warp threads",
+        "speaker": "Bao",
+        "text": "Six names and six sets of unpaid hours. I need to get this ring of tags to the hearing. Tell Nan I’ve got hers too."
+      },
+      {
+        "target": [
+          -214.804,
+          -1.301,
+          42.666
+        ],
+        "stand": [
+          -214.053,
+          44.179
+        ],
+        "name": "Second check tab",
+        "speaker": "Lu Guang",
+        "text": "Zeng is reaching for the second tab himself. Put an independent counter at the door while there’s still time."
+      }
+    ]
+  },
+  "04A": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -118.592,
+          -1.91,
+          143.211
+        ],
+        "stand": [
+          -118.024,
+          141.563
+        ]
+      },
+      {
+        "target": [
+          -113.318,
+          -1.62,
+          143.031
+        ],
+        "stand": [
+          -112.756,
+          141.563
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -118.728,
+          -1.882,
+          143.126
+        ],
+        "stand": [
+          -119.289,
+          141.758
+        ],
+        "name": "Two perforations",
+        "speaker": "Yun",
+        "text": "The duplicate has one punch. The original has two. A label can peel off, so I cut the leader where I could feel it in the dark."
+      },
+      {
+        "target": [
+          -113.266,
+          -1.613,
+          143.051
+        ],
+        "stand": [
+          -113.872,
+          141.728
+        ],
+        "name": "Leader punch",
+        "speaker": "Jun",
+        "text": "She’s behind the camera in the last shot. That isn’t how Father used to tell it. He always said he set up that pan."
+      },
+      {
+        "target": [
+          -112.655,
+          -1.741,
+          143.817
+        ],
+        "stand": [
+          -111.418,
+          142.107
+        ],
+        "name": "Pickup docket",
+        "speaker": "Courier",
+        "text": "I carry both cans by their bases. Ask the lady who took tea order 38. She watched us the whole time."
+      }
+    ]
+  },
+  "04B": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          41.826,
+          -0.993,
+          137.737
+        ],
+        "stand": [
+          42.461,
+          135.378
+        ]
+      },
+      {
+        "target": [
+          39.623,
+          -1.695,
+          137.337
+        ],
+        "stand": [
+          39.47,
+          136.021
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          39.622,
+          -1.71,
+          137.357
+        ],
+        "stand": [
+          39.866,
+          135.726
+        ],
+        "name": "Sleeve impression",
+        "speaker": "Jun",
+        "text": "My father’s name is the last thing on the building that’s still his. Everybody else gets to go home after the show."
+      },
+      {
+        "target": [
+          41.825,
+          -1.044,
+          137.713
+        ],
+        "stand": [
+          41.236,
+          135.732
+        ],
+        "name": "Mirrored seam",
+        "speaker": "Reed · owner",
+        "text": "The lids moved while I was filling the cups. He put the white one where the blue one had been. My window caught it."
+      },
+      {
+        "target": [
+          40.513,
+          -1.731,
+          137.392
+        ],
+        "stand": [
+          40.978,
+          135.972
+        ],
+        "name": "Crescent stain",
+        "speaker": "Lu Guang",
+        "text": "The wet crescent stayed on the double-punched base. That reel is now under a white scrap lid. It goes to the booth during the harbor pan."
+      }
+    ]
+  },
+  "04C": {
+    "level": "Projection booth",
+    "lift": [
+      -32.5,
+      143.274
+    ],
+    "views": [
+      {
+        "target": [
+          -24,
+          3.699,
+          147.672
+        ],
+        "stand": [
+          -23.532,
+          144.857
+        ]
+      },
+      {
+        "target": [
+          -27.491,
+          2.481,
+          145.729
+        ],
+        "stand": [
+          -27.412,
+          144.436
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -27.501,
+          2.661,
+          146.251
+        ],
+        "stand": [
+          -26.751,
+          144.754
+        ],
+        "name": "Scrap trolley",
+        "speaker": "Jun",
+        "text": "If this one goes through the press, nobody will see that last shot. Nothing has to change."
+      },
+      {
+        "target": [
+          -25.304,
+          2.883,
+          146.388
+        ],
+        "stand": [
+          -25.604,
+          144.975
+        ],
+        "name": "White lid",
+        "speaker": "Yun",
+        "text": "Two holes under the white lid. That is my wife’s splice. There was a place on the record for both their names."
+      },
+      {
+        "target": [
+          -24.165,
+          3.175,
+          146.66
+        ],
+        "stand": [
+          -23.576,
+          144.831
+        ],
+        "name": "Projection register",
+        "speaker": "Lu Guang",
+        "text": "A logged mismatch holds both bases. A missing reel on its own will be treated as a routine disposal."
+      }
+    ]
+  },
+  "05A": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          241.447,
+          5.476,
+          -103.741
+        ],
+        "stand": [
+          241.318,
+          -101.414
+        ]
+      },
+      {
+        "target": [
+          238.032,
+          4.774,
+          -107.938
+        ],
+        "stand": [
+          237.623,
+          -106.314
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          241.452,
+          4.789,
+          -103.681
+        ],
+        "stand": [
+          240.745,
+          -102.358
+        ],
+        "name": "Two parallel bars",
+        "speaker": "Bo",
+        "text": "B is the exit for the bun shop. I called Dad from here and promised I’d get them home hot."
+      },
+      {
+        "target": [
+          238.036,
+          4.753,
+          -107.916
+        ],
+        "stand": [
+          237.829,
+          -106.118
+        ],
+        "name": "Gate reader",
+        "speaker": "Lu Guang",
+        "text": "The exit record has the same two bars as Bo’s ticket. No van key on the ring in his hand."
+      },
+      {
+        "target": [
+          237.653,
+          7.131,
+          -105.069
+        ],
+        "stand": [
+          237.137,
+          -103.184
+        ],
+        "name": "Vehicle directory",
+        "speaker": "Bo",
+        "text": "I returned the key with the split orange stripe before the train. The spare is different. Look at the first sign-out after midnight."
+      }
+    ]
+  },
+  "05B": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          198.831,
+          0.956,
+          0.969
+        ],
+        "stand": [
+          198.516,
+          2.792
+        ]
+      },
+      {
+        "target": [
+          203.17,
+          1.737,
+          -2.401
+        ],
+        "stand": [
+          202.053,
+          -0.484
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          198.801,
+          0.931,
+          0.961
+        ],
+        "stand": [
+          199.108,
+          2.502
+        ],
+        "name": "Locker R2",
+        "speaker": "Liao",
+        "text": "The first slot after midnight was mine. There’s room for one more run if I take the short way."
+      },
+      {
+        "target": [
+          203.144,
+          1.672,
+          -2.416
+        ],
+        "stand": [
+          203.89,
+          -0.474
+        ],
+        "name": "Charging log",
+        "speaker": "Lu Guang",
+        "text": "Both vans say RD 17. Only the primary has a break in the stripe and a charging session that runs through the collision."
+      },
+      {
+        "target": [
+          212.461,
+          1.121,
+          -10.416
+        ],
+        "stand": [
+          211.807,
+          -8.678
+        ],
+        "name": "Unbroken stripe",
+        "speaker": "Dispatch",
+        "text": "The spare is waiting for route release. A double pulse asks the marshal. A steady light means the message is final."
+      }
+    ]
+  },
+  "05C": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          222.441,
+          0.188,
+          41.181
+        ],
+        "stand": [
+          221.775,
+          43.213
+        ]
+      },
+      {
+        "target": [
+          227.467,
+          1.022,
+          41.776
+        ],
+        "stand": [
+          227.796,
+          43.889
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          222.603,
+          0.09,
+          41.028
+        ],
+        "stand": [
+          222.931,
+          42.99
+        ],
+        "name": "Gate hinge",
+        "speaker": "Hu",
+        "text": "I can paint over the old arrow. No one gets to turn this platform into a shortcut. The volunteers are still setting up."
+      },
+      {
+        "target": [
+          227.35,
+          0.345,
+          41.802
+        ],
+        "stand": [
+          226.651,
+          43.645
+        ],
+        "name": "Reversible arrow",
+        "speaker": "Marshal Xu",
+        "text": "The spur misses the crowds. It also misses the log desk. Only the street bay has someone to check who’s driving."
+      },
+      {
+        "target": [
+          228.868,
+          0.814,
+          41.343
+        ],
+        "stand": [
+          228.862,
+          42.882
+        ],
+        "name": "Call point",
+        "speaker": "Lu Guang",
+        "text": "You get one routing request. The light will stay double until you confirm it."
+      }
+    ]
+  },
+  "06A": {
+    "level": "Floor 12",
+    "lift": [
+      -106,
+      -116.04
+    ],
+    "views": [
+      {
+        "target": [
+          -106.088,
+          46.563,
+          -102.736
+        ],
+        "stand": [
+          -106.89,
+          -105.713
+        ]
+      },
+      {
+        "target": [
+          -110.972,
+          47.659,
+          -102.693
+        ],
+        "stand": [
+          -110.261,
+          -105.86
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -110.867,
+          47.663,
+          -102.645
+        ],
+        "stand": [
+          -110.326,
+          -104.949
+        ],
+        "name": "Window return",
+        "speaker": "Li",
+        "text": "The witness let me use her window. Her face came back in the glass. I cut this mask so the flood stripes could still be seen."
+      },
+      {
+        "target": [
+          -105.37,
+          45.655,
+          -104.451
+        ],
+        "stand": [
+          -105.146,
+          -106.213
+        ],
+        "name": "Paper mask",
+        "speaker": "Lu Guang",
+        "text": "Cover the face, leave the numbered bands. The west notch is real. The eastern one is in the reflection."
+      },
+      {
+        "target": [
+          -104.469,
+          45.704,
+          -104.313
+        ],
+        "stand": [
+          -103.156,
+          -105.812
+        ],
+        "name": "File tab",
+        "speaker": "Li",
+        "text": "A second print went to the triangular file yesterday. If anything happens, that is the copy I want my brother to use."
+      }
+    ]
+  },
+  "06B": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -30.599,
+          5.012,
+          -107.415
+        ],
+        "stand": [
+          -31.049,
+          -105.568
+        ]
+      },
+      {
+        "target": [
+          -28.148,
+          5.124,
+          -107.529
+        ],
+        "stand": [
+          -27.601,
+          -105.77
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -30.588,
+          5.053,
+          -107.427
+        ],
+        "stand": [
+          -31.033,
+          -105.877
+        ],
+        "name": "Broken tooth",
+        "speaker": "Clerk Yang",
+        "text": "The missing tooth is on the right when you look at the stamp. Turn it over. That gap comes out on the left."
+      },
+      {
+        "target": [
+          -30.101,
+          4.776,
+          -107.411
+        ],
+        "stand": [
+          -29.676,
+          -105.652
+        ],
+        "name": "Receipt copy",
+        "speaker": "Lu Guang",
+        "text": "Du sent a picture of the tool, so his notch is on the wrong side. The receipt carries the real impression."
+      },
+      {
+        "target": [
+          -28.153,
+          5.139,
+          -107.542
+        ],
+        "stand": [
+          -28.724,
+          -105.806
+        ],
+        "name": "Sealed envelope",
+        "speaker": "Examiner",
+        "text": "Meet me at the north booth. Two bands visible with a launch going out. Bring the masked copy. The sealed original stays here."
+      }
+    ]
+  },
+  "06C": {
+    "level": "Street",
+    "lift": null,
+    "views": [
+      {
+        "target": [
+          -166.732,
+          -1.068,
+          87.639
+        ],
+        "stand": [
+          -165.472,
+          89.678
+        ]
+      },
+      {
+        "target": [
+          -161.354,
+          -0.398,
+          92.461
+        ],
+        "stand": [
+          -162.339,
+          90.293
+        ]
+      }
+    ],
+    "clues": [
+      {
+        "target": [
+          -166.706,
+          -1.025,
+          87.604
+        ],
+        "stand": [
+          -165.632,
+          89.612
+        ],
+        "name": "Visible bands",
+        "speaker": "Li",
+        "text": "The launch is steaming out. There’s a man behind the brace waving me on. I can’t make out the seal on his phone."
+      },
+      {
+        "target": [
+          -161.335,
+          -0.501,
+          92.515
+        ],
+        "stand": [
+          -162.571,
+          90.887
+        ],
+        "name": "Lamp glass",
+        "speaker": "Lu Guang",
+        "text": "Look back through the glass. The examiner is at the lit booth with a left-notched receipt. The person ahead is Du."
+      },
+      {
+        "target": [
+          -166.73,
+          -0.87,
+          87.561
+        ],
+        "stand": [
+          -165.376,
+          88.702
+        ],
+        "name": "Public display ledge",
+        "speaker": "Examiner",
+        "text": "I only need to see the receipt and the gauge. Once you put an image on the public screen, every phone on the pier can copy it."
+      }
+    ]
+  }
+}

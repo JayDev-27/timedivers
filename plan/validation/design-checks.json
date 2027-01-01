@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "id": "01",
+      "planned_minutes": 20,
+      "capture_paths": 48,
+      "possible_time_triples": 27,
+      "valid_time_triples": 1,
+      "endings": {
+        "partial": 48,
+        "saved": 48,
+        "unchanged": 48
+      }
+    },
+    {
+      "id": "02",
+      "planned_minutes": 22,
+      "capture_paths": 48,
+      "possible_time_triples": 27,
+      "valid_time_triples": 1,
+      "endings": {
+        "unchanged": 48,
+        "partial": 48,
+        "saved": 48
+      }
+    },
+    {
+      "id": "03",
+      "planned_minutes": 23,
+      "capture_paths": 48,
+      "possible_time_triples": 27,
+      "valid_time_triples": 1,
+      "endings": {
+        "saved": 48,
+        "unchanged": 48,
+        "partial": 48
+      }
+    },
+    {
+      "id": "04",
+      "planned_minutes": 23,
+      "capture_paths": 48,
+      "possible_time_triples": 27,
+      "valid_time_triples": 1,
+      "endings": {
+        "unchanged": 48,
+        "saved": 48,
+        "partial": 48
+      }
+    },
+    {
+      "id": "05",
+      "planned_minutes": 24,
+      "capture_paths": 48,
+      "possible_time_triples": 27,
+      "valid_time_triples": 1,
+      "endings": {
+        "partial": 48,
+        "unchanged": 48,
+        "saved": 48
+      }
+    },
+    {
+      "id": "06",
+      "planned_minutes": 25,
+      "capture_paths": 48,
+      "possible_time_triples": 27,
+      "valid_time_triples": 1,
+      "endings": {
+        "saved": 48,
+        "partial": 48,
+        "unchanged": 48
+      }
+    }
+  ],
+  "map": {
+    "places": 22,
+    "junctions_and_doors": 104,
+    "links": 140,
+    "centerline_m": 6420.5,
+    "street_loops": 6
+  },
+  "character": {
+    "file": "anime_character__chen_xiaoshi.glb",
+    "bytes": 4137376,
+    "meshes": 3,
+    "vertices": 62758,
+    "triangles": 115088,
+    "skins": 0,
+    "animations": 0,
+    "morphs": 0,
+    "textures": [
+      [
+        4096,
+        4096
+      ],
+      [
+        4096,
+        4096
+      ],
+      [
+        4096,
+        4096
+      ]
+    ],
+    "extensions": [
+      "KHR_materials_unlit"
+    ],
+    "meta": {
+      "author": "Qiu_Ryzu (https://sketchfab.com/Qiu_Ryzu)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/anime-character-chen-xiaoshi-5b304e78039144f0b1c11555faf635be",
+      "title": "Anime Character / Chen XiaoShi"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "timedivers",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 tools/serve.py",
+    "test": "node tools/case-tests.mjs && python3 plan/tests/check_plan.py --verify-files",
+    "test:browser": "node tools/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,71 @@
+/* The studio furnishings are warm. The viewing surround stays neutral. */
+#album{--line:#c9e7f033;outline:none;background:radial-gradient(ellipse at 5% 0,#1d3a51b3,transparent 60%),#06131ef7;backdrop-filter:saturate(.63) blur(14px)}
+#album article{background:transparent;color:#fff7e7;width:min(92vw,132svh + 120px,1700px);max-height:94svh;border-radius:0;box-shadow:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a4c9c783 transparent}
+#album header,#album article>section{padding:clamp(9px,1.68vh,21px) 1px;gap:1em}
+#album h1,#album h2,#counter h2{font-family:var(--sans);letter-spacing:-.041em;font-weight:620;margin:.13em 0 .31em}
+#album h1{font-size:clamp(24px,4.36vmin,55px)}
+#album h2{font-size:clamp(18px,2.81vmin,39px)}
+#album :is(header,section) small,#counter small{font:700 clamp(10px,1.3vmin,15px)/1.42 var(--sans);color:var(--gold);letter-spacing:.135em}
+#album .metered{font:500 clamp(10px,1.39vmin,16px) var(--code);color:#c7d7dd}
+#album button,#album footer a,#counter button{
+ background:none;color:#fff1db;border:1px solid #cfdfdf4a;letter-spacing:.008em;font:610 clamp(12px,1.6vmin,21px) var(--sans);padding:.71em 1.19em;border-radius:2px;transition:background .18s,border-color .18s
+}
+#album button:is(:hover,:focus-visible),#counter button:is(:hover,:focus-visible),#album footer a:hover{background:#baecf21a;border-color:#bce0dd}
+#album .primary,#counter button:is(.primary,[data-close]){background:#f6e6c7;color:#112633;border-color:transparent}
+#album .primary:hover,#counter button:is(.primary,[data-close]):hover{background:#ffd396;color:#12232c}
+#album a{color:var(--ice);text-decoration:none}
+#album a:hover{text-decoration:underline}
+#album nav{padding:0;gap:clamp(15px,2.83vw,55px);border-color:var(--line)}
+#album nav button{color:#c7d7dc;border-width:0 0 2px;border-color:transparent;border-radius:0;min-height:34px;padding:.16em .2em .76em;gap:.7em}
+#album nav button[aria-pressed=true]{border-color:var(--gold);color:#ffd9ad}
+#album nav button small{font:500 .95em/1 var(--code);letter-spacing:0;color:#b0dad7}
+#album figure.negative{position:relative;height:clamp(229px,54svh,965px);display:block;background-color:#030b12;border-bottom:1px solid var(--line);padding:0}
+#album .carrier{position:absolute;inset:0;cursor:zoom-in;touch-action:none;overflow:hidden;user-select:none}
+#album .carrier img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+#album .magnified .carrier{cursor:grab}
+#album .magnified .carrier:active{cursor:grabbing}
+#album .arrows{inset:auto 1.7%;top:50%;transform:translateY(-50%)}
+#album .arrows button{display:grid;place-items:center;border-radius:50%;background:#0a1d2fd6;backdrop-filter:blur(9px);font:400 29px/1 Georgia;padding:0 0 .14em;border-color:#ffe5bb61}
+#album .arrows button:hover{background:#31445e}
+#album button.enlarge{position:absolute;bottom:4%;right:1.7%;font-size:clamp(11px,1.22vmin,16px);backdrop-filter:blur(12px);background:#0a2135c9;border-color:#e4f4fb51}
+#album button.enlarge:hover{color:var(--ice);border-color:var(--ice)}
+#album .postcard figure{background:#05141d8a;border-block:1px solid var(--line)}
+#album .postcard input{color:var(--milk);border-color:#b7d3db6e}
+#album .postcard input::placeholder{color:#a9bdc2}
+#album .postcard input:focus{border-color:var(--gold)}
+#counter{background:linear-gradient(90deg,transparent 41%,#091a2a79 71%,#060f1bcb)}
+#counter>section{background:linear-gradient(130deg,#0d2431e6,#0b1c2aef);color:var(--milk);backdrop-filter:blur(18px);border:1px solid #bddeea36;border-top:2px solid #ebb57b;border-radius:2px;box-shadow:0 21px 74px #020c164d;width:clamp(302px,33vw,491px);max-width:99%}
+#counter p{font:530 clamp(14px,1.9vmin,25px)/1.53 var(--sans)}
+#counter .note{font:480 clamp(13px,1.56vmin,18px)/1.5 var(--sans);color:#c9d9df}
+#counter h2{margin-block:.39em .66em}
+#counter footer{border-color:#c5e3ed40}
+#counter button span{color:#a9dbd3;font:600 .91em/1.2 var(--sans)}
+@media(max-width:780px){
+ #album article{width:94vw}
+ #album nav button{padding-inline:0}
+ #album figure.negative{height:clamp(209px,45vh,72vw)}
+ #album article>section{gap:.754em;flex-wrap:wrap}
+ #album footer{flex-wrap:wrap}
+ #album button,#album footer a{padding:.6em .92em}
+ #album .arrows button{width:37px;height:37px}
+ #album .metered{font-size:11px}
+}
+@media(max-width:475px){
+ #album h1{font-size:21px;margin-right:.64em}
+ #album nav{justify-content:space-between;gap:8px}
+ #album nav button{gap:.46em}
+ #album button,#album footer a{font-size:12px}
+ #album .arrows button{width:33px;height:33px;font-size:24px}
+ #album button.enlarge{bottom:1.1%;right:1.1%}
+ #counter{align-items:end;padding:13px}
+ #counter>section{width:100%;max-height:57svh;padding:15px}
+}
+@media(max-height:570px){
+ #album header,#album article>section{padding-block:6px}
+ #album article:not(.postcard) h1{font-size:21px}
+ #album figure.negative{height:48svh;min-height:142px}
+ #album button,#album footer a{padding:.49em .69em}
+ #album header small{display:none}
+ #album h2{font-size:17px}
+}
+

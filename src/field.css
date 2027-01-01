@@ -1,0 +1,52 @@
+.monitoring :is(#hud,#goal,#needle,#navigator,#touch){display:none!important}
+#watch{position:fixed;inset:0;pointer-events:none;color:#e7fff9;text-shadow:0 1px 5px #000;font:600 clamp(12px,1.3vw,20px) 'SFMono-Regular',Consolas,monospace;letter-spacing:.07em;background:linear-gradient(#08151a6e,transparent 22% 60%,#0812188f),repeating-linear-gradient(#08171810 0 1px,transparent 1px 4px);box-shadow:inset 0 0 10vw #03232d90}
+#watch::before{content:'';position:absolute;inset:2.36vw;border:1px solid #e4fffa60}
+#watch header,#watch nav{position:absolute;display:flex;align-items:center;gap:.64em;top:4vw;left:4vw;right:4vw}
+#watch b{color:#89ffcd;margin-left:auto;font-weight:600}
+#watch b::before{display:inline-block;content:'';background:currentColor;width:.64em;height:.64em;border-radius:100%;margin-right:.6em;box-shadow:0 0 1em #93ffc3}
+#watch section{position:absolute;bottom:calc(4vw + 4em);left:4vw}
+#watch strong{display:block;font:600 clamp(25px,3vw,52px)/1.4 Georgia,serif}
+#watch time,#watch small{padding:.4em .51em;background:#11252eaf}
+#watch nav{top:auto;bottom:4vw;flex-wrap:wrap;gap:.39rem}
+#watch button{pointer-events:auto;background:#0b1e24da;color:#dff7ee;padding:.84em 1.08em;border-radius:2px;border:1px solid #c9ffff67;font:inherit;cursor:pointer}
+#watch button[data-cmd=save]{margin-left:auto}
+#watch button:hover,#watch button[aria-pressed=true]{background:#d7f7e7;color:#172e39}
+#watch aside{position:absolute;bottom:calc(4vw + 5em);right:4vw;font-size:.82em}
+#watch.snap::after{content:'';position:absolute;inset:0;animation:monitorPrint .33s}
+@keyframes monitorPrint{from{background:#d4fbe6}to{background:transparent}}
+@media(max-width:735px){#watch aside,#watch kbd{display:none}#watch button{padding:.65em .61em}#watch section{bottom:calc(4vw + 7em)}#watch header{font-size:.82em}}
+.lifting :is(#hud,#goal,#navigator,#needle,#touch){display:none!important}
+#winch{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#06171e76,transparent 24% 66%,#07141cd6);font:500 clamp(12px,1.24vw,18px)/1.35 system-ui,sans-serif;color:#fffaf1;text-shadow:0 1px 7px #001019}
+#winch header,#winch .hoistinfo,#winch .hoisthelp,#winch .hoiststick,#winch .hoistradar,#winch .telemetry{position:absolute}
+#winch header{top:4vh;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center}
+#winch small,#winch .loadcount span{letter-spacing:.15em;color:#ffe0a1;font-size:.8em;text-transform:uppercase}
+#winch h2{font:500 clamp(20px,2.57vw,40px) Georgia,serif;margin:.15em 0 0}
+#winch .loadcount{text-align:right;display:grid}
+#winch .loadcount b{font:500 2.13em/1.13 'SFMono-Regular',monospace}
+.hoistradar{height:clamp(130px,28vh,295px);aspect-ratio:4.82/11.678;right:3.68vw;top:33%;background-color:#0c252de0;border:1px solid #f6ede374;background-image:linear-gradient(#ffffff13 1px,transparent 1px),linear-gradient(90deg,#ffffff13 1px,transparent 1px);background-size:20% 9%;box-shadow:0 0 0 .36em #09151963;border-radius:3px}
+.hoistradar em{position:absolute;top:105%;width:150%;left:-25%;text-align:center;font:.673em monospace;letter-spacing:.074em}
+.hoistbase,.hoistdest,.hoistpoint{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffdb8d;width:27.4%;height:23.2%;background:#ffde9433}
+.hoistdest{border-color:#81ffda;background:#81ffda35}
+.hoistradar .fixed{opacity:.51}
+.hoistpoint{border-radius:50%;width:.541em;height:.541em;background:#fff;border-color:#fff;box-shadow:0 0 .6em #1119}
+#winch .telemetry{top:22%;left:3vw;display:grid;gap:.3em;font:500 .878em monospace;background:#0a2129a1;padding:.87em;border-radius:3px;min-width:10em}
+#winch .telemetry i{display:block;height:2px;background:#ffd085}
+.hoistcursor,.hoistgoal{position:absolute;transform:translate(-50%,-50%);width:2.32em;height:2.32em;border-radius:100%;border:2px solid #ffffffe0;filter:drop-shadow(0 1px 3px #0008)}
+.hoistcursor:before,.hoistcursor:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1.023em;height:2px;background:white}
+.hoistcursor:after{width:2px;height:1.023em}
+.hoistgoal{width:3.134em;height:3.134em;border:2px dashed #ffdc92}
+.aligned .hoistgoal{border:3px solid #7fffcf}
+#winch .hoistinfo{bottom:4.4vh;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#winch .hoistinfo p{font-size:1.08em}
+#winch nav{display:flex;gap:.58em;justify-content:center}
+#winch button{pointer-events:auto;touch-action:none;user-select:none;color:#fff;background:#112931d8;border:1px solid #edecea88;border-radius:.29em;font:500 .91em/1.65 system-ui;padding:.463em .937em;cursor:pointer}
+#winch button:disabled{opacity:.56}
+#winch button:hover,#winch button:active{background:#336265df}
+#winch kbd{opacity:.77;font:inherit}
+#winch.aligned button[data-key="Space"]{background:#8dfbd8;color:#122f2b}
+#winch .hoiststick{display:grid;grid-template-columns:repeat(3,2.593em);gap:3px;left:3vw;bottom:9vh}
+#winch .hoiststick button{padding:.434em .23em;line-height:1.52}
+#winch .hoiststick button:first-child{grid-column:2;grid-row:1}
+#winch .hoiststick button:not(:first-child){grid-row:2}
+#winch .hoisthelp{bottom:4.74vh;left:3vw;font-size:.834em}
+@media(max-width:680px){#winch .hoiststick{bottom:23%;font-size:1.211em}#winch .hoisthelp,#winch kbd{display:none}#winch .telemetry{top:17%;min-width:auto}#winch .hoistinfo p{font-size:.968em}}

@@ -1,0 +1,68 @@
+#finder{position:fixed;inset:0;pointer-events:none;z-index:3;--chrome:rgba(6,18,30,.71);color:#fff8df;text-shadow:0 1px 4px #030a17;letter-spacing:.031em;font:600 clamp(12px,1.61vmin,20px) var(--sans);background:linear-gradient(0deg,#02112580,transparent 19% 81%,#05122875);box-shadow:inset 0 0 11vmin #07132549}
+#finderFrame{position:absolute;inset:13.3% 7.5% 21%;border:1px solid #fff8d940}
+#finderFrame i{position:absolute;width:3.6vmin;height:3.6vmin;border:solid #fff8dbd4}
+#finderFrame i:first-child{left:-1px;top:-1px;border-width:2px 0 0 2px}
+#finderFrame i:nth-child(2){right:-1px;top:-1px;border-width:2px 2px 0 0}
+#finderFrame i:nth-child(3){left:-1px;bottom:-1px;border-width:0 0 2px 2px}
+#finderFrame i:last-child{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+#finderFrame:before,#finderFrame:after{content:'';position:absolute;opacity:.29}
+#finderFrame:before{inset:0 33.333%;border-inline:1px solid white}
+#finderFrame:after{inset:33.333% 0;border-block:1px solid white}
+.spotMark{width:5.6vmin;height:5.6vmin;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1.35px solid #fff9e7bd;box-shadow:0 1px 2px #0003,inset 0 0 2px #091a2a7d;border-radius:50%;color:white;transition:color .16s,border .16s}
+.spotMark:before{content:'';position:absolute;top:calc(50% - 1.45px);left:calc(50% - 1.45px);width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:0 1px 2px #07131f}
+.targeted .spotMark{border-color:#8bffe6;color:#97ffe8;box-shadow:0 0 8px #8ce7fe63,0 0 1px #000}
+.finderTop{position:absolute;top:4.46%;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
+.cameraTools,.cameraMode,#finder nav,#glassReadout,.dial{pointer-events:auto;display:flex;align-items:center;gap:.58em}
+#finder button{background:var(--chrome);border:1px solid #edf4ea59;border-radius:3px;padding:.66em .93em;font:620 1em/1.31 var(--sans);color:#fff2d9;transition:background .19s,color .19s;letter-spacing:.018em;backdrop-filter:blur(9px)}
+#finder button:is(:hover,:focus-visible){background:#163a48;color:white;border-color:var(--ice)}
+#finder kbd{font:600 .87em/1.25 var(--sans);border:1px solid #b2b2ab98;padding:.097em .32em;border-radius:2px;opacity:1}
+#finder nav,#glassReadout,#finder #lensInfo{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#finder nav{bottom:3.14%}
+#finder #shutter{background:#fff0d1;color:#112738;font-weight:720;padding-inline:1.45em}
+#finder #shutter:is(:hover,:focus-visible){background:#ffca96}
+#finder #shutter:disabled{color:#edeae6b3;background:#0f223592;cursor:default}
+#finder #lensInfo{padding:.58em 1.14em;max-width:46vw;text-align:center;overflow:hidden;text-overflow:ellipsis;background:#092233bc;border-radius:2px}
+#finder.targeted #lensInfo{color:#9affdd;background:#102d2ddc}
+#finder .cameraMode{font:600 1.12em/1 var(--code);letter-spacing:.07em;gap:.994em}
+#finder .cameraMode button{font:560 .966em/1 var(--code);padding:.46em .71em;color:#b2ffe5}
+#finder .cameraMode button[aria-pressed=true]{color:var(--gold)}
+#glassReadout{bottom:calc(4.8% + 2.856em);gap:1em;padding:.43em .61em;border-radius:3px;background:#03121eab;backdrop-filter:blur(10px)}
+#finder .dial{justify-content:space-between;gap:.13em;text-align:center}
+#finder .dial div{display:grid;min-width:5.14em;gap:.19em}
+.dial b{font:500 1em/1.1 var(--code)}
+.dial span{font:650 .742em/1.14 var(--sans);text-transform:uppercase;letter-spacing:.082em;color:#f9ddb3}
+#finder .dial button{background:none;border-color:transparent;backdrop-filter:none;padding:.27em .41em;font:500 1.23em/1.2 var(--code)}
+#finder .dial button:is(:hover,:focus-visible){color:#9efff1;border-color:#f0fbfa4f}
+#finder[data-grid="1"] #finderFrame:before,#finder[data-grid="1"] #finderFrame:after{display:none}
+#finder[data-grid="2"]{visibility:hidden}
+.shooting:has(#finder[data-grid="2"]) :is(#needle,#performance,#toast){visibility:hidden}
+#pulse.approach{background:#0b1922;animation:flash .279s ease-out}
+@media(max-height:628px){#finderFrame{inset:14% 7.5% 23%}#finder .cameraTools button{font-size:.94em}}
+@media(max-width:790px){
+ #finder .cameraTools kbd{display:none}
+ #finder .cameraTools button{padding-inline:.61em}
+ #finder #lensInfo{max-width:49vw}
+ #glassReadout{gap:.47em}
+}
+@media(max-width:620px){
+ #finder .cameraTools{gap:.36em}
+ #finder .cameraTools button{padding-inline:.68em}
+ #finder #lensInfo{top:calc(100% + 1em);max-width:88vw}
+ #finderFrame{inset:17% 5% 24%}
+ #glassReadout{display:grid;grid-template-columns:1fr 1fr;padding-inline:1.09em;gap:.481em 1.76em}
+ #finder nav{gap:4px}
+ #finder nav button,#finder nav #shutter{padding:.76em 1.01em}
+ #finder nav kbd{display:none}
+}
+@media(max-height:460px){
+ .finderTop{top:3%}
+ #finderFrame{inset:15% 7.5% 25%}
+ #glassReadout{gap:.74em}
+ #finder .dial div{gap:.03em}
+ #finder .dial span{display:none}
+ #finder nav button{padding:.47em .81em}
+ #finder .dial button{padding:.04em .21em}
+}
+@media(prefers-reduced-motion:reduce){#pulse.approach{animation:none}}
+body.reduced #pulse{animation:none}
+

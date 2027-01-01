@@ -1,0 +1,11 @@
+* text=auto
+
+# Binary assets: never normalize line endings inside media/models
+*.glb binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.svg text
+*.woff2 binary
+*.bin binary
