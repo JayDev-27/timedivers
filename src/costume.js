@@ -1,6 +1,6 @@
 import {pi,mix,sin,cos,pow,abs,max,fade,tint,clamp,part,sheet,inkMaterial,gauss,section} from './drawing.js'
 const white=0xf8f2eb,navy=0x353443,flax=0xe0e3dd,graphite=0x565f6d,russet=0x983f48,lead=0x544746
-export const measurements=ling=>ling?{eyes:1504,shoulder:1308,span:145,arm:242,forearm:229,waist:990,hip:866,skin:0xf1c1a8}:{eyes:1623,shoulder:1439,span:176,arm:272,forearm:251,waist:1015,hip:917,skin:0xeec4af}
+export const measurements=ling=>ling?{eyes:1504,shoulder:1308,span:145,arm:242,forearm:229,waist:990,hip:866,skin:0xf1c1a8}:{eyes:1615,shoulder:1439,span:176,arm:272,forearm:251,waist:1015,hip:917,skin:0xeec4af}
 export function dress(group,ling){
  const {shoulder,eyes,waist,skin}=measurements(ling),back=sheet(),line=sheet()
  const collar=ling?white:flax

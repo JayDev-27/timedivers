@@ -253,7 +253,7 @@ function switchRole(){
  redraw()
 }
 $('#switchKey').onclick=identity.onclick=switchRole
-if(params.has('lu'))chooseRole(true)
+chooseRole(params.has('lu'))
 roleHUD()
 guide=streetGuide(data,journal,toggle)
 if(params.has('to'))guide.pin(params.get('to'))

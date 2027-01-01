@@ -178,6 +178,6 @@ export function tailor(group,bones,skeleton,lu){
  group.add(mesh)
  const face=portrait(bones[3],false,!lu)
  face.skull.scale.setScalar(.001)
- face.skull.position.set(0,lu?.089:.131,.016)
+ face.skull.position.set(0,lu?.079:.131,.016)
  return face
 }

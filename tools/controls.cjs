@@ -8,6 +8,7 @@ require('./chrome.cjs')(async({p,assert,wait,key,hold,snap})=>{
   assert.equal(await p.evaluate(()=>!!document.pointerLockElement),state)
  }
  const role=async name=>p.waitForFunction(k=>game.role===k,name,{timeout:3500})
+ await role('cheng')
  await p.mouse.move(253,217)
  await p.mouse.down();await p.mouse.move(407,284,{steps:9});await p.mouse.up()
  await wait(180);await lock(false)
