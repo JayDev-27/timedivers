@@ -142,7 +142,7 @@ Then open **http://127.0.0.1:5173/** and pick **Start story** — or press `J` i
 
 The local server picks up optional recordings and art from `references/`. The three leads use synthetic voices for 314 original lines in this workspace. Other characters use captions. Play with `?portable&title` to check the game without the private library. The built-in rigs support both leads in first and third person. Local views of the district fill the frames, projector and album in the portable edition.
 
-The recording sheet comes from `node tools/voice-sheet.mjs output/dialogue.json`. The private master is `references/13_performances/dialogue.json`. Speech plays locally. There is no cloud key or microphone access in the game. Keep the recordings and source samples out of public builds.
+The recording sheet comes from `node tools/voice-sheet.mjs output/dialogue.json`. The private master is `references/13_performances/dialogue.json`. Speech plays locally. There is no cloud key or microphone access in the game. Run `node tools/release.mjs --full` from the complete workspace for the voiced Cloudflare build. This publishes the rendered dialogue, player model and selected in-game images. Keep source samples and credentials private. Omit `--full` for the portable build.
 
 <details>
 <summary><strong>Running the tests</strong></summary>
