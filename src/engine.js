@@ -22,6 +22,45 @@ Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:0.2,fa
 sun.shadow.mapSize.set(4096,4096);sun.shadow.normalBias=.014;sun.shadow.bias=-.00009;sun.shadow.radius=2
 scene.add(sun,skyLight,sun.target)
 export const v=(x,y,z)=>new T.Vector3(x,y,z), space=new T.TextureLoader(), mats={},texcache=new Map()
+// Reserve a loading-manager slot while queued and between attempts. Otherwise
+// a single failed download could prematurely finish the opening sequence.
+const pendingImages=[]
+let activeImages=0
+async function retryAsset(path,read){
+ const manager=T.DefaultLoadingManager
+ manager.itemStart(path)
+ try{
+  for(let attempt=0;;attempt++){
+   try{return await read(attempt?path+(path.includes('?')?'&':'?')+'retry='+attempt:path)}
+   catch(error){
+    if(attempt>=2||path.includes('references/'))throw error
+    await new Promise(resolve=>setTimeout(resolve,420*(attempt+1)+Math.random()*270))
+   }
+  }
+ }finally{manager.itemEnd(path)}
+}
+function nextImage(){
+ while(activeImages<10&&pendingImages.length){
+  const {path,resolve,reject}=pendingImages.shift()
+  activeImages++
+  function finish(){
+   activeImages--
+   nextImage()
+  }
+  const image=new Image()
+  image.onload=()=>{resolve(image);finish()}
+  image.onerror=()=>{reject(Error('Image unavailable '+path));finish()}
+  image.src=path
+ }
+}
+function streamedImage(path){
+ const map=new T.Texture()
+ retryAsset(path,url=>new Promise((resolve,reject)=>{
+  pendingImages.push({path:url,resolve,reject})
+  nextImage()
+ })).then(image=>{map.image=image;map.needsUpdate=true}).catch(error=>console.error(error))
+ return map
+}
 export function texture(path,color=true){
  if(texcache.has(path))return texcache.get(path)
  // references/ is optional and excluded from the public build: fall back to a
@@ -30,7 +69,7 @@ export function texture(path,color=true){
   const c=document.createElement('canvas');c.width=c.height=2
   const g=c.getContext('2d');g.fillStyle='#ded6be';g.fillRect(0,0,2,2)
   t.image=c;t.needsUpdate=true
- }):space.load(path)
+ }):streamedImage(path)
  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
  if(color)t.colorSpace=T.SRGBColorSpace
  texcache.set(path,t);return t
@@ -298,7 +337,7 @@ export function streamProps(p){
 const objective=new T.MeshPhysicalMaterial({color:0x24404b,clearcoat:.96,clearcoatRoughness:.095,metalness:.26,roughness:.116,iridescence:.91,iridescenceIOR:1.433})
 const opal=new T.MeshStandardMaterial({color:0xfff7d5,emissive:0xffb957,emissiveIntensity:.237,transparent:true,opacity:.332,depthWrite:false,roughness:.414})
 async function placeModel(id,x,y,z,h,ry=0){
- const asset=await (cache[id]??=gltf.loadAsync('./assets/runtime/'+id+'.glb'))
+ const asset=await (cache[id]??=retryAsset('./assets/runtime/'+id+'.glb',url=>gltf.loadAsync(url)))
  let o=asset.scene.clone();if(id==='exterior_aircon_unit'&&o.children.length===2)o.remove(o.children[x<0?0:1])
  o.rotation.y=ry;o.updateMatrixWorld()
  let bb=new T.Box3().setFromObject(o,true),dim=bb.getSize(v()),center=bb.getCenter(v()),k=h/dim.y
