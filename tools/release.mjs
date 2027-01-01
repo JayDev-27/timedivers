@@ -24,6 +24,15 @@ writeFileSync(join(site,'_headers'),`/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Cache-Control: public, max-age=0, must-revalidate
+/assets/runtime/*
+  Cache-Control: public, max-age=86400
+/assets/materials/*
+  Cache-Control: public, max-age=86400
+/assets/audio/*
+  Cache-Control: public, max-age=86400
+/assets/skies/*
+  Cache-Control: public, max-age=86400
+/assets/interface/*
+  Cache-Control: public, max-age=3600
 `)
 console.log(site,paths.length,'entries',Math.round(bytes/1048576),'MiB')
