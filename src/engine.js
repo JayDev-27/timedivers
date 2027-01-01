@@ -302,7 +302,7 @@ const arrivals=[]
 let inflight=0
 export function model(id,x,y,z,h,ry=0){
  if(id==='painted_wooden_bench'){
-  seat(x,y,z,ry,1.256*h,.522*h)
+  seat(x,y,z,ry,1.256*h,.585*h)
   solid(x,z,Math.max(.433,Math.abs(Math.cos(ry))*1.31*h),Math.max(.433,Math.abs(Math.sin(ry))*1.31*h),y,y+.66*h)
  }
  const args=[id,x,y,z,h,ry]
@@ -358,6 +358,11 @@ async function placeModel(id,x,y,z,h,ry=0){
  let o=asset.scene.clone();if(id==='exterior_aircon_unit'&&o.children.length===2)o.remove(o.children[x<0?0:1])
  o.rotation.y=ry;o.updateMatrixWorld()
  let bb=new T.Box3().setFromObject(o,true),dim=bb.getSize(v()),center=bb.getCenter(v()),k=h/dim.y
+ // The painted bench top sits at 75% of its original height.
+ if(id==='painted_wooden_bench'){
+  o.scale.y=.78
+  y+=bb.min.y*k*.22
+ }
  o.scale.multiplyScalar(k);o.position.set(x-center.x*k,y-bb.min.y*k,z-center.z*k)
  o.traverse(n=>{
   if(!n.isMesh)return

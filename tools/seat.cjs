@@ -1,0 +1,31 @@
+process.env.PARAM='?play'
+require('./chrome.cjs')(async({p,wait,key,assert,snap})=>{
+ await p.evaluate(()=>game.look(-2.52,1.75,-2.52,.65,.564))
+ await p.waitForFunction(()=>game.localAction?.kind==='seat',null,{timeout:5000})
+ const start=await p.evaluate(()=>game.player.toArray())
+ for(let i=0;i<2;i++){
+  if(i)await key('k')
+  await key('e')
+  await p.waitForFunction(()=>game.seat?.motion.time>.53&&game.seat.motion.time<.97,null,{timeout:5000})
+  const mid=await p.evaluate(()=>game.player.y)
+  await p.waitForFunction(()=>game.seat.motion.time===1)
+  const end=await p.evaluate(()=>game.player.y)
+  assert(start[1]>mid&&mid>end)
+  await snap('bench'+i)
+  await key('e')
+  await p.waitForFunction(()=>game.seat?.motion.dir===-1)
+  await p.waitForFunction(()=>!game.seat)
+  assert.deepEqual(await p.evaluate(()=>game.player.toArray()),start)
+  await wait(250)
+ }
+ await p.evaluate(async()=>{
+  ;(await import('/src/portals.js')).enterLevel('Studio loft')
+  game.look(1.87,-2.17,0,5.46,-2.17)
+ })
+ await wait(800)
+ await snap('loft-open')
+ await p.keyboard.down('w')
+ await p.waitForFunction(()=>game.player.x<-.55,null,{timeout:5500})
+ await p.keyboard.up('w')
+ console.log('Both seats and loft walk passed',await p.evaluate(()=>game.player.toArray()))
+}).catch(e=>{console.error(e);process.exitCode=1})

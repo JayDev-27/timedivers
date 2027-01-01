@@ -158,7 +158,7 @@ export function patioGarden(){
  fig(-3.229,-14.748,base,1.077)
  fig(2.698,-6.709,base,.908)
  fig(-4.259,-12.021,base,.866)
- fig(1.273,-2.241,3.89,.749)
+ fig(-3.29,-.984,3.89,.749)
  const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
  m.onBeforeCompile=s=>{
   s.uniforms.seconds=breeze

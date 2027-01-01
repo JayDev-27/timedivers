@@ -42,7 +42,7 @@ import {boatyard,boatClock,boatKeys,berths,sailing,pierNear,embark,abandon,pilot
 import {moveSky} from './daylight.js'
 import {oldtown} from './oldtown.js'
 import {cabinet} from './album.js'
-import {closestSeat,lounging,sit,stand,counters,shopNear} from './leisure.js'
+import {closestSeat,lounging,sit,stand,rise,advanceSeat,counters,shopNear} from './leisure.js'
 import {freeThrow,inCourt,practice} from "./court.js"
 import {weather,rainWard,rainClock,changeWeather,forceWetFrame} from "./downpour.js"
 import {shops} from "./shopfront.js"
@@ -315,7 +315,7 @@ function interact(){
  if(viewing)return leavePrint()
  if(service.active)return service.close()
  if(hoops.active)return hoops.end()
- if(lounging)return leaveSeat()
+ if(lounging)return rise(yaw,pitch)
  if(passenger)return busExit()
  if(sailing)return boatKeys({code:'KeyE'})
  if(riding)return takeBike()
@@ -328,7 +328,7 @@ function interact(){
    if(kind==='hoops')return hoops.begin()
    if(kind==='cycle')return takeBike(true)
    if(kind==='seat'){
-    const angle=sit(localAction,yaw,pitch);stop();aim(angle.yaw,angle.pitch);return
+    sit(localAction,yaw,pitch);stop();return
    }
    if(kind==='talk')return journal.talk(localAction.who)
    return service.open(localAction,yaw,pitch)
@@ -380,7 +380,7 @@ window.addEventListener('keydown',e=>{
  if(e.code==='KeyK')return switchRole()
  if(e.code==='KeyP')return openAlbum()
  if(viewing&&['KeyW','KeyS','KeyD','KeyA','ArrowUp','ArrowDown','Escape'].includes(e.code))leavePrint()
- if(lounging&&['KeyW','KeyS','KeyD','KeyA','ArrowUp','ArrowDown','Escape'].includes(e.code)&&!(lens&&e.code==='Escape'))leaveSeat()
+ if(lounging&&['KeyW','KeyS','KeyD','KeyA','ArrowUp','ArrowDown','Escape'].includes(e.code)&&!(lens&&e.code==='Escape'))rise(yaw,pitch)
  if(finder.mounted&&['KeyW','KeyS','KeyD','KeyA','KeyB'].includes(e.code))zoom(false)
  if(e.code==='KeyB'){takeBike();return}
  if(riding&&e.code==='KeyH'){sound(riding.motor?'moped':'bell');return}
@@ -461,7 +461,11 @@ function controls(dt,t){
  }else if(passenger){
   yaw+=(press('ArrowLeft')-press('ArrowRight'))*dt*1.71
  }else if(lounging||service.active){
-  if(lounging)yaw+=(press('ArrowLeft')-press('ArrowRight'))*dt*1.71
+  if(lounging){
+   const view=advanceSeat(dt)
+   if(view){yaw=view.yaw;pitch=view.pitch}
+   else yaw+=(press('ArrowLeft')-press('ArrowRight'))*dt*1.71
+  }
  }else if(sailing){
   const steering=clamp(-r+press('ArrowLeft')-press('ArrowRight'),-1,1)
   const a=pilot(dt,clamp(f,-1,1),steering,press('Space'),press('ShiftLeft')||press('ShiftRight'))

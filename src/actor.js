@@ -278,7 +278,15 @@ export function track(t,dt,dx,dz,yaw,pitch,lens,ride=null,hoops=null,seat=null){
  }
  if(on){
   faceMotion(actor,t)
-  if(seat){seat.pose(actor,shade,seat,t);heading=wantHeading=seat.angle}
+  if(seat){
+   if(seat.motion){
+    seat.motion.startAngle??=heading
+    speed=intent=0
+    stance(actor,t)
+    seat.pose(actor,shade,seat,t)
+    heading=wantHeading=actor.group.rotation.y
+   }else{seat.pose(actor,shade,seat,t);heading=wantHeading=seat.angle}
+  }
   else if(ride){pedalPose(actor,shade,ride,t);heading=wantHeading=ride.heading}
   else {pose(t,dt,dx,dz);if(hoops?.active)playBall(actor,shade,hoops)}
   if(seat?.bus){

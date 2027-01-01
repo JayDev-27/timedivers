@@ -32,9 +32,9 @@ export function closestSeat(){
 }
 export function sit(s,yaw,pitch){
  standing=player.clone();heading={yaw,pitch}
- lounging={...s,pose:seatedPose}
+ lounging={...s,pose:benchPose,motion:{time:0,dir:1}}
  const sn=Math.sin(s.angle),cs=Math.cos(s.angle)
- player.set(s.x+sn*.077,s.y+s.height+.771,s.z+cs*.077)
+ const target=v(s.x+sn*.077,s.y+s.height+.771,s.z+cs*.077)
  document.body.classList.add('seated');sound('seat')
  const cinema=s.z>148&&s.z<164&&s.x< -10&&s.x> -43
  if(third()&&!cinema){
@@ -42,14 +42,69 @@ export function sit(s,yaw,pitch){
   for(let a of [.717,-.98,.51,-.68,1.117,-1.25,.157]){
    let angle=s.angle+a,co=Math.cos(angle),sn=Math.sin(angle),dist=.15
    for(;dist<2.81;dist+=.132){
-    if(occludes(player.x+(sn+.157*co)*dist,player.z+(co-.157*sn)*dist,player.y+.278*dist))break
+    if(occludes(target.x+(sn+.157*co)*dist,target.z+(co-.157*sn)*dist,target.y+.278*dist))break
    }
    if(dist>range){candidate=angle;range=dist}
    if(range>=2.799)break
   }
-  return {yaw:candidate,pitch:-.271}
+  return lounging.motion.view={yaw:candidate,pitch:-.271}
  }
- return {yaw:s.angle+pi,pitch:cinema?.117:-.018}
+ return lounging.motion.view={yaw:s.angle+pi,pitch:cinema?.117:-.018}
+}
+const easeSeat=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
+const turnSeat=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t
+export function rise(yaw,pitch){
+ const m=lounging.motion
+ if(m.dir<0)return
+ m.dir=-1
+ m.exit={yaw,pitch,time:m.time}
+}
+export function advanceSeat(dt){
+ const s=lounging,m=s.motion
+ if(m.dir>0&&m.time===1)return null
+ m.time=clamp(m.time+dt*m.dir/(m.dir>0?1.22:1.12),0,1)
+ if(!m.time&&m.dir<0)return stand()
+ const approach=easeSeat(m.time/.52),bend=easeSeat((m.time-.42)/.58)
+ // Keep the ankles over the same paving stones as the thighs rotate.
+ const drop=clamp((.81-s.height)/.422,0,1)
+ const knee=Math.acos(1-bend*drop)
+ const reach=.422*(Math.sqrt(drop*(2-drop))-Math.sin(knee))+.061*(1-bend)
+ player.lerpVectors(standing,test.set(s.x+Math.sin(s.angle)*reach,s.y+1.66,s.z+Math.cos(s.angle)*reach),approach)
+ player.y+=(s.height+.771-1.66)*bend
+ const view=m.exit||m.view,f=easeSeat(m.time/(m.exit?.time||1))
+ return {yaw:turnSeat(heading.yaw,view.yaw,f),pitch:heading.pitch+(view.pitch-heading.pitch)*f}
+}
+function benchPose(actor,shade,s,t){
+ const m=s.motion,u=m.time,bend=easeSeat((u-.42)/.58)
+ const a=turnSeat(m.startAngle,s.angle,easeSeat(u/.54))
+ const lean=Math.sin(pi*bend),step=Math.sin(pi*clamp(u/.52,0,1))*Math.sin(4*pi*u/.52)
+ const b=actor.bones
+ m.rest??=b.map(j=>j.quaternion.clone())
+ b.forEach((j,i)=>m.rest[i].copy(j.quaternion))
+ seatedPose(actor,shade,s,t)
+ const g=actor.group
+ g.position.set(player.x,s.y+(standing.y-1.66-s.y)*(1-easeSeat(u/.52)),player.z)
+ g.rotation.y=shade.rotation.y=a
+ shade.position.copy(g.position);shade.position.y+=.02
+ shade.scale.set(1+.17*bend,1+.72*bend,1)
+ const angle=Math.acos(1-bend*clamp((.81-s.height)/.422,0,1))
+ b[0].position.set(.018*(1-bend),.9+(s.height+.09-.9)*bend,-.015+.061*bend)
+ b[1].rotation.x+=.014*Math.sin(t*2)
+ for(const side of [-1,1]){
+  const i=side<0?4:10
+  b[i+1].rotation.y=-side*.55
+  b[i+2].rotation.y=side*.13
+ }
+ b.forEach((j,i)=>j.quaternion.slerp(m.rest[i],1-bend))
+ b[1].rotation.x+=.37*lean
+ b[3].rotation.x-=.21*lean
+ for(const side of [-1,1]){
+  const i=side<0?4:10
+  b[i].rotation.x-=.23*lean
+  b[i+3].rotation.set(-angle+side*.32*step,side*.12*bend,side*.04*bend,'YXZ')
+  b[i+4].rotation.x=angle+.24*Math.max(0,-side*step)
+  b[i+5].rotation.x=-side*.32*step
+ }
 }
 export function stand(){
  if(!lounging)return null
