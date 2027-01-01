@@ -4,7 +4,7 @@ All notable changes to Timedivers are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
 
 ### Added
 
@@ -19,7 +19,7 @@ aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   checks when `references/` is not present, so `npm test` passes on a fresh
   clone of the public repository.
 
-## [0.3.0] — 2027-01-01
+## 0.3.0 — 2027-01-01
 
 ### Added
 
@@ -37,6 +37,3 @@ aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Settings: render quality, look sensitivity/inversion, reticle, subtitles,
   control hints, full screen.
 - Per-case browser saves (`localStorage`).
-
-[Unreleased]: https://github.com/JayDev-27/timedivers/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/JayDev-27/timedivers/releases/tag/v0.3.0

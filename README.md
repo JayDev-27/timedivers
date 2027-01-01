@@ -15,7 +15,6 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/JayDev-27/timedivers?style=flat-square" alt="License: MIT"></a>
   <a href="https://github.com/JayDev-27/timedivers/actions/workflows/test.yml"><img src="https://github.com/JayDev-27/timedivers/actions/workflows/test.yml/badge.svg" alt="CI tests"></a>
-  <a href="https://github.com/JayDev-27/timedivers/releases/tag/v0.3.0"><img src="https://img.shields.io/github/v/tag/JayDev-27/timedivers?label=version&style=flat-square" alt="Version"></a>
   <img src="https://img.shields.io/badge/Three.js-r188-black?style=flat-square" alt="Three.js r188">
   <img src="https://img.shields.io/badge/WebGL-2-ff9e63?style=flat-square" alt="WebGL 2">
 </p>
@@ -161,14 +160,6 @@ timedivers/
 ├── docs/assets/          # README banner, logo and screenshots
 └── CREDITS.md            # complete asset/license register
 ```
-
-## Roadmap
-
-- [ ] Replace the optional local reference studies with original, cleared art — restoring third-person mode and in-world prints in the public build
-- [ ] Hosted playable demo (GitHub Pages)
-- [ ] Prune unused runtime assets and slim the clone (currently ~215 MB of CC0 art)
-- [ ] Localization pass (full English/中文 UI parity)
-- [ ] More cases in Egret Ward
 
 ## Contributing
 
