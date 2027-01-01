@@ -1,10 +1,25 @@
-// Only the loopback preview annotates the catalog with local files. A static
-// clone keeps all its frames, slides and actors inside the game directory.
+// Keep local and hosted cast loading resilient to transient network failures.
+export async function retryAsset(read){
+ for(let attempt=0;;attempt++){
+  try{return await read()}
+  catch(error){
+   if(attempt>=2||error.response?.status===404)throw error
+   await new Promise(resolve=>setTimeout(resolve,180*2**attempt))
+  }
+ }
+}
+export function readAsset(path,type='json'){
+ return retryAsset(async()=>{
+  const response=await fetch(path)
+  if(!response.ok)throw Object.assign(new Error('Unavailable '+path),{response})
+  return response[type]()
+ })
+}
 const available=new Map(),chunks=new Map()
 export const modelChunks=file=>chunks.get(file)
 export async function openLibrary(){
  const params=new URLSearchParams(location.search)
- const catalog=await fetch('./assets/library.json').then(r=>r.json()).catch(()=>null)
+ const catalog=await readAsset('./assets/library.json').catch(()=>null)
  for(const [file,pack] of Object.entries(catalog?.chunks||{}))chunks.set(file,pack)
  if(params.has('portable')||!catalog?.sources)return
  const keys=params.has('local')?Object.keys(catalog.sources):catalog.available||[]

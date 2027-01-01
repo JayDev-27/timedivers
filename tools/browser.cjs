@@ -113,6 +113,13 @@ require('./chrome.cjs')(async({p,snap,key,wait,ready,assert,failures,out})=>{
    await capture('end'+id)
    const rank=(await status()).ending
    assert.equal(rank,process.env.ROUTE||'saved')
+   if(process.env.VOICES){
+     const voice=await p.evaluate(()=>game.voiceReport)
+     console.log(id,voice)
+     assert(voice.plays>(report.plays||0))
+     assert.equal(voice.missing+voice.errors,0)
+     report.plays=voice.plays
+   }
    report.cases.push({id,ending:rank})
  }
  // A real reload, re-read all completed states without a case deep-link.

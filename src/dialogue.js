@@ -1,7 +1,7 @@
 // Local, pre-rendered dialogue. The player never records, uploads or calls
 // a speech service. Unavailable takes leave the subtitles fully playable.
 import {audioGraph,focusSpeech,wakeAudio} from './mixer.js'
-import {localFile} from './library.js'
+import {localFile,readAsset} from './library.js'
 import {prefs} from './preferences.js'
 import {cast} from './lines.js'
 
@@ -14,7 +14,7 @@ export async function openVoices(){
  const path=localFile('dialogue')
  if(!path)return
  try{
-  const catalog=await fetch(path).then(r=>r.json())
+  const catalog=await readAsset(path)
   const root=new URL('.',new URL(path,document.baseURI))
   for(const cue of catalog.clips){
    if(!/^[A-Za-z0-9_-]+\.mp3$/.test(cue.file)||!Object.hasOwn(cast,cue.speaker)||!Number.isFinite(cue.seconds))continue
@@ -32,10 +32,7 @@ function buffer(cue){
  }
  const mix=wakeAudio()
  if(!mix)return null
- const request=fetch(cue.src).then(r=>{
-  if(!r.ok)throw new Error('Missing dialogue')
-  return r.arrayBuffer()
- }).then(raw=>mix.context.decodeAudioData(raw)).catch(()=>{
+ const request=readAsset(cue.src,'arrayBuffer').then(raw=>mix.context.decodeAudioData(raw)).catch(()=>{
    voiceReport.errors++
    cache.delete(key)
    return null

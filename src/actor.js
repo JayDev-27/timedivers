@@ -1,4 +1,4 @@
-import {localFile} from './library.js'
+import {localFile,retryAsset} from './library.js'
 import {tailor} from './windbreaker.js'
 import {speaking} from './dialogue.js'
 import {stride,planted} from './stride.js'
@@ -162,7 +162,7 @@ function activate(){
 export function loadPlayer(){
  if(!init){
   const path=localFile('player')
-  const file=path?new GLTFLoader().loadAsync(path).catch(()=>null):Promise.resolve(null)
+  const file=path?retryAsset(()=>new GLTFLoader().loadAsync(path)).catch(()=>null):Promise.resolve(null)
   init=file.then(g=>{
    photographer=introduce(rig(g?.scene))
    activate()
